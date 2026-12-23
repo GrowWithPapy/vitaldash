@@ -5,28 +5,28 @@
   }
   const BODY_FAT_AFFILIATES = [
     {
-      title: 'Flexible measuring tape',
+      title: 'MyoTape Body Tape Measure',
       desc: 'Self-retracting tape with mm markings. The Navy method only works with consistent technique; a quality tape removes one variable.',
-      query: 'myotape body measuring tape self retracting',
-      image: 'https://images.unsplash.com/photo-1590650153855-d9e808231d41?w=300&q=80',
+      query: 'MyoTape Body Tape Measure',
+      image: '/assets/aff/measuring-tape.svg',
     },
     {
-      title: 'Body fat calipers',
+      title: 'Accu-Measure Body Fat Caliper',
       desc: 'For higher accuracy than the Navy method. Skinfold calipers used correctly hit ±3% accuracy.',
-      query: 'body fat calipers skinfold accumeasure',
-      image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=300&q=80',
+      query: 'Accu-Measure Body Fat Caliper',
+      image: '/assets/aff/calipers.svg',
     },
     {
-      title: 'Smart bathroom scale with body fat',
+      title: 'Withings Body Smart Scale',
       desc: 'Daily BIA readings. Less accurate than calipers but useful for tracking trends over weeks.',
-      query: 'smart bathroom scale body fat bioimpedance',
-      image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=300&q=80',
+      query: 'Withings Body Smart Scale',
+      image: '/assets/aff/smart-scale.svg',
     },
     {
       title: 'Full-length mirror',
       desc: 'Visual progress tracking is the most underrated body fat method. The mirror sees what numbers miss.',
-      query: 'full length floor mirror standing',
-      image: 'https://images.unsplash.com/photo-1618220179428-22790b461013?w=300&q=80',
+      query: 'full length standing floor mirror',
+      image: '/assets/aff/mirror.svg',
     },
   ];
 
@@ -128,9 +128,9 @@
       if (!row) return;
       row.innerHTML = BODY_FAT_AFFILIATES.map(function (item) {
         const url = buildAmazonUrlBF(item.query);
-        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
+        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" data-product="' + item.title + '" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
           '<div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">' +
-            '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
+            '<img src="' + item.image + '" alt="' + item.title + '" width="400" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
           '</div>' +
           '<div class="p-3">' +
             '<p class="text-sm font-semibold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">' + item.title + '</p>' +

@@ -34,7 +34,12 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"Macro Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Calculate daily protein, carbohydrate, and fat targets by calorie goal and diet preference.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Gaston","url":"https://vitaldash.io/about"}}
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230ea5e9'/%3E%3Cpath d='M30 55 L42 67 L72 37' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <script>
     (function () {
@@ -47,7 +52,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=a3fa4a36" />
 
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -371,7 +376,7 @@
         </details>
         <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
           <summary class="font-semibold text-sm cursor-pointer">What tools help me hit macro targets?</summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A food scale plus a tracking app closes most of the gap between planned and actual intake. Pre-portioned containers help on busy days. <a href="https://www.amazon.com/s?k=digital+kitchen+food+scale&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" class="text-brand-600 dark:text-brand-400 hover:underline">See food scales on Amazon</a>. Pair this page with the TDEE calculator if you still need a calorie target.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A food scale plus a tracking app closes most of the gap between planned and actual intake. Pre-portioned containers help on busy days. <a href="https://www.amazon.com/s?k=Escali+Primo+Digital+Food+Scale&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" data-product="Escali Primo Digital Food Scale" class="text-brand-600 dark:text-brand-400 hover:underline">See Escali Primo food scales on Amazon</a>. Pair this page with the TDEE calculator if you still need a calorie target.</p>
         </details>
       </div>
     </section>
@@ -844,28 +849,28 @@
   }
   const MACRO_AFFILIATES = [
     {
-      title: 'Digital food scale',
+      title: 'Escali Primo Digital Food Scale',
       desc: 'Gram targets only work if portions are weighed. Eyeballing protein is how macros drift.',
-      query: 'digital kitchen food scale grams ounces',
-      image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&q=80',
+      query: 'Escali Primo Digital Food Scale',
+      image: '/assets/aff/food-scale.svg',
     },
     {
       title: 'Meal prep containers',
       desc: 'Split the daily grams across boxes so lunch is already on target.',
-      query: 'meal prep containers bento glass',
-      image: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=300&q=80',
+      query: 'Prep Naturals glass meal prep containers',
+      image: '/assets/aff/meal-prep.svg',
     },
     {
-      title: 'Whey protein powder',
+      title: 'Optimum Nutrition Gold Standard Whey',
       desc: 'The fastest way to close a protein gap without blowing the calorie budget.',
-      query: 'whey protein powder unflavored',
-      image: 'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=300&q=80',
+      query: 'Optimum Nutrition Gold Standard Whey',
+      image: '/assets/aff/whey-protein.svg',
     },
     {
       title: 'Measuring cups and spoons',
       desc: 'Useful for oils, rice, and oats when a scale is not on the counter.',
-      query: 'stainless steel measuring cups spoons set',
-      image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=300&q=80',
+      query: 'OXO stainless steel measuring cups spoons set',
+      image: '/assets/aff/measuring-cups.svg',
     },
   ];
 
@@ -942,9 +947,9 @@
       if (!row) return;
       row.innerHTML = MACRO_AFFILIATES.map(function (item) {
         const url = buildAmazonUrlMacro(item.query);
-        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
+        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" data-product="' + item.title + '" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
           '<div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">' +
-            '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
+            '<img src="' + item.image + '" alt="' + item.title + '" width="400" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
           '</div>' +
           '<div class="p-3">' +
             '<p class="text-sm font-semibold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">' + item.title + '</p>' +

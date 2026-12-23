@@ -5,28 +5,28 @@
   }
   const WATER_AFFILIATES = [
     {
-      title: 'Insulated water bottle',
+      title: 'Hydro Flask 32 oz Bottle',
       desc: '24 to 32 oz capacity. Carries half a day\'s target in one fill, keeps it cold for hours.',
-      query: 'insulated water bottle 32oz',
-      image: 'https://images.unsplash.com/photo-1553787499-6f9133860278?w=300&q=80',
+      query: 'Hydro Flask 32 oz Bottle',
+      image: '/assets/aff/water-bottle.svg',
     },
     {
-      title: 'Smart water bottle with tracker',
+      title: 'HidrateSpark smart water bottle',
       desc: 'Logs each sip and reminds you to drink. The most effective behavior tool if you forget to hydrate.',
-      query: 'smart water bottle bluetooth tracker',
-      image: 'https://images.unsplash.com/photo-1523362628745-0c100150b504?w=300&q=80',
+      query: 'HidrateSpark smart water bottle',
+      image: '/assets/aff/smart-bottle.svg',
     },
     {
-      title: 'Electrolyte powder packets',
+      title: 'LMNT Electrolyte Drink Mix',
       desc: 'For workouts over 60 min or hot climates. Sodium, potassium, magnesium without the sugar.',
-      query: 'electrolyte powder packets sugar free',
-      image: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=300&q=80',
+      query: 'LMNT Electrolyte Drink Mix',
+      image: '/assets/aff/electrolytes.svg',
     },
     {
-      title: 'Filtered water pitcher',
+      title: 'Brita water filter pitcher',
       desc: 'Better-tasting water means more water consumed. The cheapest hydration upgrade most people skip.',
-      query: 'water filter pitcher brita',
-      image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300&q=80',
+      query: 'Brita water filter pitcher',
+      image: '/assets/aff/water-pitcher.svg',
     },
   ];
 
@@ -130,9 +130,9 @@
       if (!row) return;
       row.innerHTML = WATER_AFFILIATES.map(function (item) {
         const url = buildAmazonUrlWI(item.query);
-        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
+        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" data-product="' + item.title + '" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
           '<div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">' +
-            '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
+            '<img src="' + item.image + '" alt="' + item.title + '" width="400" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
           '</div>' +
           '<div class="p-3">' +
             '<p class="text-sm font-semibold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">' + item.title + '</p>' +

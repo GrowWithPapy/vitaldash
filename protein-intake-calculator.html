@@ -35,7 +35,12 @@
   {"@context":"https://schema.org","@type":"WebApplication","name":"Protein Intake Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Calculate evidence-based daily protein intake by weight, training status, and goal, with food equivalents.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Gaston","url":"https://vitaldash.io/about"}}
   </script>
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230ea5e9'/%3E%3Cpath d='M30 55 L42 67 L72 37' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <script>
     (function () {
@@ -48,7 +53,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=a3fa4a36" />
 
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -398,7 +403,7 @@
         </details>
         <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
           <summary class="font-semibold text-sm cursor-pointer">Can you eat too much protein?</summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Above roughly 3.5 g/kg of bodyweight, additional protein provides no further benefit and slightly increases kidney workload (in healthy people). Most people overestimate how much protein they actually eat: tracking with a food scale and a label-reading app like MyFitnessPal closes the gap. <a href="https://www.amazon.com/s?k=digital+kitchen+food+scale&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" class="text-brand-600 dark:text-brand-400 hover:underline">See food scales on Amazon</a>.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Above roughly 3.5 g/kg of bodyweight, additional protein provides no further benefit and slightly increases kidney workload (in healthy people). Most people overestimate how much protein they actually eat: tracking with a food scale and a label-reading app like MyFitnessPal closes the gap. <a href="https://www.amazon.com/s?k=Escali+Primo+Digital+Food+Scale&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" data-product="Escali Primo Digital Food Scale" class="text-brand-600 dark:text-brand-400 hover:underline">See Escali Primo food scales on Amazon</a>.</p>
         </details>
         <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
           <summary class="font-semibold text-sm cursor-pointer">What's the best source of protein?</summary>
@@ -887,28 +892,28 @@
   }
   const PROTEIN_AFFILIATES = [
     {
-      title: 'Whey protein isolate',
+      title: 'Optimum Nutrition Gold Standard Whey',
       desc: 'The most efficient way to add 25g of protein to any meal or shake.',
-      query: 'whey protein isolate unflavored 5lb',
-      image: 'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=300&q=80',
+      query: 'Optimum Nutrition Gold Standard Whey',
+      image: '/assets/aff/whey-protein.svg',
     },
     {
-      title: 'Casein protein',
+      title: 'Optimum Nutrition Gold Standard Casein',
       desc: 'Slow-release protein. Drink at night to support overnight muscle protein synthesis.',
-      query: 'casein protein powder',
-      image: 'https://images.unsplash.com/photo-1505576391880-b3f9d713dc4f?w=300&q=80',
+      query: 'Optimum Nutrition Gold Standard Casein',
+      image: '/assets/aff/casein.svg',
     },
     {
       title: 'High-protein snack pack',
       desc: 'Beef jerky, Greek yogurt cups, or protein bars for hitting the target on busy days.',
-      query: 'high protein snack variety pack',
-      image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=300&q=80',
+      query: 'Quest Nutrition protein bar variety pack',
+      image: '/assets/aff/protein-snacks.svg',
     },
     {
       title: 'Frozen protein meals',
       desc: 'When meal prep falls apart, pre-portioned high-protein meals fill the gap.',
-      query: 'frozen high protein meals delivery',
-      image: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=300&q=80',
+      query: 'Real Good Foods high protein frozen meals',
+      image: '/assets/aff/frozen-meals.svg',
     },
   ];
 
@@ -1027,9 +1032,9 @@
       if (!row) return;
       row.innerHTML = PROTEIN_AFFILIATES.map(function (item) {
         const url = buildAmazonUrlPI(item.query);
-        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
+        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" data-product="' + item.title + '" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
           '<div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">' +
-            '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
+            '<img src="' + item.image + '" alt="' + item.title + '" width="400" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
           '</div>' +
           '<div class="p-3">' +
             '<p class="text-sm font-semibold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">' + item.title + '</p>' +

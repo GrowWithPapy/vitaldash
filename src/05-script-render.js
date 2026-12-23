@@ -104,9 +104,9 @@
     const list = AFFILIATES[goal];
     $('affiliate-row').innerHTML = list.map(item => {
       const desc = item.desc.replace('__PROTEIN__', `Hit ${proteinG}g protein`);
-      return `<a href="${item.url}" target="_blank" rel="sponsored noopener" class="aff-card group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm">
+      return `<a href="${item.url}" target="_blank" rel="sponsored noopener" data-product="${item.title}" class="aff-card group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm">
         <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
-          <img src="${item.image}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          <img src="${item.image}" alt="${item.title}" width="400" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
         </div>
         <div class="p-3">
           <p class="text-sm font-semibold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">${item.title}</p>

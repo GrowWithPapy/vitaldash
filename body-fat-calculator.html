@@ -35,7 +35,12 @@
   {"@context":"https://schema.org","@type":"WebApplication","name":"US Navy Body Fat Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Free body fat percentage calculator using the US Navy / Hodgdon-Beckett 1984 circumference method.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Gaston","url":"https://vitaldash.io/about"}}
   </script>
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230ea5e9'/%3E%3Cpath d='M30 55 L42 67 L72 37' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <script>
     (function () {
@@ -48,7 +53,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=a3fa4a36" />
 
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -407,7 +412,7 @@
         </details>
         <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
           <summary class="font-semibold text-sm cursor-pointer">How do I measure my waist for the body fat calculator?</summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">For men, measure horizontally at the level of your navel without sucking in your stomach. For women, measure at the narrowest point of your torso, typically between your lowest rib and the top of your hip bone. Take the measurement on bare skin with a flexible tape, level all the way around, and take 2-3 readings to average them. A self-retracting tape measure with millimeter markings makes a real difference: a regular sewing tape stretches and rounds inconsistently. <a href="https://www.amazon.com/s?k=myotape+body+measuring+tape&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" class="text-brand-600 dark:text-brand-400 hover:underline">See Myotape on Amazon</a>.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">For men, measure horizontally at the level of your navel without sucking in your stomach. For women, measure at the narrowest point of your torso, typically between your lowest rib and the top of your hip bone. Take the measurement on bare skin with a flexible tape, level all the way around, and take 2-3 readings to average them. A self-retracting tape measure with millimeter markings makes a real difference: a regular sewing tape stretches and rounds inconsistently. <a href="https://www.amazon.com/s?k=MyoTape+Body+Tape+Measure&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" data-product="MyoTape Body Tape Measure" class="text-brand-600 dark:text-brand-400 hover:underline">See MyoTape on Amazon</a>.</p>
         </details>
         <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
           <summary class="font-semibold text-sm cursor-pointer">Why is body fat percentage better than BMI?</summary>
@@ -896,28 +901,28 @@
   }
   const BODY_FAT_AFFILIATES = [
     {
-      title: 'Flexible measuring tape',
+      title: 'MyoTape Body Tape Measure',
       desc: 'Self-retracting tape with mm markings. The Navy method only works with consistent technique; a quality tape removes one variable.',
-      query: 'myotape body measuring tape self retracting',
-      image: 'https://images.unsplash.com/photo-1590650153855-d9e808231d41?w=300&q=80',
+      query: 'MyoTape Body Tape Measure',
+      image: '/assets/aff/measuring-tape.svg',
     },
     {
-      title: 'Body fat calipers',
+      title: 'Accu-Measure Body Fat Caliper',
       desc: 'For higher accuracy than the Navy method. Skinfold calipers used correctly hit ±3% accuracy.',
-      query: 'body fat calipers skinfold accumeasure',
-      image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=300&q=80',
+      query: 'Accu-Measure Body Fat Caliper',
+      image: '/assets/aff/calipers.svg',
     },
     {
-      title: 'Smart bathroom scale with body fat',
+      title: 'Withings Body Smart Scale',
       desc: 'Daily BIA readings. Less accurate than calipers but useful for tracking trends over weeks.',
-      query: 'smart bathroom scale body fat bioimpedance',
-      image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=300&q=80',
+      query: 'Withings Body Smart Scale',
+      image: '/assets/aff/smart-scale.svg',
     },
     {
       title: 'Full-length mirror',
       desc: 'Visual progress tracking is the most underrated body fat method. The mirror sees what numbers miss.',
-      query: 'full length floor mirror standing',
-      image: 'https://images.unsplash.com/photo-1618220179428-22790b461013?w=300&q=80',
+      query: 'full length standing floor mirror',
+      image: '/assets/aff/mirror.svg',
     },
   ];
 
@@ -1019,9 +1024,9 @@
       if (!row) return;
       row.innerHTML = BODY_FAT_AFFILIATES.map(function (item) {
         const url = buildAmazonUrlBF(item.query);
-        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
+        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" data-product="' + item.title + '" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
           '<div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">' +
-            '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
+            '<img src="' + item.image + '" alt="' + item.title + '" width="400" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
           '</div>' +
           '<div class="p-3">' +
             '<p class="text-sm font-semibold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">' + item.title + '</p>' +

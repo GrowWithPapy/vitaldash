@@ -5,28 +5,28 @@
   }
   const TDEE_AFFILIATES = [
     {
-      title: 'Digital food scale',
+      title: 'Escali Primo Digital Food Scale',
       desc: 'A 14-day TDEE check only works if intake is weighed, not guessed.',
-      query: 'digital kitchen food scale grams ounces',
-      image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&q=80',
+      query: 'Escali Primo Digital Food Scale',
+      image: '/assets/aff/food-scale.svg',
     },
     {
-      title: 'Fitness tracker',
+      title: 'Fitbit Charge 6',
       desc: 'Steps and training load explain why two people with the same BMR have different TDEEs.',
-      query: 'fitness tracker watch heart rate',
-      image: 'https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=300&q=80',
+      query: 'Fitbit Charge 6 fitness tracker',
+      image: '/assets/aff/fitness-tracker.svg',
     },
     {
-      title: 'Smart bathroom scale',
+      title: 'Withings Body Smart Scale',
       desc: 'Daily weigh-ins make the weekly average that confirms or corrects your TDEE.',
-      query: 'smart bathroom scale bluetooth',
-      image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=300&q=80',
+      query: 'Withings Body Smart Scale',
+      image: '/assets/aff/smart-scale.svg',
     },
     {
       title: 'Meal prep containers',
       desc: 'Pre-portion meals so the calorie target from this page survives a busy week.',
-      query: 'meal prep containers bento glass',
-      image: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=300&q=80',
+      query: 'Prep Naturals glass meal prep containers',
+      image: '/assets/aff/meal-prep.svg',
     },
   ];
 
@@ -128,9 +128,9 @@
       if (!row) return;
       row.innerHTML = TDEE_AFFILIATES.map(function (item) {
         const url = buildAmazonUrlTDEE(item.query);
-        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
+        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" data-product="' + item.title + '" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
           '<div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">' +
-            '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
+            '<img src="' + item.image + '" alt="' + item.title + '" width="400" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
           '</div>' +
           '<div class="p-3">' +
             '<p class="text-sm font-semibold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">' + item.title + '</p>' +
