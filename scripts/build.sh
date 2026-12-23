@@ -15,6 +15,7 @@ if [[ ! -x node_modules/.bin/tailwindcss ]]; then
   npm install
 fi
 npx tailwindcss -i ./src/input.css -o ./styles.css --minify
+CSS_HASH="$(sha256sum styles.css | awk '{print substr($1,1,8)}')"
 
 # ============================================================================
 # Homepage build
@@ -66,4 +67,31 @@ for slug in "${SLUGS[@]}"; do
   BUILT_PAGES+=("$out_file")
 done
 
-echo "Done. Rebuilt: ${BUILT_PAGES[*]} styles.css"
+# Cache-bust compiled CSS on every public HTML page. Nginx caches .css for 1 year.
+ALL_PAGES=(
+  index.html
+  body-fat-calculator.html
+  calorie-deficit-calculator.html
+  protein-intake-calculator.html
+  water-intake-calculator.html
+  tdee-calculator.html
+  macro-calculator.html
+  bmr-calculator.html
+  maintenance-calorie-calculator.html
+  privacy.html
+  terms.html
+  cookies.html
+  about.html
+  methodology.html
+  contact.html
+)
+
+for page in "${ALL_PAGES[@]}"; do
+  if [[ ! -f "$page" ]]; then
+    echo "ERROR: missing $page for CSS cache-bust" >&2
+    exit 1
+  fi
+  sed -i -E "s|href=\"/styles\\.css(\\?v=[^\"]*)?\"|href=\"/styles.css?v=${CSS_HASH}\"|g" "$page"
+done
+
+echo "Done. Rebuilt: ${BUILT_PAGES[*]} styles.css?v=${CSS_HASH}"

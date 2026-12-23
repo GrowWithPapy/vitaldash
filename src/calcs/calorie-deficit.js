@@ -5,28 +5,28 @@
   }
   const CALORIE_DEFICIT_AFFILIATES = [
     {
-      title: 'Digital food scale',
+      title: 'Escali Primo Digital Food Scale',
       desc: 'Most people underestimate calories by 30%. A scale fixes this for $20.',
-      query: 'digital kitchen food scale grams ounces',
-      image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&q=80',
+      query: 'Escali Primo Digital Food Scale',
+      image: '/assets/aff/food-scale.svg',
     },
     {
-      title: 'Whey protein powder',
+      title: 'Optimum Nutrition Gold Standard Whey',
       desc: 'Protein preserves muscle during a deficit. The single most important macro to hit.',
-      query: 'whey protein powder unflavored',
-      image: 'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=300&q=80',
+      query: 'Optimum Nutrition Gold Standard Whey',
+      image: '/assets/aff/whey-protein.svg',
     },
     {
       title: 'Meal prep containers',
       desc: 'Pre-portion meals to remove daily calorie guesswork. Compounds with the food scale.',
-      query: 'meal prep containers bento glass',
-      image: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=300&q=80',
+      query: 'Prep Naturals glass meal prep containers',
+      image: '/assets/aff/meal-prep.svg',
     },
     {
       title: 'Pill organizer for vitamins',
       desc: 'Keep micronutrients consistent during a deficit when food volume drops.',
-      query: 'weekly pill organizer vitamins',
-      image: 'https://images.unsplash.com/photo-1550572017-edd951b55104?w=300&q=80',
+      query: 'AUVON weekly pill organizer vitamins',
+      image: '/assets/aff/vitamins.svg',
     },
   ];
 
@@ -149,9 +149,9 @@
       if (!row) return;
       row.innerHTML = CALORIE_DEFICIT_AFFILIATES.map(function (item) {
         const url = buildAmazonUrl(item.query);
-        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
+        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" data-product="' + item.title + '" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
           '<div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">' +
-            '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
+            '<img src="' + item.image + '" alt="' + item.title + '" width="400" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
           '</div>' +
           '<div class="p-3">' +
             '<p class="text-sm font-semibold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">' + item.title + '</p>' +

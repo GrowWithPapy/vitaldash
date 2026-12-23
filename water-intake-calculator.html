@@ -35,7 +35,12 @@
   {"@context":"https://schema.org","@type":"WebApplication","name":"Water Intake Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Daily water intake target based on bodyweight with adjustments for exercise, climate, life stage, and altitude.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Gaston","url":"https://vitaldash.io/about"}}
   </script>
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230ea5e9'/%3E%3Cpath d='M30 55 L42 67 L72 37' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <script>
     (function () {
@@ -48,7 +53,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=a3fa4a36" />
 
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -407,7 +412,7 @@
         </details>
         <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
           <summary class="font-semibold text-sm cursor-pointer">How does exercise change my water needs?</summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Each hour of moderate exercise adds roughly 500-700 mL to your daily target. For training over 60 minutes or in heat, electrolyte loss matters too: plain water alone won't replenish sodium, potassium, and magnesium lost through sweat. <a href="https://www.amazon.com/s?k=electrolyte+powder+packets&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" class="text-brand-600 dark:text-brand-400 hover:underline">See electrolyte powders on Amazon</a>.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Each hour of moderate exercise adds roughly 500-700 mL to your daily target. For training over 60 minutes or in heat, electrolyte loss matters too: plain water alone won't replenish sodium, potassium, and magnesium lost through sweat. <a href="https://www.amazon.com/s?k=LMNT+Electrolyte+Drink+Mix&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" data-product="LMNT Electrolyte Drink Mix" class="text-brand-600 dark:text-brand-400 hover:underline">See LMNT electrolyte mix on Amazon</a>.</p>
         </details>
         <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
           <summary class="font-semibold text-sm cursor-pointer">Can I drink too much water?</summary>
@@ -896,28 +901,28 @@
   }
   const WATER_AFFILIATES = [
     {
-      title: 'Insulated water bottle',
+      title: 'Hydro Flask 32 oz Bottle',
       desc: '24 to 32 oz capacity. Carries half a day\'s target in one fill, keeps it cold for hours.',
-      query: 'insulated water bottle 32oz',
-      image: 'https://images.unsplash.com/photo-1553787499-6f9133860278?w=300&q=80',
+      query: 'Hydro Flask 32 oz Bottle',
+      image: '/assets/aff/water-bottle.svg',
     },
     {
-      title: 'Smart water bottle with tracker',
+      title: 'HidrateSpark smart water bottle',
       desc: 'Logs each sip and reminds you to drink. The most effective behavior tool if you forget to hydrate.',
-      query: 'smart water bottle bluetooth tracker',
-      image: 'https://images.unsplash.com/photo-1523362628745-0c100150b504?w=300&q=80',
+      query: 'HidrateSpark smart water bottle',
+      image: '/assets/aff/smart-bottle.svg',
     },
     {
-      title: 'Electrolyte powder packets',
+      title: 'LMNT Electrolyte Drink Mix',
       desc: 'For workouts over 60 min or hot climates. Sodium, potassium, magnesium without the sugar.',
-      query: 'electrolyte powder packets sugar free',
-      image: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=300&q=80',
+      query: 'LMNT Electrolyte Drink Mix',
+      image: '/assets/aff/electrolytes.svg',
     },
     {
-      title: 'Filtered water pitcher',
+      title: 'Brita water filter pitcher',
       desc: 'Better-tasting water means more water consumed. The cheapest hydration upgrade most people skip.',
-      query: 'water filter pitcher brita',
-      image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300&q=80',
+      query: 'Brita water filter pitcher',
+      image: '/assets/aff/water-pitcher.svg',
     },
   ];
 
@@ -1021,9 +1026,9 @@
       if (!row) return;
       row.innerHTML = WATER_AFFILIATES.map(function (item) {
         const url = buildAmazonUrlWI(item.query);
-        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
+        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" data-product="' + item.title + '" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
           '<div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">' +
-            '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
+            '<img src="' + item.image + '" alt="' + item.title + '" width="400" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
           '</div>' +
           '<div class="p-3">' +
             '<p class="text-sm font-semibold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">' + item.title + '</p>' +

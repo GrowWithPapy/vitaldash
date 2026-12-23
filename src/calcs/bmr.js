@@ -5,28 +5,28 @@
   }
   const BMR_AFFILIATES = [
     {
-      title: 'Smart bathroom scale',
+      title: 'Withings Body Smart Scale',
       desc: 'BMR starts with an honest bodyweight. A consistent morning weigh-in beats a guess.',
-      query: 'smart bathroom scale bluetooth',
-      image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=300&q=80',
+      query: 'Withings Body Smart Scale',
+      image: '/assets/aff/smart-scale.svg',
     },
     {
-      title: 'Body fat calipers',
+      title: 'Accu-Measure Body Fat Caliper',
       desc: 'Katch-McArdle needs body fat. Calipers used the same way each time are enough for a comparison.',
-      query: 'body fat calipers skinfold accumeasure',
-      image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=300&q=80',
+      query: 'Accu-Measure Body Fat Caliper',
+      image: '/assets/aff/calipers.svg',
     },
     {
-      title: 'Flexible measuring tape',
+      title: 'MyoTape Body Tape Measure',
       desc: 'Pair a Navy body-fat estimate with this BMR page if you do not own calipers.',
-      query: 'myotape body measuring tape self retracting',
-      image: 'https://images.unsplash.com/photo-1590650153855-d9e808231d41?w=300&q=80',
+      query: 'MyoTape Body Tape Measure',
+      image: '/assets/aff/measuring-tape.svg',
     },
     {
-      title: 'Digital food scale',
+      title: 'Escali Primo Digital Food Scale',
       desc: 'Once BMR becomes a TDEE target, weighed portions tell you if the estimate was close.',
-      query: 'digital kitchen food scale grams ounces',
-      image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&q=80',
+      query: 'Escali Primo Digital Food Scale',
+      image: '/assets/aff/food-scale.svg',
     },
   ];
 
@@ -108,9 +108,9 @@
       if (!row) return;
       row.innerHTML = BMR_AFFILIATES.map(function (item) {
         const url = buildAmazonUrlBMR(item.query);
-        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
+        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" data-product="' + item.title + '" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
           '<div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">' +
-            '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
+            '<img src="' + item.image + '" alt="' + item.title + '" width="400" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
           '</div>' +
           '<div class="p-3">' +
             '<p class="text-sm font-semibold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">' + item.title + '</p>' +

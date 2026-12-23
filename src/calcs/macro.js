@@ -5,28 +5,28 @@
   }
   const MACRO_AFFILIATES = [
     {
-      title: 'Digital food scale',
+      title: 'Escali Primo Digital Food Scale',
       desc: 'Gram targets only work if portions are weighed. Eyeballing protein is how macros drift.',
-      query: 'digital kitchen food scale grams ounces',
-      image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&q=80',
+      query: 'Escali Primo Digital Food Scale',
+      image: '/assets/aff/food-scale.svg',
     },
     {
       title: 'Meal prep containers',
       desc: 'Split the daily grams across boxes so lunch is already on target.',
-      query: 'meal prep containers bento glass',
-      image: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=300&q=80',
+      query: 'Prep Naturals glass meal prep containers',
+      image: '/assets/aff/meal-prep.svg',
     },
     {
-      title: 'Whey protein powder',
+      title: 'Optimum Nutrition Gold Standard Whey',
       desc: 'The fastest way to close a protein gap without blowing the calorie budget.',
-      query: 'whey protein powder unflavored',
-      image: 'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=300&q=80',
+      query: 'Optimum Nutrition Gold Standard Whey',
+      image: '/assets/aff/whey-protein.svg',
     },
     {
       title: 'Measuring cups and spoons',
       desc: 'Useful for oils, rice, and oats when a scale is not on the counter.',
-      query: 'stainless steel measuring cups spoons set',
-      image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=300&q=80',
+      query: 'OXO stainless steel measuring cups spoons set',
+      image: '/assets/aff/measuring-cups.svg',
     },
   ];
 
@@ -103,9 +103,9 @@
       if (!row) return;
       row.innerHTML = MACRO_AFFILIATES.map(function (item) {
         const url = buildAmazonUrlMacro(item.query);
-        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
+        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" data-product="' + item.title + '" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
           '<div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">' +
-            '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
+            '<img src="' + item.image + '" alt="' + item.title + '" width="400" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
           '</div>' +
           '<div class="p-3">' +
             '<p class="text-sm font-semibold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">' + item.title + '</p>' +

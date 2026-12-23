@@ -5,28 +5,28 @@
   }
   const PROTEIN_AFFILIATES = [
     {
-      title: 'Whey protein isolate',
+      title: 'Optimum Nutrition Gold Standard Whey',
       desc: 'The most efficient way to add 25g of protein to any meal or shake.',
-      query: 'whey protein isolate unflavored 5lb',
-      image: 'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=300&q=80',
+      query: 'Optimum Nutrition Gold Standard Whey',
+      image: '/assets/aff/whey-protein.svg',
     },
     {
-      title: 'Casein protein',
+      title: 'Optimum Nutrition Gold Standard Casein',
       desc: 'Slow-release protein. Drink at night to support overnight muscle protein synthesis.',
-      query: 'casein protein powder',
-      image: 'https://images.unsplash.com/photo-1505576391880-b3f9d713dc4f?w=300&q=80',
+      query: 'Optimum Nutrition Gold Standard Casein',
+      image: '/assets/aff/casein.svg',
     },
     {
       title: 'High-protein snack pack',
       desc: 'Beef jerky, Greek yogurt cups, or protein bars for hitting the target on busy days.',
-      query: 'high protein snack variety pack',
-      image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=300&q=80',
+      query: 'Quest Nutrition protein bar variety pack',
+      image: '/assets/aff/protein-snacks.svg',
     },
     {
       title: 'Frozen protein meals',
       desc: 'When meal prep falls apart, pre-portioned high-protein meals fill the gap.',
-      query: 'frozen high protein meals delivery',
-      image: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=300&q=80',
+      query: 'Real Good Foods high protein frozen meals',
+      image: '/assets/aff/frozen-meals.svg',
     },
   ];
 
@@ -145,9 +145,9 @@
       if (!row) return;
       row.innerHTML = PROTEIN_AFFILIATES.map(function (item) {
         const url = buildAmazonUrlPI(item.query);
-        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
+        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" data-product="' + item.title + '" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
           '<div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">' +
-            '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
+            '<img src="' + item.image + '" alt="' + item.title + '" width="400" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
           '</div>' +
           '<div class="p-3">' +
             '<p class="text-sm font-semibold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">' + item.title + '</p>' +
