@@ -189,6 +189,29 @@
     };
   }
 
+  function macroGoalFromMode(mode) {
+    if (mode === 'cut') return 'lose';
+    if (mode === 'bulk') return 'build';
+    return 'maintain';
+  }
+
+  // cutCalories lets a page keep a custom deficit pace instead of the default 500 kcal gap.
+  function calorieTargetForGoal(tdee, mode, cutCalories) {
+    if (!tdee || tdee <= 0) return null;
+    if (mode === 'cut') {
+      const cut = cutCalories != null && cutCalories > 0 ? cutCalories : tdee - 500;
+      return Math.round(cut);
+    }
+    if (mode === 'bulk') return Math.round(tdee + 300);
+    return Math.round(tdee);
+  }
+
+  function goalModeLabel(mode) {
+    if (mode === 'cut') return 'Cut';
+    if (mode === 'bulk') return 'Lean bulk';
+    return 'Maintain';
+  }
+
   // Safe weekly-scale buffer around maintenance: +/- 100 kcal/day.
   function maintenanceCalorieRange(tdee) {
     if (!tdee || tdee <= 0) return null;

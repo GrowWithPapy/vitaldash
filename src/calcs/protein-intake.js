@@ -38,6 +38,7 @@
       status: 'active',
       goal: 'maintain',
       mealsPerDay: 4,
+      statusBeforeCut: 'active',
     };
 
     function $(id) { return document.getElementById(id); }
@@ -76,14 +77,42 @@
       });
     }
 
+    function currentGoal() {
+      return window.VitalDashPlan ? VitalDashPlan.getGoalMode() : 'maintain';
+    }
+
+    function publishPlan(plan) {
+      if (window.VitalDashPlan) VitalDashPlan.update(plan);
+    }
+
+    function applyGoalMode(mode) {
+      if (mode === 'cut') {
+        if (state.goal !== 'cut') state.statusBeforeCut = state.status;
+        if (state.status !== 'strength') state.status = 'strength';
+        state.goal = 'cut';
+      } else if (mode === 'bulk') {
+        if (state.goal === 'cut') state.status = state.statusBeforeCut || state.status;
+        if (state.status === 'sedentary') state.status = 'active';
+        state.goal = 'maintain';
+      } else {
+        if (state.goal === 'cut') state.status = state.statusBeforeCut || state.status;
+        state.goal = 'maintain';
+      }
+      updateStatusDisplay();
+    }
+
     function setStatus(status) {
       // The "cutting" button is shorthand for "strength training in a cut".
       if (status === 'cutting') {
         state.status = 'strength';
         state.goal = 'cut';
+        if (window.VitalDashPlan) VitalDashPlan.setGoalMode('cut', true);
       } else {
         state.status = status;
         state.goal = 'maintain';
+        if (window.VitalDashPlan && VitalDashPlan.getGoalMode() === 'cut') {
+          VitalDashPlan.setGoalMode('maintain', true);
+        }
       }
       updateStatusDisplay();
       recompute();
@@ -109,6 +138,8 @@
     }
 
     function compute() {
+      const mode = currentGoal();
+      applyGoalMode(mode);
       const range = proteinIntakeRange(state.weightKg, state.status, state.goal, state.age);
       if (!range) {
         $('pi-target').textContent = '--';
@@ -118,6 +149,7 @@
           const el = $('pi-food-' + i);
           if (el) el.querySelector('.pi-food-servings').textContent = '--';
         }
+        publishPlan({ ready: false, goalMode: mode, title: 'Protein Intake Calculator', path: '/protein-intake-calculator' });
         return;
       }
 
@@ -132,6 +164,15 @@
         const el = $('pi-food-' + i);
         if (!el) return;
         el.querySelector('.pi-food-servings').textContent = item.servings.toFixed(1);
+      });
+
+      publishPlan({
+        ready: true,
+        goalMode: mode,
+        title: 'Protein Intake Calculator',
+        path: '/protein-intake-calculator',
+        protein: range.target,
+        pace: mode === 'cut' ? 'Higher protein to hold muscle in a deficit' : (mode === 'bulk' ? 'Protein for a lean bulk' : 'Protein for maintenance'),
       });
     }
 
@@ -197,6 +238,14 @@
 
         updateStatusDisplay();
         updateMealsDisplay();
+        if (window.VitalDashPlan) {
+          VitalDashPlan.bind({
+            calculator: 'protein-intake',
+            title: 'Protein Intake Calculator',
+            defaultGoal: 'maintain',
+            onGoalChange: function () { recompute(); },
+          });
+        }
         renderAffiliates();
         recompute();
       } catch (err) {

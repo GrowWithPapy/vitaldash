@@ -59,6 +59,8 @@ for slug in "${SLUGS[@]}"; do
       "$main_file" \
       src/shared/calc-page-footer.html \
       src/shared/formulas.js \
+      src/shared/plan-card.html \
+      src/shared/plan-card.js \
       "$calc_file" \
       src/shared/analytics-events.html \
       src/shared/cookie-banner.html \

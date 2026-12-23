@@ -78,8 +78,17 @@
       none: 'bg-white/20 border-white/30 text-white',
     };
 
+    function currentGoal() {
+      return window.VitalDashPlan ? VitalDashPlan.getGoalMode() : 'cut';
+    }
+
+    function publishPlan(plan) {
+      if (window.VitalDashPlan) VitalDashPlan.update(plan);
+    }
+
     function compute() {
       const dailyDeficit = deficitFromTimeline(state.targetLossKg, state.timelineWeeks);
+      const mode = currentGoal();
 
       if (!dailyDeficit || !state.tdee || dailyDeficit > state.tdee) {
         $('cd-deficit-value').textContent = '--';
@@ -92,12 +101,14 @@
         $('cd-deficit-bar').style.width = '0%';
         $('cd-deficit-bar').className = 'h-full rounded-full transition-all duration-300 ' + BAR_COLOR.none;
         updateComparisonTable(state.targetLossKg, state.tdee);
+        publishPlan({ ready: false, goalMode: mode, title: 'Calorie Deficit Calculator', path: '/calorie-deficit-calculator' });
         return;
       }
 
       const safety = deficitSafetyLevel(dailyDeficit, state.tdee);
       const split = dietExerciseSplit(dailyDeficit, state.exerciseShare);
-      const targetIntake = state.tdee - split.fromDiet;
+      const cutIntake = state.tdee - split.fromDiet;
+      const targetIntake = calorieTargetForGoal(state.tdee, mode, cutIntake);
       const deficitPct = (dailyDeficit / state.tdee) * 100;
 
       $('cd-deficit-value').textContent = Math.round(dailyDeficit).toLocaleString();
@@ -115,6 +126,20 @@
       $('cd-split-readout').textContent = Math.round(state.exerciseShare * 100) + '% from exercise';
 
       updateComparisonTable(state.targetLossKg, state.tdee);
+
+      const pace = mode === 'cut'
+        ? Math.round(dailyDeficit).toLocaleString() + ' kcal/day deficit'
+        : (mode === 'bulk' ? 'Lean bulk: TDEE + 300 kcal' : 'Maintenance: eat at TDEE');
+      const timeline = mode === 'cut' ? state.timelineWeeks + ' week timeline' : null;
+      publishPlan({
+        ready: true,
+        goalMode: mode,
+        title: 'Calorie Deficit Calculator',
+        path: '/calorie-deficit-calculator',
+        calories: targetIntake,
+        pace: pace,
+        timeline: timeline,
+      });
     }
 
     function updateComparisonTable(targetLossKg, tdee) {
@@ -221,6 +246,15 @@
 
         const yearEl = document.getElementById('year');
         if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        if (window.VitalDashPlan) {
+          VitalDashPlan.bind({
+            calculator: 'calorie-deficit',
+            title: 'Calorie Deficit Calculator',
+            defaultGoal: 'cut',
+            onGoalChange: function () { recompute(); },
+          });
+        }
 
         recompute();
         renderAffiliates();

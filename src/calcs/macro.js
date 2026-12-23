@@ -35,7 +35,7 @@
       units: 'imperial',
       kcal: 2200,
       weightKg: 70,
-      goal: 'lose',
+      goal: 'maintain',
       diet: 'balanced',
     };
 
@@ -78,16 +78,33 @@
       $(prefix + '-meta').textContent = item ? item.kcal + ' kcal · ' + item.pct + '%' : '-- kcal · --%';
     }
 
+    function currentGoal() {
+      return window.VitalDashPlan ? VitalDashPlan.getGoalMode() : 'maintain';
+    }
+
+    function publishPlan(plan) {
+      if (window.VitalDashPlan) VitalDashPlan.update(plan);
+    }
+
+    function syncGoalFromMode(mode) {
+      state.goal = macroGoalFromMode(mode);
+      updateGoalDisplay();
+    }
+
     function compute() {
-      const plan = macroPlan(state.kcal, state.weightKg, state.goal, state.diet);
+      const mode = currentGoal();
+      syncGoalFromMode(mode);
+      const target = calorieTargetForGoal(state.kcal, mode);
+      const plan = target ? macroPlan(target, state.weightKg, state.goal, state.diet) : null;
       if (!plan) {
         $('macro-kcal-readout').textContent = '-- kcal target';
         setMacro('macro-p', null);
         setMacro('macro-c', null);
         setMacro('macro-f', null);
+        publishPlan({ ready: false, goalMode: mode, title: 'Macro Calculator', path: '/macro-calculator' });
         return;
       }
-      $('macro-kcal-readout').textContent = Math.round(state.kcal).toLocaleString() + ' kcal target';
+      $('macro-kcal-readout').textContent = Math.round(target).toLocaleString() + ' kcal target';
       setMacro('macro-p', plan.protein);
       setMacro('macro-c', plan.carbs);
       setMacro('macro-f', plan.fat);
@@ -96,6 +113,17 @@
       $('macro-bar-f').style.width = plan.fat.pct + '%';
       const floor = Math.round(proteinFloorGrams(state.weightKg, state.goal, state.diet));
       $('macro-floor-note').textContent = 'Protein floor for this goal: ' + floor + ' g. The split rises to that floor if needed.';
+      publishPlan({
+        ready: true,
+        goalMode: mode,
+        title: 'Macro Calculator',
+        path: '/macro-calculator',
+        calories: target,
+        protein: plan.protein.g,
+        carbs: plan.carbs.g,
+        fat: plan.fat.g,
+        pace: mode === 'cut' ? 'Cut: entered calories minus 500' : (mode === 'bulk' ? 'Lean bulk: entered calories plus 300' : 'Entered calories treated as maintenance'),
+      });
     }
 
     function renderAffiliates() {
@@ -165,9 +193,14 @@
         });
         document.querySelectorAll('.macro-goal-btn').forEach(function (b) {
           b.addEventListener('click', function () {
-            state.goal = b.dataset.macroGoal;
-            updateGoalDisplay();
-            recompute();
+            const g = b.dataset.macroGoal;
+            const mode = g === 'lose' ? 'cut' : (g === 'build' ? 'bulk' : 'maintain');
+            if (window.VitalDashPlan) VitalDashPlan.setGoalMode(mode, true);
+            else {
+              state.goal = g;
+              updateGoalDisplay();
+              recompute();
+            }
           });
         });
         document.querySelectorAll('.macro-diet-btn').forEach(function (b) {
@@ -190,6 +223,15 @@
 
         const yearEl = document.getElementById('year');
         if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        if (window.VitalDashPlan) {
+          VitalDashPlan.bind({
+            calculator: 'macro',
+            title: 'Macro Calculator',
+            defaultGoal: 'maintain',
+            onGoalChange: function () { recompute(); },
+          });
+        }
 
         recompute();
         renderAffiliates();
