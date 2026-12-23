@@ -52,7 +52,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="/styles.css?v=3941f75e" />
+  <link rel="stylesheet" href="/styles.css?v=73b39925" />
 
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -272,6 +272,24 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Lean mass index and natural range</p>
               </div>
             </a>
+            <a href="/carb-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-yellow-100 dark:bg-yellow-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-yellow-600 dark:text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">Carb Calculator</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Daily carb grams by diet style</p>
+              </div>
+            </a>
+            <a href="/army-body-fat-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-green-100 dark:bg-green-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-green-600 dark:text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">Army Body Fat</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Army tape test and Navy method</p>
+              </div>
+            </a>
             <a href="/vo2-max-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
               <div class="w-8 h-8 rounded-md bg-pink-100 dark:bg-pink-900/40 flex items-center justify-center flex-shrink-0">
                 <svg class="w-4 h-4 text-pink-600 dark:text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
@@ -369,7 +387,7 @@
         <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Worked example</p>
         <p>Wake at 7:00 AM, 15 minutes to fall asleep, 5 cycles: 7.5 hours of sleep plus 15 minutes latency. Bedtime is 11:15 PM. Six cycles push bedtime to 9:45 PM. Four cycles push it to 12:45 AM.</p>
         <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Limits</p>
-        <p>Cycle length is not a fixed 90 minutes for every person. Age, alcohol, and sleep debt change the mix of deep sleep and REM. The National Sleep Foundation recommends 7 to 9 hours for adults 18 to 64. Use 5 or 6 cycles as the regular target.</p>
+        <p>Cycle length is not a fixed 90 minutes for every person. Age, alcohol, and sleep debt change the mix of deep sleep and REM. The National Sleep Foundation recommends 7 to 9 hours for adults 18 to 64. Use 5 or 6 cycles as the regular target. The longer bedtime tables live in <a href="/guides/sleep-cycles-explained" class="text-brand-600 dark:text-brand-400 hover:underline">sleep cycles explained</a>.</p>
         <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Sources</p>
         <ul class="list-disc pl-5 space-y-1">
           <li>Carskadon MA, Dement WC. Normal human sleep: an overview. In Principles and Practice of Sleep Medicine.</li>
@@ -410,10 +428,29 @@
           <p class="text-sm font-semibold">BMI Calculator</p>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Category, chart, and ideal weight</p>
         </a>
+        <a href="/carb-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Carb Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily carb grams by diet style</p>
+        </a>
+        <a href="/army-body-fat-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Army Body Fat</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Army tape test and Navy method</p>
+        </a>
         <a href="/methodology" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
           <p class="text-sm font-semibold">All formulas</p>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Methodology with cited sources</p>
         </a>
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <div class="flex items-end justify-between gap-3 mb-3">
+        <h2 class="text-base font-bold">Related Guides</h2>
+        <a href="/guides/" class="text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline">All guides</a>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="/guides/sleep-cycles-explained" class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 transition-colors">Sleep cycles explained</a>
+        <a href="/guides/vo2-max-chart-by-age" class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 transition-colors">VO2 max chart by age</a>
       </div>
     </section>
 
@@ -506,6 +543,10 @@
         <a href="/ffmi-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">FFMI</a>
         <span aria-hidden="true">·</span>
         <a href="/vo2-max-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">VO2 Max</a>
+        <span aria-hidden="true">·</span>
+        <a href="/carb-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Carbs</a>
+        <span aria-hidden="true">·</span>
+        <a href="/army-body-fat-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Army BF</a>
         <span aria-hidden="true">·</span>
         <a href="/about" class="hover:text-brand-600 dark:hover:text-brand-400">About</a>
         <span aria-hidden="true">·</span>
@@ -1414,6 +1455,111 @@
       }
       return { name: z.name, low: low, high: high };
     });
+  }
+
+  // ============= CARB TARGETS =============
+  // Diet-style midpoints: balanced 50% (45-55), low-carb 25% (20-30),
+  // keto 8% (<10), high-carb athlete 60% (55-65). Carbs = 4 kcal/g.
+  // Fiber: 14 g per 1,000 kcal (Institute of Medicine / NASEM DRI).
+  function carbDietPercent(diet, goal) {
+    const base = {
+      balanced: 0.50,
+      'low-carb': 0.25,
+      keto: 0.08,
+      athlete: 0.60,
+    };
+    let pct = base[diet] != null ? base[diet] : base.balanced;
+    if (goal === 'endurance' && diet !== 'keto') pct = Math.min(0.65, pct + 0.05);
+    if (goal === 'lose' && diet === 'balanced') pct = 0.45;
+    if (goal === 'build' && diet === 'balanced') pct = 0.50;
+    return pct;
+  }
+
+  function carbGoalFromMode(mode, currentGoal) {
+    if (currentGoal === 'endurance' && mode === 'maintain') return 'endurance';
+    if (mode === 'cut') return 'lose';
+    if (mode === 'bulk') return 'build';
+    return 'maintain';
+  }
+
+  function carbModeFromGoal(goal) {
+    if (goal === 'lose') return 'cut';
+    if (goal === 'build') return 'bulk';
+    return 'maintain';
+  }
+
+  function carbPlan(targetKcal, diet, goal, meals, weightKg) {
+    if (!targetKcal || targetKcal <= 0) return null;
+    const mealCount = meals === 4 ? 4 : 3;
+    const pct = carbDietPercent(diet, goal);
+    let carbG = (targetKcal * pct) / 4;
+    const proteinPerKg = goal === 'lose' ? 2.0 : 1.6;
+    const proteinG = weightKg && weightKg > 0 ? proteinPerKg * weightKg : (targetKcal * 0.30) / 4;
+    let fatG = (targetKcal - proteinG * 4 - carbG * 4) / 9;
+    const fatFloor = weightKg && weightKg > 0 ? 0.6 * weightKg : (targetKcal * 0.20) / 9;
+    if (fatG < fatFloor) {
+      fatG = fatFloor;
+      carbG = Math.max(0, (targetKcal - proteinG * 4 - fatG * 9) / 4);
+    }
+    const grams = Math.round(carbG);
+    return {
+      pct: Math.round((grams * 4 / targetKcal) * 100),
+      grams: grams,
+      kcal: grams * 4,
+      perMeal: Math.round(grams / mealCount),
+      fiber: Math.round((targetKcal / 1000) * 14),
+      meals: mealCount,
+      protein: Math.round(proteinG),
+      fat: Math.round(fatG),
+    };
+  }
+
+  // ============= ARMY / NAVY BODY FAT =============
+  // Army 2023 one-site (AR 600-9 / Army Directive 2023-11), inches and pounds.
+  // Men: %BF = -26.97 - (0.12 x lb) + (1.99 x abdomen in)
+  // Women: %BF = -9.15 - (0.015 x lb) + (1.27 x abdomen in)
+  // Round to the nearest whole percent, matching DA Form 5500/5501 samples.
+  function armyOneSiteBodyFat(weightLb, abdomenIn, gender) {
+    if (!weightLb || weightLb <= 0 || !abdomenIn || abdomenIn <= 0) return null;
+    if (gender === 'female') return -9.15 - (0.015 * weightLb) + (1.27 * abdomenIn);
+    return -26.97 - (0.12 * weightLb) + (1.99 * abdomenIn);
+  }
+
+  // Legacy Army multi-site uses the Hodgdon-Beckett equations. Army women
+  // measure waist at the navel; Navy women measure at the narrowest point.
+  function armyLegacyBodyFatMale(abdomenIn, neckIn, heightIn) {
+    return navyBodyFatMale(abdomenIn, neckIn, heightIn);
+  }
+
+  function armyLegacyBodyFatFemale(waistIn, hipIn, neckIn, heightIn) {
+    return navyBodyFatFemale(waistIn, hipIn, neckIn, heightIn);
+  }
+
+  // AR 600-9 Table B-2 maximum allowable percent body fat.
+  function armyMaxBodyFat(age, gender) {
+    if (!age || age < 17) return null;
+    const female = gender === 'female';
+    if (age <= 20) return female ? 30 : 20;
+    if (age <= 27) return female ? 32 : 22;
+    if (age <= 39) return female ? 34 : 24;
+    return female ? 36 : 26;
+  }
+
+  function armyAgeBand(age) {
+    if (age <= 20) return '17-20';
+    if (age <= 27) return '21-27';
+    if (age <= 39) return '28-39';
+    return '40+';
+  }
+
+  function armyCompliance(bfRounded, age, gender) {
+    const max = armyMaxBodyFat(age, gender);
+    if (bfRounded == null || max == null) return null;
+    return {
+      max: max,
+      band: armyAgeBand(age),
+      pass: bfRounded <= max,
+    };
   }
 
   // ============= STATS =============
