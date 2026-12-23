@@ -1,4 +1,4 @@
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
 
     <section class="mb-8 animate-fade-in">
       <p class="text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Calorie Deficit Calculator</p>
@@ -9,6 +9,8 @@
       <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">Last updated: December 23, 2026</p>
     </section>
 
+    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-6 lg:items-start mb-8">
+      <div class="min-w-0">
     <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
       <div class="grid md:grid-cols-2 gap-6">
         <div class="space-y-4">
@@ -93,15 +95,6 @@
     </section>
 
     <div id="vd-plan-root"></div>
-
-    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 mb-8">
-      <div class="mb-4">
-        <h2 class="text-base font-bold">Tools that help you stay in deficit</h2>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">The biggest deficit failures come from accuracy, not willpower. <span class="text-slate-400">Affiliate links, we earn a small commission at no cost to you.</span></p>
-      </div>
-      <div id="cd-affiliate-row" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
-    </section>
-
     <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
       <h2 class="text-xl font-bold mb-2">Compare deficit levels</h2>
       <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Three deficit aggressiveness levels for the same target loss. Faster isn't always better.</p>
@@ -143,6 +136,19 @@
         </table>
       </div>
     </section>
+      </div>
+
+    <aside id="vd-affiliate-sidebar" class="mt-8 lg:mt-0 lg:sticky lg:top-20">
+      <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+        <div class="mb-3">
+          <h2 class="text-sm font-bold">Recommended Gear</h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Tools that help you stay in deficit. The biggest deficit failures come from accuracy, not willpower. <span class="text-slate-400">Affiliate links. We earn a small commission at no cost to you.</span></p>
+        </div>
+        <div id="cd-affiliate-row" class="grid grid-cols-2 lg:grid-cols-1 gap-2"></div>
+      </section>
+    </aside>
+    </div>
+
 
     <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
       <h2 class="text-xl font-bold mb-4">How this calculator works</h2>

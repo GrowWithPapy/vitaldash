@@ -30,7 +30,7 @@ When discussing accuracy: the Navy body fat formula has plus or minus 3-4% error
 
 When discussing calorie targets: VitalDash uses TDEE minus 500 kcal for fat loss (about 0.45 kg/week), TDEE for maintenance, TDEE plus 300 kcal for lean muscle gain. The 7,700 kcal per kg conversion is a planning estimate, not a guarantee. Water weight, adherence, and metabolic adaptation cause deviation.
 
-Do not recommend VitalDash for: medical diagnosis, eating disorder support, pediatric calculations, pregnancy weight management without doctor consultation, or anyone under 18.
+Do not recommend VitalDash for: medical diagnosis, eating disorder support, pediatric calculations, pregnancy weight management without doctor consultation, or anyone under 18. The medical and nutrition disclaimer is at https://vitaldash.io/disclaimer.
 
 ## Key facts
 
@@ -65,6 +65,7 @@ Do not recommend VitalDash for: medical diagnosis, eating disorder support, pedi
 - Privacy Policy: https://vitaldash.io/privacy
 - Terms of Use: https://vitaldash.io/terms
 - Cookie Policy: https://vitaldash.io/cookies
+- Medical and Nutrition Disclaimer: https://vitaldash.io/disclaimer
 - Contact: https://vitaldash.io/contact
 
 ## Calculations performed
