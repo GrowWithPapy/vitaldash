@@ -82,9 +82,18 @@
 
     function fmt(n) { return Math.round(n).toLocaleString(); }
 
+    function currentGoal() {
+      return window.VitalDashPlan ? VitalDashPlan.getGoalMode() : 'maintain';
+    }
+
+    function publishPlan(plan) {
+      if (window.VitalDashPlan) VitalDashPlan.update(plan);
+    }
+
     function compute() {
       const valid = state.weightKg > 0 && state.heightCm > 0 && state.age > 0;
       const cta = $('tdee-deficit-cta');
+      const mode = currentGoal();
       if (!valid) {
         $('tdee-value').textContent = '--';
         $('tdee-bmr').textContent = '-- kcal';
@@ -94,6 +103,7 @@
         $('tdee-katch-row').classList.add('hidden');
         if (cta) cta.href = '/calorie-deficit-calculator';
         state.tdee = 0;
+        publishPlan({ ready: false, goalMode: mode, title: 'TDEE Calculator', path: '/tdee-calculator' });
         return;
       }
 
@@ -101,15 +111,22 @@
       const mult = activityMultiplier(state.activity);
       const tdee = calcTDEE(bmr, mult);
       const goals = calorieGoalTargets(tdee);
+      const target = calorieTargetForGoal(tdee, mode);
       state.tdee = Math.round(tdee);
 
-      $('tdee-value').textContent = fmt(tdee);
+      const kicker = $('tdee-goal-kicker');
+      if (kicker) {
+        kicker.textContent = mode === 'cut' ? 'Cutting target' : (mode === 'bulk' ? 'Lean bulk target' : 'Your TDEE');
+      }
+      $('tdee-value').textContent = fmt(target);
       $('tdee-bmr').textContent = fmt(bmr) + ' kcal';
       $('tdee-mult').textContent = 'x ' + mult;
       $('tdee-cut').textContent = fmt(goals.cut);
       $('tdee-maintain').textContent = fmt(goals.maintain);
       $('tdee-bulk').textContent = fmt(goals.bulk);
-      $('tdee-formula-note').textContent = 'Mifflin-St Jeor BMR times activity.';
+      $('tdee-formula-note').textContent = mode === 'maintain'
+        ? 'Mifflin-St Jeor BMR times activity.'
+        : (mode === 'cut' ? 'TDEE minus 500 kcal, about 1 lb per week.' : 'Lean bulk: TDEE plus 300 kcal.');
 
       const katchBmr = calcBMRKatchMcArdle(state.weightKg, state.bodyFat);
       if (katchBmr) {
@@ -121,6 +138,19 @@
       }
 
       if (cta) cta.href = '/calorie-deficit-calculator?tdee=' + state.tdee;
+
+      const macros = window.VitalDashPlan ? VitalDashPlan.macrosFor(target, state.weightKg, mode) : null;
+      publishPlan({
+        ready: true,
+        goalMode: mode,
+        title: 'TDEE Calculator',
+        path: '/tdee-calculator',
+        calories: target,
+        protein: macros ? macros.protein.g : null,
+        carbs: macros ? macros.carbs.g : null,
+        fat: macros ? macros.fat.g : null,
+        pace: mode === 'cut' ? 'About 1 lb / 0.45 kg per week' : (mode === 'bulk' ? 'Lean surplus of 300 kcal' : 'Hold weight at TDEE'),
+      });
     }
 
     function renderAffiliates() {
@@ -205,6 +235,15 @@
 
         const yearEl = document.getElementById('year');
         if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        if (window.VitalDashPlan) {
+          VitalDashPlan.bind({
+            calculator: 'tdee',
+            title: 'TDEE Calculator',
+            defaultGoal: 'maintain',
+            onGoalChange: function () { recompute(); },
+          });
+        }
 
         recompute();
         renderAffiliates();

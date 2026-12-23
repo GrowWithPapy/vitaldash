@@ -98,6 +98,14 @@
       return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     }
 
+    function currentGoal() {
+      return window.VitalDashPlan ? VitalDashPlan.getGoalMode() : 'cut';
+    }
+
+    function publishPlan(plan) {
+      if (window.VitalDashPlan) VitalDashPlan.update(plan);
+    }
+
     function resetOutputs() {
       $('wl-goal-date').textContent = '--';
       $('wl-weeks').textContent = 'Enter a goal below current weight.';
@@ -109,9 +117,11 @@
       $('wl-milestones').innerHTML = '';
       $('wl-deficit-cta').href = '/calorie-deficit-calculator';
       state.tdee = 0;
+      publishPlan({ ready: false, goalMode: currentGoal(), title: 'Weight Loss Calculator', path: '/weight-loss-calculator' });
     }
 
     function compute() {
+      const mode = currentGoal();
       const valid = state.weightKg > 0 && state.goalKg > 0 && state.heightCm > 0 && state.age > 0 && state.goalKg < state.weightKg;
       if (!valid) {
         resetOutputs();
@@ -144,20 +154,32 @@
       const pct = weightLossPercent(state.weightKg, state.goalKg);
       const rawTarget = tdee - dailyDeficit;
       const floor = calorieSafetyFloor(state.gender);
-      const target = Math.round(rawTarget);
+      const target = calorieTargetForGoal(tdee, mode, rawTarget);
+      const kicker = $('wl-goal-kicker');
 
-      $('wl-goal-date').textContent = formatDate(goalDate);
-      $('wl-weeks').textContent = weeks.toFixed(1) + ' weeks at this pace.';
+      if (mode === 'cut') {
+        if (kicker) kicker.textContent = 'Estimated goal date';
+        $('wl-goal-date').textContent = formatDate(goalDate);
+        $('wl-weeks').textContent = weeks.toFixed(1) + ' weeks at this pace.';
+      } else if (mode === 'maintain') {
+        if (kicker) kicker.textContent = 'Maintenance target';
+        $('wl-goal-date').textContent = fmt(target);
+        $('wl-weeks').textContent = 'Hold weight at TDEE. No loss date in maintain mode.';
+      } else {
+        if (kicker) kicker.textContent = 'Lean bulk target';
+        $('wl-goal-date').textContent = fmt(target);
+        $('wl-weeks').textContent = 'TDEE plus 300 kcal. Goal date applies in Cut mode.';
+      }
       $('wl-to-lose').textContent = formatWeight(lossKg);
       $('wl-pct').textContent = pct.toFixed(1) + '%';
       $('wl-tdee').textContent = fmt(tdee) + ' kcal';
       $('wl-target').textContent = fmt(target) + ' kcal';
 
       const warn = $('wl-warning');
-      if (target < floor) {
+      if (mode === 'cut' && target < floor) {
         warn.classList.remove('hidden');
         warn.textContent = 'Target is under the ' + floor + ' kcal safety floor. Slow the pace or add activity before eating this low.';
-      } else if (dailyDeficit / tdee > 0.25) {
+      } else if (mode === 'cut' && dailyDeficit / tdee > 0.25) {
         warn.classList.remove('hidden');
         warn.textContent = 'This deficit is above 25% of TDEE. That pace is hard to hold and raises muscle-loss risk.';
       } else {
@@ -181,6 +203,23 @@
       }).join('');
 
       $('wl-deficit-cta').href = '/calorie-deficit-calculator?tdee=' + state.tdee;
+
+      const macros = window.VitalDashPlan ? VitalDashPlan.macrosFor(target, state.weightKg, mode) : null;
+      const paceLabel = state.pace === 'custom'
+        ? Math.round(dailyDeficit) + ' kcal/day deficit'
+        : state.pace + ' lb / week';
+      publishPlan({
+        ready: true,
+        goalMode: mode,
+        title: 'Weight Loss Calculator',
+        path: '/weight-loss-calculator',
+        calories: target,
+        protein: macros ? macros.protein.g : null,
+        carbs: macros ? macros.carbs.g : null,
+        fat: macros ? macros.fat.g : null,
+        pace: mode === 'cut' ? paceLabel : (mode === 'bulk' ? 'Lean bulk: TDEE + 300 kcal' : 'Maintain at TDEE'),
+        timeline: mode === 'cut' ? ('Goal date ' + formatDate(goalDate) + ', ' + weeks.toFixed(1) + ' weeks') : null,
+      });
     }
 
     function renderAffiliates() {
@@ -268,6 +307,15 @@
 
         const yearEl = document.getElementById('year');
         if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        if (window.VitalDashPlan) {
+          VitalDashPlan.bind({
+            calculator: 'weight-loss',
+            title: 'Weight Loss Calculator',
+            defaultGoal: 'cut',
+            onGoalChange: function () { recompute(); },
+          });
+        }
 
         recompute();
         renderAffiliates();

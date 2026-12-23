@@ -1,0 +1,53 @@
+  <template id="vd-goal-toggle-tpl">
+    <div class="vd-goal-toggle flex items-center bg-white/15 rounded-lg p-0.5 text-[11px] font-semibold" role="tablist" aria-label="Goal mode">
+      <button type="button" data-vd-goal="cut" class="vd-goal-btn flex-1 px-2 py-1.5 rounded-md transition-all" role="tab">Cut</button>
+      <button type="button" data-vd-goal="maintain" class="vd-goal-btn flex-1 px-2 py-1.5 rounded-md transition-all" role="tab">Maintain</button>
+      <button type="button" data-vd-goal="bulk" class="vd-goal-btn flex-1 px-2 py-1.5 rounded-md transition-all" role="tab">Bulk</button>
+    </div>
+    <p class="vd-goal-hint text-[10px] mt-1.5 mb-3 opacity-80 leading-snug">Cut: TDEE minus 500. Maintain: TDEE. Lean bulk: TDEE plus 300.</p>
+  </template>
+
+  <template id="vd-plan-card-tpl">
+    <section id="vd-plan-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400">My Plan</p>
+          <h2 class="text-lg font-bold mt-0.5">Copy or download this plan</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">A snapshot of the calorie target, macros, and goal mode currently on screen.</p>
+        </div>
+        <span id="vd-plan-goal-chip" class="inline-flex self-start px-2.5 py-1 text-[11px] font-semibold rounded-full bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">Maintain</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3">
+          <p class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Daily calories</p>
+          <p id="vd-plan-kcal" class="text-xl font-bold tabular-nums mt-0.5">--</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3">
+          <p class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Protein</p>
+          <p id="vd-plan-protein" class="text-xl font-bold tabular-nums mt-0.5">--</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3">
+          <p class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Carbs</p>
+          <p id="vd-plan-carbs" class="text-xl font-bold tabular-nums mt-0.5">--</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3">
+          <p class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Fat</p>
+          <p id="vd-plan-fat" class="text-xl font-bold tabular-nums mt-0.5">--</p>
+        </div>
+      </div>
+
+      <p id="vd-plan-extra" class="hidden text-xs text-slate-500 dark:text-slate-400 mb-4"></p>
+
+      <div class="flex flex-col sm:flex-row gap-2">
+        <button type="button" id="vd-plan-copy" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors">
+          Copy Plan
+        </button>
+        <button type="button" id="vd-plan-download" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-semibold transition-colors">
+          Download Plan
+        </button>
+        <p id="vd-plan-status" class="sm:ml-auto self-center text-xs font-medium text-emerald-600 dark:text-emerald-400 min-h-[1rem]" aria-live="polite"></p>
+      </div>
+      <canvas id="vd-plan-canvas" class="hidden" width="2400" height="1260" aria-hidden="true"></canvas>
+    </section>
+  </template>

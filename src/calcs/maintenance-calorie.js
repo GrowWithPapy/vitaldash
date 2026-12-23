@@ -81,7 +81,16 @@
 
     function fmt(n) { return Math.round(n).toLocaleString(); }
 
+    function currentGoal() {
+      return window.VitalDashPlan ? VitalDashPlan.getGoalMode() : 'maintain';
+    }
+
+    function publishPlan(plan) {
+      if (window.VitalDashPlan) VitalDashPlan.update(plan);
+    }
+
     function compute() {
+      const mode = currentGoal();
       let bmr = 0;
       let tdee = 0;
       if (state.tdeeOverride >= 1000) {
@@ -100,13 +109,46 @@
         $('mc-value').textContent = '--';
         $('mc-low').textContent = '-- kcal';
         $('mc-high').textContent = '-- kcal';
+        publishPlan({ ready: false, goalMode: mode, title: 'Maintenance Calorie Calculator', path: '/maintenance-calorie-calculator' });
         return;
       }
-      $('mc-value').textContent = fmt(range.target);
-      $('mc-low').textContent = fmt(range.low) + ' kcal';
-      $('mc-high').textContent = fmt(range.high) + ' kcal';
+
+      const target = calorieTargetForGoal(tdee, mode);
+      const kicker = $('mc-goal-kicker');
+      if (kicker) {
+        kicker.textContent = mode === 'cut' ? 'Cutting calories' : (mode === 'bulk' ? 'Lean bulk calories' : 'Maintenance calories');
+      }
+      $('mc-value').textContent = fmt(target);
+      if (mode === 'maintain') {
+        $('mc-low').textContent = fmt(range.low) + ' kcal';
+        $('mc-high').textContent = fmt(range.high) + ' kcal';
+        $('mc-source-note').textContent = state.tdeeOverride >= 1000
+          ? 'Using the TDEE you entered.'
+          : 'Equals estimated TDEE from Mifflin-St Jeor.';
+      } else if (mode === 'cut') {
+        $('mc-low').textContent = fmt(range.target) + ' kcal';
+        $('mc-high').textContent = fmt(target) + ' kcal';
+        $('mc-source-note').textContent = 'Cut: maintenance minus 500 kcal.';
+      } else {
+        $('mc-low').textContent = fmt(range.target) + ' kcal';
+        $('mc-high').textContent = fmt(target) + ' kcal';
+        $('mc-source-note').textContent = 'Lean bulk: maintenance plus 300 kcal.';
+      }
       const cta = $('mc-deficit-cta');
       if (cta) cta.href = '/calorie-deficit-calculator?tdee=' + range.target;
+
+      const macros = window.VitalDashPlan ? VitalDashPlan.macrosFor(target, state.weightKg, mode) : null;
+      publishPlan({
+        ready: true,
+        goalMode: mode,
+        title: 'Maintenance Calorie Calculator',
+        path: '/maintenance-calorie-calculator',
+        calories: target,
+        protein: macros ? macros.protein.g : null,
+        carbs: macros ? macros.carbs.g : null,
+        fat: macros ? macros.fat.g : null,
+        pace: mode === 'cut' ? 'TDEE minus 500 kcal' : (mode === 'bulk' ? 'TDEE plus 300 kcal' : '+/- 100 kcal hold range'),
+      });
     }
 
     function renderAffiliates() {
@@ -191,6 +233,15 @@
 
         const yearEl = document.getElementById('year');
         if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        if (window.VitalDashPlan) {
+          VitalDashPlan.bind({
+            calculator: 'maintenance-calorie',
+            title: 'Maintenance Calorie Calculator',
+            defaultGoal: 'maintain',
+            onGoalChange: function () { recompute(); },
+          });
+        }
 
         recompute();
         renderAffiliates();
