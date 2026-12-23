@@ -106,7 +106,7 @@
             More tools
             <svg class="w-3 h-3 transition-transform" id="more-tools-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div id="more-tools-menu" class="hidden absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1rem)] bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-lg p-2 z-50">
+          <div id="more-tools-menu" class="hidden absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1rem)] max-h-[70vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-lg p-2 z-50">
             <a href="/" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
               <div class="w-8 h-8 rounded-md bg-brand-100 dark:bg-brand-900/40 flex items-center justify-center flex-shrink-0">
                 <svg class="w-4 h-4 text-brand-600 dark:text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
@@ -132,6 +132,42 @@
               <div class="flex-1 min-w-0">
                 <p class="text-sm font-semibold leading-tight">Calorie Deficit</p>
                 <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Find your deficit and timeline</p>
+              </div>
+            </a>
+            <a href="/tdee-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-orange-100 dark:bg-orange-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-orange-600 dark:text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">TDEE Calculator</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Daily burn, cut, maintain, bulk</p>
+              </div>
+            </a>
+            <a href="/bmr-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-teal-100 dark:bg-teal-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-teal-600 dark:text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.5 3-4 5.5-4 9a4 4 0 0 0 8 0c0-3.5-2.5-6-4-9z"/><path d="M8 21h8"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">BMR Calculator</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Resting calorie burn</p>
+              </div>
+            </a>
+            <a href="/macro-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-lime-100 dark:bg-lime-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-lime-600 dark:text-lime-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="10" width="3" height="6"/><rect x="12" y="7" width="3" height="9"/><rect x="17" y="12" width="3" height="4"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">Macro Calculator</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Protein, carbs, and fat targets</p>
+              </div>
+            </a>
+            <a href="/maintenance-calorie-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">Maintenance Calories</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Weight-stable daily intake</p>
               </div>
             </a>
             <a href="/protein-intake-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
@@ -313,7 +349,7 @@
 
     <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 mb-8">
       <h2 class="text-base font-bold mb-3">Try our other calculators</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <a href="/" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
           <p class="text-sm font-semibold">Full dashboard</p>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">BMI, BMR, TDEE, macros, projection</p>
@@ -329,6 +365,23 @@
         <a href="/protein-intake-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
           <p class="text-sm font-semibold">Protein Intake</p>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily protein with food equivalents</p>
+        </a>
+
+        <a href="/tdee-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">TDEE Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily burn with cut, maintain, bulk</p>
+        </a>
+        <a href="/bmr-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">BMR Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Resting calorie burn</p>
+        </a>
+        <a href="/macro-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Macro Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Protein, carbs, and fat targets</p>
+        </a>
+        <a href="/maintenance-calorie-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Maintenance Calories</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Weight-stable daily intake</p>
         </a>
         <a href="/methodology" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
           <p class="text-sm font-semibold">All formulas</p>
@@ -396,6 +449,14 @@
         <a href="/body-fat-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Body Fat</a>
         <span aria-hidden="true">·</span>
         <a href="/calorie-deficit-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Calorie Deficit</a>
+        <span aria-hidden="true">·</span>
+        <a href="/tdee-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">TDEE</a>
+        <span aria-hidden="true">·</span>
+        <a href="/bmr-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">BMR</a>
+        <span aria-hidden="true">·</span>
+        <a href="/macro-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Macros</a>
+        <span aria-hidden="true">·</span>
+        <a href="/maintenance-calorie-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Maintenance</a>
         <span aria-hidden="true">·</span>
         <a href="/protein-intake-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Protein Intake</a>
         <span aria-hidden="true">·</span>
@@ -578,6 +639,111 @@
     return base + (5 - 161) / 2;
   }
   function calcTDEE(bmr, activity) { return bmr * activity; }
+
+  // Katch-McArdle (1996): uses lean body mass. Prefer when body fat % is known.
+  // Source: McArdle WD, Katch FI, Katch VL. Exercise Physiology, 4th ed. 1996.
+  function calcBMRKatchMcArdle(weightKg, bodyFatPct) {
+    if (weightKg <= 0 || bodyFatPct <= 0 || bodyFatPct >= 70) return null;
+    const leanKg = weightKg * (1 - bodyFatPct / 100);
+    return 370 + 21.6 * leanKg;
+  }
+
+  const ACTIVITY_MULTIPLIERS = {
+    sedentary: 1.2,
+    light: 1.375,
+    moderate: 1.55,
+    active: 1.725,
+    athlete: 1.9,
+  };
+
+  function activityMultiplier(level) {
+    return ACTIVITY_MULTIPLIERS[level] || ACTIVITY_MULTIPLIERS.moderate;
+  }
+
+  // Cutting / maintenance / lean bulk targets used across TDEE and maintenance pages.
+  function calorieGoalTargets(tdee) {
+    if (!tdee || tdee <= 0) return null;
+    return {
+      cut: Math.round(tdee - 500),
+      maintain: Math.round(tdee),
+      bulk: Math.round(tdee + 300),
+    };
+  }
+
+  // Safe weekly-scale buffer around maintenance: +/- 100 kcal/day.
+  function maintenanceCalorieRange(tdee) {
+    if (!tdee || tdee <= 0) return null;
+    const target = Math.round(tdee);
+    return { low: target - 100, target: target, high: target + 100 };
+  }
+
+  // Diet-style splits. Goal keys: lose | maintain | build.
+  function macroDietSplit(goal, diet) {
+    const tables = {
+      balanced: {
+        lose: { p: 0.35, c: 0.40, f: 0.25 },
+        maintain: { p: 0.30, c: 0.40, f: 0.30 },
+        build: { p: 0.30, c: 0.45, f: 0.25 },
+      },
+      'high-protein': {
+        lose: { p: 0.40, c: 0.30, f: 0.30 },
+        maintain: { p: 0.35, c: 0.40, f: 0.25 },
+        build: { p: 0.35, c: 0.40, f: 0.25 },
+      },
+      'low-carb': {
+        lose: { p: 0.40, c: 0.20, f: 0.40 },
+        maintain: { p: 0.35, c: 0.25, f: 0.40 },
+        build: { p: 0.30, c: 0.30, f: 0.40 },
+      },
+      athletic: {
+        lose: { p: 0.30, c: 0.50, f: 0.20 },
+        maintain: { p: 0.25, c: 0.55, f: 0.20 },
+        build: { p: 0.25, c: 0.55, f: 0.20 },
+      },
+    };
+    const byDiet = tables[diet] || tables.balanced;
+    return byDiet[goal] || byDiet.maintain;
+  }
+
+  function proteinFloorGrams(weightKg, goal, diet) {
+    let gPerKg = goal === 'lose' ? 2.0 : 1.6;
+    if (diet === 'high-protein') gPerKg += 0.2;
+    if (diet === 'athletic') gPerKg = Math.max(gPerKg, goal === 'lose' ? 2.0 : 1.8);
+    return gPerKg * weightKg;
+  }
+
+  // Returns grams, kcal, and percent for protein, carbs, and fat.
+  function macroPlan(targetKcal, weightKg, goal, diet) {
+    if (!targetKcal || targetKcal <= 0 || !weightKg || weightKg <= 0) return null;
+    const split = macroDietSplit(goal, diet);
+    let pPct = split.p, cPct = split.c, fPct = split.f;
+    let pGrams = (targetKcal * pPct) / 4;
+    const floor = proteinFloorGrams(weightKg, goal, diet);
+    if (pGrams < floor) {
+      pGrams = floor;
+      const newPctP = (pGrams * 4) / targetKcal;
+      if (newPctP >= 0.7) {
+        pPct = 0.7;
+        pGrams = (targetKcal * pPct) / 4;
+        cPct = 0.15;
+        fPct = 0.15;
+      } else {
+        const remaining = 1 - newPctP;
+        const cfTotal = cPct + fPct;
+        cPct = (cPct / cfTotal) * remaining;
+        fPct = (fPct / cfTotal) * remaining;
+        pPct = newPctP;
+      }
+    }
+    const proteinG = Math.round(pGrams);
+    const carbsG = Math.round((targetKcal * cPct) / 4);
+    const fatG = Math.round((targetKcal * fPct) / 9);
+    return {
+      protein: { g: proteinG, kcal: proteinG * 4, pct: Math.round(pPct * 100) },
+      carbs: { g: carbsG, kcal: carbsG * 4, pct: Math.round(cPct * 100) },
+      fat: { g: fatG, kcal: fatG * 9, pct: Math.round(fPct * 100) },
+    };
+  }
 
   // ============= BODY FAT (Deurenberg 1991) =============
   function estimateBodyFat(bmi, age, gender) {
@@ -932,7 +1098,7 @@
     function calculatorName() {
       var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
       if (path === '/' || /index(\.html)?$/.test(path)) return 'homepage';
-      var match = path.match(/\/(body-fat|calorie-deficit|protein-intake|water-intake)-calculator(?:\.html)?$/);
+      var match = path.match(/\/(body-fat|calorie-deficit|protein-intake|water-intake|tdee|macro|bmr|maintenance-calorie)-calculator(?:\.html)?$/);
       return match ? match[1] : null;
     }
 
@@ -969,7 +1135,7 @@
       if (!target) return;
       var tag = (target.tagName || '').toLowerCase();
       var isField = tag === 'input' || tag === 'select' || tag === 'textarea';
-      var isCalcButton = target.closest && target.closest('button[data-gender], button[data-goal], .gender-btn, .goal-btn, .bf-gender-btn, .pi-status-btn, .pi-meal-btn, [id$="-unit-metric"], [id$="-unit-imperial"], #unit-metric, #unit-imperial');
+      var isCalcButton = target.closest && target.closest('button[data-gender], button[data-goal], .gender-btn, .goal-btn, .bf-gender-btn, .pi-status-btn, .pi-meal-btn, .tdee-gender-btn, .tdee-activity-btn, .bmr-gender-btn, .mc-gender-btn, .mc-activity-btn, .macro-goal-btn, .macro-diet-btn, [id$="-unit-metric"], [id$="-unit-imperial"], #unit-metric, #unit-imperial');
       if (!isField && !isCalcButton) return;
       calcTracked = true;
       track('calculator_use', { calculator: name });

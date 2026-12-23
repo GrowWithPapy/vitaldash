@@ -1,0 +1,206 @@
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <section class="mb-8 animate-fade-in">
+      <p class="text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Maintenance Calorie Calculator</p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Maintenance Calorie Calculator</h1>
+      <p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+        Maintenance calories are the intake that holds weight steady. Use them after a deficit, during a reverse diet, or any time you want the scale average to sit still. We also show a +/- 100 kcal buffer, because daily scale noise is larger than a perfect calorie total.
+      </p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">Last updated: December 23, 2026</p>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-xs font-medium w-fit">
+            <button id="mc-unit-imperial" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="true">Imperial</button>
+            <button id="mc-unit-metric" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">Metric</button>
+          </div>
+
+          <div>
+            <label class="text-sm font-medium mb-1.5 block">Sex</label>
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-xs font-medium">
+              <button data-mc-gender="male" class="mc-gender-btn px-2 py-2 rounded-md transition-all">Male</button>
+              <button data-mc-gender="female" class="mc-gender-btn px-2 py-2 rounded-md transition-all">Female</button>
+              <button data-mc-gender="other" class="mc-gender-btn px-2 py-2 rounded-md transition-all">Other</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="mc-age" class="text-sm font-medium mb-1.5 block">Age</label>
+              <input type="number" id="mc-age" value="30" min="15" max="90" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="mc-weight" class="text-sm font-medium mb-1.5 block">Weight <span id="mc-weight-unit" class="text-slate-500 font-normal">lb</span></label>
+              <input type="number" id="mc-weight" value="154" min="70" max="500" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div id="mc-height-metric-row" class="hidden">
+            <label for="mc-height-cm" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">cm</span></label>
+            <input type="number" id="mc-height-cm" value="175" min="120" max="230" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+          <div id="mc-height-imperial-row" class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="mc-height-ft" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">ft</span></label>
+              <input type="number" id="mc-height-ft" value="5" min="4" max="7" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="mc-height-in" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">in</span></label>
+              <input type="number" id="mc-height-in" value="9" min="0" max="11" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="mc-activity" class="text-sm font-medium mb-1.5 block">Activity level</label>
+            <select id="mc-activity" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+              <option value="sedentary">Sedentary: desk job, little exercise</option>
+              <option value="light">Light: exercise 1 to 3 days/week</option>
+              <option value="moderate" selected>Moderate: exercise 3 to 5 days/week</option>
+              <option value="active">Active: exercise 6 to 7 days/week</option>
+              <option value="athlete">Athlete: twice-daily training</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="mc-tdee" class="text-sm font-medium mb-1.5 block">Known TDEE <span class="text-slate-500 font-normal">(optional override)</span></label>
+            <input type="number" id="mc-tdee" min="1000" max="6000" step="10" placeholder="Leave blank to calculate from stats" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            <p class="text-[11px] text-slate-500 mt-1">Already ran the <a href="/tdee-calculator" class="text-brand-600 dark:text-brand-400 hover:underline">TDEE calculator</a>? Paste that number here.</p>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-brand-500 to-brand-700 dark:from-brand-600 dark:to-brand-800 rounded-xl p-5 text-white relative">
+          <p class="text-xs font-medium uppercase tracking-wider opacity-90">Maintenance calories</p>
+          <div class="flex items-baseline gap-2 mt-2">
+            <span id="mc-value" class="text-5xl font-bold tabular-nums">--</span>
+            <span class="text-lg opacity-80">kcal/day</span>
+          </div>
+          <p id="mc-source-note" class="text-xs mt-2 opacity-90">Equals estimated TDEE.</p>
+
+          <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/20">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Low buffer</p>
+              <p id="mc-low" class="text-sm font-bold tabular-nums">-- kcal</p>
+              <p class="text-[10px] opacity-75 mt-0.5">TDEE minus 100</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">High buffer</p>
+              <p id="mc-high" class="text-sm font-bold tabular-nums">-- kcal</p>
+              <p class="text-[10px] opacity-75 mt-0.5">TDEE plus 100</p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-4 border-t border-white/20">
+            <p class="text-[10px] uppercase tracking-wider opacity-75">BMR used</p>
+            <p id="mc-bmr" class="text-sm font-bold tabular-nums mt-0.5">-- kcal/day</p>
+          </div>
+
+          <div class="mt-5 flex flex-col gap-2">
+            <a id="mc-deficit-cta" href="/calorie-deficit-calculator" class="inline-flex w-full items-center justify-center px-4 py-2.5 rounded-lg bg-white text-brand-700 text-sm font-semibold hover:bg-brand-50 transition-colors">Plan a deficit from this TDEE →</a>
+            <a href="/tdee-calculator" class="inline-flex w-full items-center justify-center px-4 py-2.5 rounded-lg bg-white/15 border border-white/30 text-white text-sm font-semibold hover:bg-white/25 transition-colors">Open the TDEE calculator</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 mb-8">
+      <div class="mb-4">
+        <h2 class="text-base font-bold">Tools that help you hold maintenance</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">A two-week weigh-in test only works if intake is measured. <span class="text-slate-400">Affiliate links, we earn a small commission at no cost to you.</span></p>
+      </div>
+      <div id="mc-affiliate-row" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <h2 class="text-xl font-bold mb-4">How this calculator works</h2>
+      <div class="text-sm text-slate-600 dark:text-slate-400 space-y-3">
+        <p>Maintenance equals TDEE. We estimate BMR with Mifflin-St Jeor, multiply by the same activity factors as the TDEE calculator, and treat that product as the daily target. If you already know TDEE, the override field skips the body-stat estimate.</p>
+        <p>The +/- 100 kcal band is a practical hold range. A 100 kcal daily miss is about 0.1 kg of fat tissue per week, smaller than typical water swings. After a cut, reverse diet by stepping intake up toward this target instead of jumping straight from a large deficit.</p>
+        <p>When you are ready to lose again, send the maintenance number into the <a href="/calorie-deficit-calculator" class="text-brand-600 dark:text-brand-400 hover:underline">calorie deficit calculator</a>. For a fuller activity breakdown, use the <a href="/tdee-calculator" class="text-brand-600 dark:text-brand-400 hover:underline">TDEE calculator</a>.</p>
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Sources</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Mifflin MD, St Jeor ST, et al. <em>A new predictive equation for resting energy expenditure in healthy individuals.</em> American Journal of Clinical Nutrition. 1990;51(2):241-247.</li>
+          <li>Hall KD, et al. <em>Quantification of the effect of energy imbalance on bodyweight.</em> The Lancet. 2011;378(9793):826-837.</li>
+          <li>Trexler ET, Smith-Ryan AE, Norton LE. <em>Metabolic adaptation to weight loss: implications for the athlete.</em> Journal of the International Society of Sports Nutrition. 2014;11:7.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 mb-8">
+      <h2 class="text-base font-bold mb-3">Try our other calculators</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="/calorie-deficit-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Calorie Deficit</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Leave maintenance for a cut</p>
+        </a>
+        <a href="/tdee-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">TDEE Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Full daily burn with cut and bulk</p>
+        </a>
+        <a href="/bmr-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">BMR Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Resting burn before activity</p>
+        </a>
+        <a href="/macro-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Macro Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Split maintenance into grams</p>
+        </a>
+        <a href="/methodology" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">All formulas</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Methodology with cited sources</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold mb-4">Frequently asked questions</h2>
+      <div class="space-y-3">
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What are maintenance calories?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Maintenance calories are the daily intake that matches your TDEE, so average weight stays stable. They are not a single magic number. Water, salt, and glycogen move the scale even when fat mass is unchanged.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How do I calculate maintenance calories?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Estimate BMR with Mifflin-St Jeor, multiply by an activity factor to get TDEE, and treat that TDEE as maintenance. If you already know TDEE, enter it directly. This calculator also shows a +/- 100 kcal band around that target.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Why use a +/- 100 kcal buffer?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A 100 kcal daily miss is about 0.1 kg of fat per week, small enough to hide inside normal scale noise. Staying inside TDEE minus 100 to TDEE plus 100 keeps weight stable without chasing a perfect daily total.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What is reverse dieting after a deficit?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Reverse dieting means raising calories from a cut back toward maintenance in steps, often 50 to 150 kcal per week. The goal is to restore training energy and hormones without a sudden jump that adds fat. This page gives the maintenance landing target.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How long should I eat at maintenance?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">After an 8 to 12 week deficit, 2 to 4 weeks at maintenance is a common break. Longer maintenance phases help if hunger, sleep, or training quality suffered during the cut. Recheck TDEE if bodyweight changed a lot.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Why is the scale up even at maintenance?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Glycogen holds about 3 grams of water per gram stored. A higher-carb day, salty meal, or hard training session can add 0.5 to 2 kg overnight with no fat gain. Judge maintenance on a 7-day average, not one morning.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Should maintenance calories equal TDEE exactly?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">TDEE is the planning target. Real maintenance is the intake that holds your 7-day average weight. If that average drifts, nudge intake by 100 to 200 kcal and wait another two weeks before changing again.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How do I confirm my maintenance calories?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Eat near the calculated target for 14 days and log weight each morning. A flat weekly average means you found maintenance. A food scale makes that test honest because eyeballed portions drift. <a href="https://www.amazon.com/s?k=digital+kitchen+food+scale&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" class="text-brand-600 dark:text-brand-400 hover:underline">See food scales on Amazon</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="my-8 max-w-2xl mx-auto">
+      <div class="bg-slate-100 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Advertisement</p>
+        <!--
+          GOOGLE ADSENSE: replace data-ad-client and data-ad-slot once approved, then uncomment.
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <div class="h-24 flex items-center justify-center text-slate-400 text-xs">Ad slot 728x90 responsive</div>
+      </div>
+    </section>
+
+  </main>

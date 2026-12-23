@@ -164,6 +164,18 @@
       }).join('');
     }
 
+    function applyTdeeFromQuery() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const raw = params.get('tdee');
+        if (!raw) return;
+        const tdee = parseFloat(raw);
+        if (!isFinite(tdee) || tdee < 800 || tdee > 8000) return;
+        const el = $('cd-tdee');
+        if (el) el.value = String(Math.round(tdee));
+      } catch (e) {}
+    }
+
     function recompute() {
       readInputs();
       compute();
@@ -188,6 +200,7 @@
         try { savedUnits = localStorage.getItem('vd_cd_units') || 'imperial'; } catch (e) {}
         state.units = savedUnits;
         updateUnitDisplay();
+        applyTdeeFromQuery();
 
         bindOne('cd-unit-imperial', 'click', function () { setUnits('imperial'); });
         bindOne('cd-unit-metric', 'click', function () { setUnits('metric'); });

@@ -1,0 +1,189 @@
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <section class="mb-8 animate-fade-in">
+      <p class="text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Macro Calculator</p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Macro Calculator</h1>
+      <p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+        Turn a daily calorie target into protein, carb, and fat grams. Pick cutting, maintenance, or a lean bulk, then choose balanced, high-protein, low-carb, or athletic. Results show grams, calories, and percent.
+      </p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">Last updated: December 23, 2026</p>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-xs font-medium w-fit">
+            <button id="macro-unit-imperial" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="true">Imperial</button>
+            <button id="macro-unit-metric" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">Metric</button>
+          </div>
+
+          <div>
+            <label for="macro-kcal" class="text-sm font-medium mb-1.5 block">Daily calories <span class="text-slate-500 font-normal">(kcal)</span></label>
+            <input type="number" id="macro-kcal" value="2200" min="1000" max="6000" step="10" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            <p class="text-[11px] text-slate-500 mt-1">Need a number? Start with the <a href="/tdee-calculator" class="text-brand-600 dark:text-brand-400 hover:underline">TDEE calculator</a> or a <a href="/calorie-deficit-calculator" class="text-brand-600 dark:text-brand-400 hover:underline">calorie deficit</a> target.</p>
+          </div>
+
+          <div>
+            <label for="macro-weight" class="text-sm font-medium mb-1.5 block">Bodyweight <span id="macro-weight-unit" class="text-slate-500 font-normal">lb</span></label>
+            <input type="number" id="macro-weight" value="154" min="70" max="500" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="text-sm font-medium mb-1.5 block">Goal</label>
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-xs font-medium">
+              <button data-macro-goal="lose" class="macro-goal-btn px-2 py-2 rounded-md transition-all">Cutting</button>
+              <button data-macro-goal="maintain" class="macro-goal-btn px-2 py-2 rounded-md transition-all">Maintain</button>
+              <button data-macro-goal="build" class="macro-goal-btn px-2 py-2 rounded-md transition-all">Lean bulk</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-sm font-medium mb-1.5 block">Diet preference</label>
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-xs font-medium">
+              <button data-macro-diet="balanced" class="macro-diet-btn px-2 py-2 rounded-md transition-all">Balanced</button>
+              <button data-macro-diet="high-protein" class="macro-diet-btn px-2 py-2 rounded-md transition-all">High-protein</button>
+              <button data-macro-diet="low-carb" class="macro-diet-btn px-2 py-2 rounded-md transition-all">Low-carb</button>
+              <button data-macro-diet="athletic" class="macro-diet-btn px-2 py-2 rounded-md transition-all">Athletic</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-brand-500 to-brand-700 dark:from-brand-600 dark:to-brand-800 rounded-xl p-5 text-white relative">
+          <p class="text-xs font-medium uppercase tracking-wider opacity-90">Daily macros</p>
+          <p id="macro-kcal-readout" class="text-sm mt-1 opacity-90">-- kcal target</p>
+
+          <div class="grid grid-cols-3 gap-3 mt-4">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Protein</p>
+              <p id="macro-p-g" class="text-2xl font-bold tabular-nums">--</p>
+              <p id="macro-p-meta" class="text-[11px] opacity-80 mt-0.5">-- kcal · --%</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Carbs</p>
+              <p id="macro-c-g" class="text-2xl font-bold tabular-nums">--</p>
+              <p id="macro-c-meta" class="text-[11px] opacity-80 mt-0.5">-- kcal · --%</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Fat</p>
+              <p id="macro-f-g" class="text-2xl font-bold tabular-nums">--</p>
+              <p id="macro-f-meta" class="text-[11px] opacity-80 mt-0.5">-- kcal · --%</p>
+            </div>
+          </div>
+
+          <div class="mt-4 h-2 rounded-full overflow-hidden flex bg-white/20">
+            <div id="macro-bar-p" class="h-full bg-white" style="width:30%"></div>
+            <div id="macro-bar-c" class="h-full bg-white/60" style="width:40%"></div>
+            <div id="macro-bar-f" class="h-full bg-white/30" style="width:30%"></div>
+          </div>
+          <p id="macro-floor-note" class="text-xs mt-3 opacity-90 leading-relaxed">Protein uses a bodyweight floor so a low calorie target still protects muscle.</p>
+
+          <div class="mt-5 flex flex-col gap-2">
+            <a href="/protein-intake-calculator" class="inline-flex w-full items-center justify-center px-4 py-2.5 rounded-lg bg-white text-brand-700 text-sm font-semibold hover:bg-brand-50 transition-colors">See protein in real food →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 mb-8">
+      <div class="mb-4">
+        <h2 class="text-base font-bold">Tools that help you hit the split</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Macros fail in the kitchen, not on the spreadsheet. <span class="text-slate-400">Affiliate links, we earn a small commission at no cost to you.</span></p>
+      </div>
+      <div id="macro-affiliate-row" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <h2 class="text-xl font-bold mb-4">How this calculator works</h2>
+      <div class="text-sm text-slate-600 dark:text-slate-400 space-y-3">
+        <p>Protein and carbohydrate provide 4 kcal per gram. Fat provides 9. The calculator starts from a diet-style split, then raises protein if grams would fall below a bodyweight floor: about 2.0 g/kg on a cut and 1.6 g/kg otherwise, with a bump for high-protein and athletic plans. ISSN 2017 supports 1.6 g/kg as a practical floor for people who train.</p>
+        <p>Get calories from the <a href="/tdee-calculator" class="text-brand-600 dark:text-brand-400 hover:underline">TDEE calculator</a>. If you are cutting, size the deficit on the <a href="/calorie-deficit-calculator" class="text-brand-600 dark:text-brand-400 hover:underline">calorie deficit calculator</a> first. For a deeper protein range by training status, use the <a href="/protein-intake-calculator" class="text-brand-600 dark:text-brand-400 hover:underline">protein intake calculator</a>.</p>
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Sources</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Jäger R, Kerksick CM, Campbell BI, et al. <em>International Society of Sports Nutrition Position Stand: protein and exercise.</em> JISSN. 2017;14:20.</li>
+          <li>Helms ER, Aragon AA, Fitschen PJ. <em>Evidence-based recommendations for natural bodybuilding contest preparation.</em> JISSN. 2014;11:20.</li>
+          <li>Phillips SM, Van Loon LJC. <em>Dietary protein for athletes: from requirements to optimum adaptation.</em> Journal of Sports Sciences. 2011;29 Suppl 1:S29-38.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 mb-8">
+      <h2 class="text-base font-bold mb-3">Try our other calculators</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="/calorie-deficit-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Calorie Deficit</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Set the calorie target first</p>
+        </a>
+        <a href="/tdee-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">TDEE Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Find daily burn and maintenance</p>
+        </a>
+        <a href="/protein-intake-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Protein Intake</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily protein with food equivalents</p>
+        </a>
+        <a href="/bmr-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">BMR Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Resting calorie burn</p>
+        </a>
+        <a href="/maintenance-calorie-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Maintenance Calories</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Weight-stable daily intake</p>
+        </a>
+        <a href="/methodology" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">All formulas</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Methodology with cited sources</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold mb-4">Frequently asked questions</h2>
+      <div class="space-y-3">
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What are macros?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Macros are the three calorie-bearing nutrients: protein and carbohydrate at 4 kcal per gram, and fat at 9 kcal per gram. A macro target tells you how to split a daily calorie budget so the diet matches cutting, maintenance, or muscle gain.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How does this macro calculator work?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Enter daily calories, bodyweight, goal, and diet style. The calculator applies a split for balanced, high-protein, low-carb, or athletic eating, then raises protein if the split would fall below a bodyweight floor. Results show grams, calories, and percent for each macro.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How much protein should I eat on a cut?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">During fat loss, aim for about 2.0 g of protein per kg of bodyweight, and a bit more on a high-protein plan. That floor protects muscle when calories drop. The protein intake calculator goes deeper on training status, age, and food equivalents.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What macro split is best for weight loss?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No split beats a calorie deficit. A balanced cut around 35% protein, 40% carbs, and 25% fat works for most people. High-protein and low-carb versions can help hunger. Pick the style you can repeat for 8 to 12 weeks.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Should I eat low-carb or high-carb to lose fat?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Both work if calories and protein are matched. Low-carb can reduce hunger for some people. Higher-carb athletic splits support hard training. Adherence and protein intake matter more than the carb percentage.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How many calories are in a gram of protein, carbs, and fat?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Protein and carbohydrate provide 4 kcal per gram. Fat provides 9 kcal per gram. Alcohol is 7 kcal per gram and is not part of this split. Use those factors to convert a gram target back into calories.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Do I need to hit macros exactly every day?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. Protein is the macro worth hitting closely. Carbs and fat can trade places as long as weekly calories stay on target. A 5 to 10 gram miss on a given day does not erase progress.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What tools help me hit macro targets?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A food scale plus a tracking app closes most of the gap between planned and actual intake. Pre-portioned containers help on busy days. <a href="https://www.amazon.com/s?k=digital+kitchen+food+scale&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" class="text-brand-600 dark:text-brand-400 hover:underline">See food scales on Amazon</a>. Pair this page with the TDEE calculator if you still need a calorie target.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="my-8 max-w-2xl mx-auto">
+      <div class="bg-slate-100 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Advertisement</p>
+        <!--
+          GOOGLE ADSENSE: replace data-ad-client and data-ad-slot once approved, then uncomment.
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <div class="h-24 flex items-center justify-center text-slate-400 text-xs">Ad slot 728x90 responsive</div>
+      </div>
+    </section>
+
+  </main>
