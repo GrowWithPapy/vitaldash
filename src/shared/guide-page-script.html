@@ -1,0 +1,22 @@
+  <script>
+  (function () {
+    function init() {
+      try {
+        var themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) themeBtn.addEventListener('click', function () {
+          document.documentElement.classList.toggle('dark');
+          try {
+            var p = JSON.parse(localStorage.getItem('vd_prefs')) || {};
+            p.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+            localStorage.setItem('vd_prefs', JSON.stringify(p));
+          } catch (e) {}
+        });
+        var yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+      } catch (err) {
+        console.error('[guide] init failed:', err);
+      }
+    }
+    init();
+  })();
+  </script>
