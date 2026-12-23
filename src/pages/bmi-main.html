@@ -1,0 +1,237 @@
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <section class="mb-8 animate-fade-in">
+      <p class="text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">BMI Calculator</p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">BMI Calculator</h1>
+      <p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+        Get BMI, the WHO category, a healthy weight range for your height, and an ideal body weight span from four adult formulas. The chart shows the weight that lands on each BMI cut-point.
+      </p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">Last updated: December 23, 2026</p>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-xs font-medium w-fit">
+            <button id="bmi-unit-imperial" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="true">Imperial</button>
+            <button id="bmi-unit-metric" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">Metric</button>
+          </div>
+
+          <div>
+            <label class="text-sm font-medium mb-1.5 block">Sex</label>
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-xs font-medium">
+              <button data-bmi-gender="male" class="bmi-gender-btn px-2 py-2 rounded-md transition-all">Male</button>
+              <button data-bmi-gender="female" class="bmi-gender-btn px-2 py-2 rounded-md transition-all">Female</button>
+              <button data-bmi-gender="other" class="bmi-gender-btn px-2 py-2 rounded-md transition-all">Other</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="bmi-weight" class="text-sm font-medium mb-1.5 block">Weight <span id="bmi-weight-unit" class="text-slate-500 font-normal">lb</span></label>
+            <input type="number" id="bmi-weight" value="154" min="70" max="500" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+
+          <div id="bmi-height-metric-row" class="hidden">
+            <label for="bmi-height-cm" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">cm</span></label>
+            <input type="number" id="bmi-height-cm" value="175" min="120" max="230" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+          <div id="bmi-height-imperial-row" class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="bmi-height-ft" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">ft</span></label>
+              <input type="number" id="bmi-height-ft" value="5" min="4" max="7" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="bmi-height-in" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">in</span></label>
+              <input type="number" id="bmi-height-in" value="9" min="0" max="11" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-brand-500 to-brand-700 dark:from-brand-600 dark:to-brand-800 rounded-xl p-5 text-white relative">
+          <p class="text-xs font-medium uppercase tracking-wider opacity-90">Your BMI</p>
+          <div class="flex items-baseline gap-2 mt-2">
+            <span id="bmi-value" class="text-5xl font-bold tabular-nums">--</span>
+            <span id="bmi-badge" class="text-xs font-semibold px-2 py-1 rounded-md bg-white/20">--</span>
+          </div>
+          <p id="bmi-note" class="text-xs mt-2 opacity-90">WHO adult categories.</p>
+
+          <div class="mt-4">
+            <div class="h-2.5 rounded-full overflow-hidden flex">
+              <div class="bg-blue-300" style="width:18%"></div>
+              <div class="bg-emerald-300" style="width:28%"></div>
+              <div class="bg-amber-300" style="width:22%"></div>
+              <div class="bg-red-300" style="width:32%"></div>
+            </div>
+            <div class="relative h-3 mt-1">
+              <div id="bmi-marker" class="absolute top-0 w-0.5 h-3 bg-white hidden" style="left:0%"></div>
+            </div>
+            <div class="flex justify-between text-[10px] opacity-80 mt-0.5">
+              <span>16</span><span>18.5</span><span>25</span><span>30</span><span>40</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/20">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Healthy range</p>
+              <p id="bmi-healthy" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Ideal weight</p>
+              <p id="bmi-ideal" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+          </div>
+
+          <a href="/body-fat-calculator" class="mt-5 inline-flex w-full items-center justify-center px-4 py-2.5 rounded-lg bg-white text-brand-700 text-sm font-semibold hover:bg-brand-50 transition-colors">Want a more accurate metric than BMI?</a>
+          <div class="grid grid-cols-2 gap-2 mt-2">
+            <a href="/weight-loss-calculator" class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-white/15 text-white text-xs font-semibold hover:bg-white/25 transition-colors">Weight loss plan</a>
+            <a href="/calorie-deficit-calculator" class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-white/15 text-white text-xs font-semibold hover:bg-white/25 transition-colors">Calorie deficit</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <div>
+          <h2 class="text-sm font-semibold mb-2">Ideal body weight formulas</h2>
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-xs uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                <th class="py-2 pr-3 font-medium">Formula</th>
+                <th class="py-2 font-medium">Estimate</th>
+              </tr>
+            </thead>
+            <tbody id="bmi-ibw-table"></tbody>
+          </table>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold mb-2">BMI chart for your height</h2>
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-xs uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                <th class="py-2 pr-3 font-medium">BMI</th>
+                <th class="py-2 pr-3 font-medium">Weight</th>
+                <th class="py-2 font-medium">Band</th>
+              </tr>
+            </thead>
+            <tbody id="bmi-chart-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 mb-8">
+      <div class="mb-4">
+        <h2 class="text-base font-bold">Tools that go past a BMI score</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">BMI is a screen. Tape, calipers, and a scale fill in the rest. <span class="text-slate-400">Affiliate links, we earn a small commission at no cost to you.</span></p>
+      </div>
+      <div id="bmi-affiliate-row" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <h2 class="text-xl font-bold mb-4">How this calculator works</h2>
+      <div class="text-sm text-slate-600 dark:text-slate-400 space-y-3">
+        <p class="font-semibold text-slate-900 dark:text-slate-200">BMI and WHO bands</p>
+        <p>BMI = kg / m². Under 18.5 is Underweight, 18.5 to 24.9 is Normal, 25.0 to 29.9 is Overweight, and 30 or above is Obese. The scale bar maps BMI 16 to 40 so you can see where the score sits.</p>
+
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Healthy range and ideal weight</p>
+        <p>Healthy weight is the span that produces BMI 18.5 to 24.9 at your height. Ideal body weight uses Devine, Robinson, Miller, and Hamwi. Those formulas need adult height and a sex input. "Other" averages the male and female versions.</p>
+
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Sources</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>World Health Organization. <em>Obesity: Preventing and Managing the Global Epidemic.</em> 2000.</li>
+          <li>Devine BJ. <em>Gentamicin therapy.</em> Drug Intelligence and Clinical Pharmacy. 1974;8:650-655.</li>
+          <li>Robinson JD, et al. <em>Determination of ideal body weight for drug dosage calculations.</em> American Journal of Hospital Pharmacy. 1983;40(6):1016-1019.</li>
+          <li>Miller DR, et al. <em>Determining ideal body weight.</em> American Journal of Hospital Pharmacy. 1983;40:1622.</li>
+          <li>Hamwi GJ. <em>Therapy: changing dietary concepts.</em> In Danowski TS, ed. Diabetes Mellitus. 1964.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 mb-8">
+      <h2 class="text-base font-bold mb-3">Try our other calculators</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="/body-fat-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Body Fat</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">A better metric than BMI alone</p>
+        </a>
+        <a href="/weight-loss-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Weight Loss</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Timeline, percent lost, daily calories</p>
+        </a>
+        <a href="/calorie-deficit-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Calorie Deficit</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily gap and safety levels</p>
+        </a>
+        <a href="/tdee-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">TDEE Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily burn with activity</p>
+        </a>
+        <a href="/calories-burned-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Calories Burned</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Walking, workouts, steps to miles</p>
+        </a>
+        <a href="/one-rep-max-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">One Rep Max</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">1RM and training percentages</p>
+        </a>
+        <a href="/" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Full dashboard</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">BMI, BMR, TDEE, percentiles</p>
+        </a>
+        <a href="/methodology" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">All formulas</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Methodology with cited sources</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold mb-4">Frequently asked questions</h2>
+      <div class="space-y-3">
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What is BMI and how is it calculated?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">BMI is Body Mass Index: weight in kilograms divided by height in meters squared. A 70 kg adult at 175 cm has a BMI of about 22.9. WHO uses BMI as a population screening tool, not a diagnosis.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What is a healthy BMI for adults?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">WHO classifies BMI 18.5 to 24.9 as normal weight. Below 18.5 is underweight, 25.0 to 29.9 is overweight, and 30 or above is obese. These bands fit adults of average build. Athletes and older adults often need a second metric.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How do I read a BMI chart?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A BMI chart maps height against weight and marks the BMI cut-points. This page shows the weight at your height that lands on BMI 18.5, 25, 30, 35, and 40, so you can see how far you sit from each band.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What is a healthy weight for my height?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">The healthy weight range is the span of weights that produce BMI 18.5 to 24.9 at your height. For 175 cm that is about 56.7 to 76.3 kg. Stay inside that band unless muscle mass or a clinician says otherwise.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How is ideal body weight calculated?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">This calculator averages four adult formulas that start from height above 5 feet: Devine, Robinson, Miller, and Hamwi. Each has a male and female version. The result is a planning range, not a target you must hit.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Should I trust BMI if I lift weights?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Not on its own. BMI cannot tell muscle from fat, so a muscular lifter can score overweight with low body fat. Pair BMI with waist size and body fat percentage. The body fat calculator uses the US Navy tape method.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Is BMI accurate for children or older adults?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Adult BMI cut-points do not apply to children, who use age and sex percentiles. Older adults can look healthy on BMI while carrying low muscle. Use this page for adults 18 and over, and add a waist or body fat check.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What should I do after I know my BMI?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">If BMI is outside the healthy range, check body fat, then set a calorie plan. A smart scale helps you watch the weekly average instead of one noisy weigh-in. <a href="https://www.amazon.com/s?k=Withings+Body+Smart+Scale&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" class="text-brand-600 dark:text-brand-400 hover:underline">See smart scales on Amazon</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="my-8 max-w-2xl mx-auto">
+      <div class="bg-slate-100 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Advertisement</p>
+        <!--
+          GOOGLE ADSENSE: replace data-ad-client and data-ad-slot once approved, then uncomment.
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <div class="h-24 flex items-center justify-center text-slate-400 text-xs">Ad slot 728x90 responsive</div>
+      </div>
+    </section>
+
+  </main>

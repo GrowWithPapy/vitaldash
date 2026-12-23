@@ -1,0 +1,244 @@
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <section class="mb-8 animate-fade-in">
+      <p class="text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Weight Loss Calculator</p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Weight Loss Calculator</h1>
+      <p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+        Plan a fat-loss timeline from current weight, goal weight, and weekly pace. See the goal date, percent of body weight lost, estimated TDEE, and a daily calorie target with a safety floor.
+      </p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">Last updated: December 23, 2026</p>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-xs font-medium w-fit">
+            <button id="wl-unit-imperial" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="true">Imperial</button>
+            <button id="wl-unit-metric" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">Metric</button>
+          </div>
+
+          <div>
+            <label class="text-sm font-medium mb-1.5 block">Sex</label>
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-xs font-medium">
+              <button data-wl-gender="male" class="wl-gender-btn px-2 py-2 rounded-md transition-all">Male</button>
+              <button data-wl-gender="female" class="wl-gender-btn px-2 py-2 rounded-md transition-all">Female</button>
+              <button data-wl-gender="other" class="wl-gender-btn px-2 py-2 rounded-md transition-all">Other</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="wl-age" class="text-sm font-medium mb-1.5 block">Age</label>
+              <input type="number" id="wl-age" value="30" min="15" max="90" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="wl-weight" class="text-sm font-medium mb-1.5 block">Current weight <span id="wl-weight-unit" class="text-slate-500 font-normal">lb</span></label>
+              <input type="number" id="wl-weight" value="190" min="70" max="500" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="wl-goal" class="text-sm font-medium mb-1.5 block">Goal weight <span id="wl-goal-unit" class="text-slate-500 font-normal">lb</span></label>
+            <input type="number" id="wl-goal" value="165" min="70" max="500" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+
+          <div id="wl-height-metric-row" class="hidden">
+            <label for="wl-height-cm" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">cm</span></label>
+            <input type="number" id="wl-height-cm" value="175" min="120" max="230" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+          <div id="wl-height-imperial-row" class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="wl-height-ft" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">ft</span></label>
+              <input type="number" id="wl-height-ft" value="5" min="4" max="7" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="wl-height-in" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">in</span></label>
+              <input type="number" id="wl-height-in" value="9" min="0" max="11" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="wl-activity" class="text-sm font-medium mb-1.5 block">Activity level</label>
+            <select id="wl-activity" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+              <option value="sedentary">Sedentary: desk job, little exercise</option>
+              <option value="light">Light: exercise 1 to 3 days/week</option>
+              <option value="moderate" selected>Moderate: exercise 3 to 5 days/week</option>
+              <option value="active">Active: exercise 6 to 7 days/week</option>
+              <option value="athlete">Athlete: twice-daily training</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="wl-pace" class="text-sm font-medium mb-1.5 block">Weekly loss pace</label>
+            <select id="wl-pace" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+              <option value="0.5">0.5 lb / week (gentle)</option>
+              <option value="1" selected>1.0 lb / week (standard)</option>
+              <option value="1.5">1.5 lb / week (faster)</option>
+              <option value="2">2.0 lb / week (aggressive)</option>
+              <option value="custom">Custom daily deficit</option>
+            </select>
+          </div>
+
+          <div id="wl-custom-row" class="hidden">
+            <label for="wl-deficit" class="text-sm font-medium mb-1.5 block">Custom daily deficit <span class="text-slate-500 font-normal">kcal</span></label>
+            <input type="number" id="wl-deficit" value="500" min="50" max="1500" step="25" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-brand-500 to-brand-700 dark:from-brand-600 dark:to-brand-800 rounded-xl p-5 text-white relative">
+          <p class="text-xs font-medium uppercase tracking-wider opacity-90">Estimated goal date</p>
+          <div class="flex items-baseline gap-2 mt-2">
+            <span id="wl-goal-date" class="text-3xl sm:text-4xl font-bold tabular-nums">--</span>
+          </div>
+          <p id="wl-weeks" class="text-xs mt-2 opacity-90">Enter a goal below current weight.</p>
+
+          <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/20">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">To lose</p>
+              <p id="wl-to-lose" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">% of start weight</p>
+              <p id="wl-pct" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">TDEE</p>
+              <p id="wl-tdee" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Daily target</p>
+              <p id="wl-target" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+          </div>
+
+          <p id="wl-warning" class="hidden mt-3 text-xs bg-white/15 rounded-lg px-3 py-2"></p>
+
+          <div class="mt-4 pt-4 border-t border-white/20">
+            <p class="text-[10px] uppercase tracking-wider opacity-75 mb-2">Milestone timeline</p>
+            <ul id="wl-milestones" class="space-y-1.5 text-xs"></ul>
+          </div>
+
+          <a id="wl-deficit-cta" href="/calorie-deficit-calculator" class="mt-5 inline-flex w-full items-center justify-center px-4 py-2.5 rounded-lg bg-white text-brand-700 text-sm font-semibold hover:bg-brand-50 transition-colors">Plan this deficit in detail</a>
+          <a id="wl-macro-cta" href="/macro-calculator" class="mt-2 inline-flex w-full items-center justify-center px-4 py-2.5 rounded-lg bg-white/15 text-white text-sm font-semibold hover:bg-white/25 transition-colors">Split the calorie target into macros</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 mb-8">
+      <div class="mb-4">
+        <h2 class="text-base font-bold">Tools that make a fat-loss plan stick</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">A timeline only works if weigh-ins and portions stay honest. <span class="text-slate-400">Affiliate links, we earn a small commission at no cost to you.</span></p>
+      </div>
+      <div id="wl-affiliate-row" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <h2 class="text-xl font-bold mb-4">How this calculator works</h2>
+      <div class="text-sm text-slate-600 dark:text-slate-400 space-y-3">
+        <p class="font-semibold text-slate-900 dark:text-slate-200">TDEE, then a daily gap</p>
+        <p>BMR uses Mifflin-St Jeor. TDEE multiplies that BMR by the same activity factors as the rest of VitalDash. A weekly pace converts to a daily deficit with 7,700 kcal per kg (about 3,500 kcal per lb). Daily target calories equal TDEE minus that deficit.</p>
+
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Goal date and milestones</p>
+        <p>Weeks to goal equal weight to lose divided by weekly pace. The goal date is today plus those weeks. Milestones mark week 4, week 8, the halfway point, and the goal date, with the projected scale weight at each stop.</p>
+
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Safety floor</p>
+        <p>If the target falls below 1,500 kcal for men, 1,200 kcal for women, or 1,350 kcal otherwise, the page flags it. Those floors are planning warnings. They are not a prescription. Drop the pace or add activity before eating under the floor.</p>
+
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Sources</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Mifflin MD, St Jeor ST, et al. <em>A new predictive equation for resting energy expenditure in healthy individuals.</em> American Journal of Clinical Nutrition. 1990;51(2):241-247.</li>
+          <li>Wishnofsky M. <em>Caloric equivalents of gained or lost weight.</em> American Journal of Clinical Nutrition. 1958;6(5):542-546. Planning uses the refined 7,700 kcal/kg figure.</li>
+          <li>Hall KD, et al. <em>Quantification of the effect of energy imbalance on bodyweight.</em> The Lancet. 2011;378(9793):826-837.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 mb-8">
+      <h2 class="text-base font-bold mb-3">Try our other calculators</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="/calorie-deficit-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Calorie Deficit</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Split diet vs exercise and check safety</p>
+        </a>
+        <a href="/tdee-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">TDEE Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily burn, cut, maintain, bulk</p>
+        </a>
+        <a href="/macro-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Macro Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Protein, carbs, and fat targets</p>
+        </a>
+        <a href="/bmi-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">BMI Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Category, chart, and ideal weight</p>
+        </a>
+        <a href="/calories-burned-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Calories Burned</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Walking, workouts, steps to miles</p>
+        </a>
+        <a href="/body-fat-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Body Fat</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">US Navy method, no calipers</p>
+        </a>
+        <a href="/one-rep-max-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">One Rep Max</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">1RM and training percentages</p>
+        </a>
+        <a href="/methodology" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">All formulas</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Methodology with cited sources</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold mb-4">Frequently asked questions</h2>
+      <div class="space-y-3">
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How does a weight loss calculator estimate a goal date?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">It divides the weight you want to lose by the weekly pace you pick, then adds those weeks to today. A 20 lb loss at 1 lb per week is about 20 weeks. The date is a planning estimate. Water, adherence, and a falling TDEE move the real finish line.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What is a safe weekly weight loss pace?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Most adults do well at 0.5 to 1.0 lb per week, about 0.5 to 1 percent of body weight. 1.5 to 2.0 lb per week is faster and harder to hold, especially if you are already lean. Paces above 2 lb per week raise the risk of muscle loss and rebound.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How is weight loss percentage calculated?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Weight loss percentage is the pounds or kilos lost divided by starting body weight, times 100. Losing 20 lb from 200 lb is a 10 percent loss. Clinicians often treat 5 to 10 percent as a meaningful first target for blood pressure, glucose, and joint load.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How many calories should I eat to lose weight?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Eat TDEE minus the daily deficit that matches your pace. One pound of fat is about 3,500 kcal, so 1 lb per week needs about a 500 kcal daily gap. This calculator floors the target at 1,500 kcal for men and 1,200 kcal for women and warns if the plan drops below that.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Why does fat loss slow down over time?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A smaller body burns fewer calories, so the same intake becomes a smaller deficit. Adaptive thermogenesis can drop burn a bit further. Recalculate every 4 to 5 kg lost, or sooner if the weekly average stalls for two weeks.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Is fat loss the same as weight loss?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Not always. Scale weight includes water, glycogen, and gut content. The first week often drops faster than fat alone. Track a 7-day average and waist size. Protein and lifting help keep the loss closer to fat than muscle.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Can I use a custom daily deficit instead of a weekly pace?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. Switch to custom deficit and enter the kcal gap you can actually hold. The calculator converts that gap into weeks to goal using 7,700 kcal per kg. A food scale is the highest-ROI tool for hitting that gap. <a href="https://www.amazon.com/s?k=Escali+Primo+Digital+Food+Scale&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" class="text-brand-600 dark:text-brand-400 hover:underline">See food scales on Amazon</a>.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">When should I talk to a doctor before cutting calories?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Talk to a clinician if you are under 18, pregnant, managing diabetes or an eating disorder, or if the calorie target lands under the safety floor. This page is an educational planner, not medical advice.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="my-8 max-w-2xl mx-auto">
+      <div class="bg-slate-100 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Advertisement</p>
+        <!--
+          GOOGLE ADSENSE: replace data-ad-client and data-ad-slot once approved, then uncomment.
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <div class="h-24 flex items-center justify-center text-slate-400 text-xs">Ad slot 728x90 responsive</div>
+      </div>
+    </section>
+
+  </main>

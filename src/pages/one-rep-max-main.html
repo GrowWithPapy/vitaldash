@@ -1,0 +1,199 @@
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <section class="mb-8 animate-fade-in">
+      <p class="text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">One Rep Max Calculator</p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">One Rep Max Calculator</h1>
+      <p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+        Estimate your 1RM from a working set. Epley is the primary formula. Brzycki and Lombardi sit beside it. The training table turns that max into loads from 100% down to 50%.
+      </p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">Last updated: December 23, 2026</p>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-xs font-medium w-fit">
+            <button id="orm-unit-imperial" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="true">Imperial (lb)</button>
+            <button id="orm-unit-metric" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">Metric (kg)</button>
+          </div>
+
+          <div>
+            <label for="orm-lift" class="text-sm font-medium mb-1.5 block">Lift preset <span class="text-slate-500 font-normal">(optional)</span></label>
+            <select id="orm-lift" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+              <option value="">Any lift</option>
+              <option value="bench">Bench Press</option>
+              <option value="squat">Squat</option>
+              <option value="deadlift">Deadlift</option>
+              <option value="ohp">Overhead Press</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="orm-weight" class="text-sm font-medium mb-1.5 block">Weight lifted <span id="orm-weight-unit" class="text-slate-500 font-normal">lb</span></label>
+            <input type="number" id="orm-weight" value="185" min="1" max="1000" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label for="orm-reps" class="text-sm font-medium mb-1.5 block">Reps performed</label>
+            <input type="number" id="orm-reps" value="5" min="1" max="15" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            <p class="text-[11px] text-slate-500 mt-1">Best estimates come from a hard set of 3 to 6 reps.</p>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-brand-500 to-brand-700 dark:from-brand-600 dark:to-brand-800 rounded-xl p-5 text-white relative">
+          <p class="text-xs font-medium uppercase tracking-wider opacity-90">Estimated 1RM (Epley)</p>
+          <div class="flex items-baseline gap-2 mt-2">
+            <span id="orm-value" class="text-5xl font-bold tabular-nums">--</span>
+            <span id="orm-value-unit" class="text-lg opacity-80">lb</span>
+          </div>
+          <p id="orm-lift-note" class="text-xs mt-2 opacity-90">Enter weight and reps from a recent set.</p>
+
+          <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-white/20">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Epley</p>
+              <p id="orm-epley" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Brzycki</p>
+              <p id="orm-brzycki" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Lombardi</p>
+              <p id="orm-lombardi" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 overflow-x-auto">
+        <h2 class="text-sm font-semibold mb-2">Training percentage table</h2>
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-xs uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800">
+              <th class="py-2 pr-3 font-medium">%</th>
+              <th class="py-2 pr-3 font-medium">Load</th>
+              <th class="py-2 pr-3 font-medium">Est. reps</th>
+              <th class="py-2 font-medium">Zone</th>
+            </tr>
+          </thead>
+          <tbody id="orm-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 mb-8">
+      <div class="mb-4">
+        <h2 class="text-base font-bold">Tools that support heavier training</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Percentages only help if recovery and progressive load stay consistent. <span class="text-slate-400">Affiliate links, we earn a small commission at no cost to you.</span></p>
+      </div>
+      <div id="orm-affiliate-row" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <h2 class="text-xl font-bold mb-4">How this calculator works</h2>
+      <div class="text-sm text-slate-600 dark:text-slate-400 space-y-3">
+        <p class="font-semibold text-slate-900 dark:text-slate-200">Three published estimates</p>
+        <p>Epley: 1RM = weight × (1 + reps / 30). Brzycki: 1RM = weight × 36 / (37 − reps). Lombardi: 1RM = weight × reps^0.10. If you enter 1 rep, all three return the weight you lifted. Epley is the primary number used for the table.</p>
+
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Training percentages</p>
+        <p>Each row is a percent of Epley 1RM, in 5% steps from 100% to 50%. Estimated reps use inverse Epley: reps ≈ 30 × (100 / percent − 1). Zones: 85% and up is Strength, 65 to 80% is Hypertrophy, 60% and below is Endurance.</p>
+
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Sources</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Epley B. <em>Poundage Chart.</em> Boyd Epley Workout. 1985.</li>
+          <li>Brzycki M. <em>Strength testing: predicting a one-rep max from reps-to-fatigue.</em> Journal of Physical Education, Recreation and Dance. 1993;64(1):88-90.</li>
+          <li>Lombardi VP. <em>Beginning Weight Training.</em> W.C. Brown, 1989.</li>
+          <li>NSCA. <em>Essentials of Strength Training and Conditioning.</em> Load assignment by percent of 1RM.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 mb-8">
+      <h2 class="text-base font-bold mb-3">Try our other calculators</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="/protein-intake-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Protein Intake</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily protein with food equivalents</p>
+        </a>
+        <a href="/macro-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Macro Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Fuel the training block</p>
+        </a>
+        <a href="/calories-burned-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Calories Burned</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Session burn from METs</p>
+        </a>
+        <a href="/tdee-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">TDEE Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily burn with activity</p>
+        </a>
+        <a href="/weight-loss-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Weight Loss</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Fat-loss timeline and goal date</p>
+        </a>
+        <a href="/bmi-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">BMI Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Category, chart, and ideal weight</p>
+        </a>
+        <a href="/body-fat-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Body Fat</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">US Navy method, no calipers</p>
+        </a>
+        <a href="/methodology" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">All formulas</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Methodology with cited sources</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold mb-4">Frequently asked questions</h2>
+      <div class="space-y-3">
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What is a one rep max?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A one rep max (1RM) is the heaviest load you can lift once with solid form. Coaches use it to set training percentages. You can test it directly or estimate it from a lighter set of 2 to 10 reps.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How is 1RM calculated from reps?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">This calculator uses Epley as the primary estimate: 1RM = weight x (1 + reps / 30). It also shows Brzycki, weight x 36 / (37 - reps), and Lombardi, weight x reps^0.10. All three return the lifted weight when reps equal 1.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Which 1RM formula is most accurate?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Epley and Brzycki stay close in the 2 to 10 rep range that most lifters use. Accuracy drops above 10 reps because fatigue, bracing, and technique vary. Treat any estimate as a planning number, then confirm with a conservative test set.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How many reps should I use to estimate 1RM?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A hard set of 3 to 6 reps gives the most stable estimate. Sets of 1 are the max itself. Sets above 12 mix strength with endurance and inflate error. Stop the set with one or two reps in reserve if you are new to the lift.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What do the training percentages mean?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Each row is a percent of estimated 1RM. About 85 to 100 percent is strength work for 1 to 6 reps. About 65 to 80 percent is hypertrophy for 8 to 12 reps. About 50 to 60 percent is endurance for higher reps. The table estimates reps with inverse Epley.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Should beginners test a true 1RM?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Usually no. A true max needs a spotter, a warm-up ramp, and consistent technique. Beginners get more from estimated 1RM and submaximal practice. Recheck every 4 to 8 weeks as the lifts move.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Does creatine help one rep max?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Creatine monohydrate raises phosphocreatine stores and often adds a few percent to high-intensity lifts over several weeks. It is one of the most studied sports supplements. <a href="https://www.amazon.com/s?k=creatine+monohydrate&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" class="text-brand-600 dark:text-brand-400 hover:underline">See creatine on Amazon</a>.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Why do bench, squat, and deadlift 1RMs differ so much?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Each lift uses different muscle mass and leverages. Deadlift 1RM is often the highest, squat next, then bench and overhead press. Use a separate estimate for each lift. Do not copy bench percentages onto a squat.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="my-8 max-w-2xl mx-auto">
+      <div class="bg-slate-100 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Advertisement</p>
+        <!--
+          GOOGLE ADSENSE: replace data-ad-client and data-ad-slot once approved, then uncomment.
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <div class="h-24 flex items-center justify-center text-slate-400 text-xs">Ad slot 728x90 responsive</div>
+      </div>
+    </section>
+
+  </main>

@@ -1,0 +1,241 @@
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <section class="mb-8 animate-fade-in">
+      <p class="text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Calories Burned Calculator</p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Calories Burned Calculator</h1>
+      <p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+        Estimate calories from walking, running, and gym work with MET values. Switch to steps mode to convert a daily step count into miles, kilometers, walking calories, and active time.
+      </p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">Last updated: December 23, 2026</p>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-xs font-medium w-fit mb-5">
+        <button id="cb-mode-activity" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="true">Activity</button>
+        <button id="cb-mode-steps" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">Steps converter</button>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-xs font-medium w-fit">
+            <button id="cb-unit-imperial" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="true">Imperial</button>
+            <button id="cb-unit-metric" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">Metric</button>
+          </div>
+
+          <div id="cb-activity-fields" class="space-y-4">
+            <div>
+              <label for="cb-activity" class="text-sm font-medium mb-1.5 block">Activity</label>
+              <select id="cb-activity" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                <option value="walk-casual">Walking, casual (2.5 mph)</option>
+                <option value="walk-brisk" selected>Walking, brisk (3.5 mph)</option>
+                <option value="walk-incline">Walking, incline</option>
+                <option value="run-5">Running, 5 mph</option>
+                <option value="run-6">Running, 6 mph</option>
+                <option value="run-75">Running, 7.5 mph</option>
+                <option value="cycling">Cycling, moderate</option>
+                <option value="swimming">Swimming, moderate</option>
+                <option value="weights">Weightlifting, vigorous</option>
+                <option value="hiit">HIIT</option>
+                <option value="jump-rope">Jump rope, moderate</option>
+              </select>
+            </div>
+            <div>
+              <label for="cb-minutes" class="text-sm font-medium mb-1.5 block">Duration <span class="text-slate-500 font-normal">minutes</span></label>
+              <input type="number" id="cb-minutes" value="30" min="1" max="600" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div id="cb-steps-fields" class="space-y-4 hidden">
+            <div>
+              <label for="cb-steps" class="text-sm font-medium mb-1.5 block">Daily steps</label>
+              <input type="number" id="cb-steps" value="8000" min="1" max="100000" step="100" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="text-sm font-medium mb-1.5 block">Sex <span class="text-slate-500 font-normal">(walking MET)</span></label>
+              <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-xs font-medium">
+                <button data-cb-gender="male" class="cb-gender-btn px-2 py-2 rounded-md transition-all">Male</button>
+                <button data-cb-gender="female" class="cb-gender-btn px-2 py-2 rounded-md transition-all">Female</button>
+                <button data-cb-gender="other" class="cb-gender-btn px-2 py-2 rounded-md transition-all">Other</button>
+              </div>
+            </div>
+            <div id="cb-height-metric-row" class="hidden">
+              <label for="cb-height-cm" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">cm</span></label>
+              <input type="number" id="cb-height-cm" value="175" min="120" max="230" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div id="cb-height-imperial-row" class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="cb-height-ft" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">ft</span></label>
+                <input type="number" id="cb-height-ft" value="5" min="4" max="7" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="cb-height-in" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">in</span></label>
+                <input type="number" id="cb-height-in" value="9" min="0" max="11" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="cb-weight" class="text-sm font-medium mb-1.5 block">Weight <span id="cb-weight-unit" class="text-slate-500 font-normal">lb</span></label>
+            <input type="number" id="cb-weight" value="154" min="70" max="500" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-brand-500 to-brand-700 dark:from-brand-600 dark:to-brand-800 rounded-xl p-5 text-white relative">
+          <p id="cb-primary-label" class="text-xs font-medium uppercase tracking-wider opacity-90">Calories burned</p>
+          <div class="flex items-baseline gap-2 mt-2">
+            <span id="cb-value" class="text-5xl font-bold tabular-nums">--</span>
+            <span class="text-lg opacity-80">kcal</span>
+          </div>
+          <p id="cb-note" class="text-xs mt-2 opacity-90">MET × 3.5 × kg / 200 per minute.</p>
+
+          <div id="cb-activity-stats" class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/20">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">kcal / min</p>
+              <p id="cb-per-min" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">% of 500 kcal deficit</p>
+              <p id="cb-deficit-pct" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+          </div>
+
+          <div id="cb-steps-stats" class="hidden grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/20">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Miles</p>
+              <p id="cb-miles" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Kilometers</p>
+              <p id="cb-km" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Active time</p>
+              <p id="cb-time" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Stride</p>
+              <p id="cb-stride" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+          </div>
+
+          <a href="/calorie-deficit-calculator" class="mt-5 inline-flex w-full items-center justify-center px-4 py-2.5 rounded-lg bg-white text-brand-700 text-sm font-semibold hover:bg-brand-50 transition-colors">Use this burn in a deficit plan</a>
+          <a href="/tdee-calculator" class="mt-2 inline-flex w-full items-center justify-center px-4 py-2.5 rounded-lg bg-white/15 text-white text-sm font-semibold hover:bg-white/25 transition-colors">Compare with daily TDEE</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 mb-8">
+      <div class="mb-4">
+        <h2 class="text-base font-bold">Tools that make walking and training easier to track</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Steps and session burn are more useful when the count is automatic. <span class="text-slate-400">Affiliate links, we earn a small commission at no cost to you.</span></p>
+      </div>
+      <div id="cb-affiliate-row" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <h2 class="text-xl font-bold mb-4">How this calculator works</h2>
+      <div class="text-sm text-slate-600 dark:text-slate-400 space-y-3">
+        <p class="font-semibold text-slate-900 dark:text-slate-200">MET activity mode</p>
+        <p>Calories per minute = MET × 3.5 × body weight in kg / 200. Session calories = that rate times minutes. Walking casual uses 3.0 METs, brisk 4.3, incline 6.0. Running 5, 6, and 7.5 mph uses 8.3, 9.8, and 12.8. The result is also shown as a percent of a 500 kcal daily deficit.</p>
+
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Steps converter</p>
+        <p>Stride length is 0.414 × height. Distance = steps × stride. Miles and kilometers follow from meters. Active time assumes 100 steps per minute. Walking calories use 3.5 METs for men and 3.3 for women.</p>
+
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Sources</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Ainsworth BE, et al. <em>Compendium of Physical Activities.</em> Medicine and Science in Sports and Exercise. 2011 update.</li>
+          <li>American College of Sports Medicine. Walking stride estimate of about 0.414 × height for adult planning.</li>
+          <li>Jetté M, Sidney K, Blümchen G. <em>Metabolic equivalents (METS) in exercise testing, exercise prescription, and evaluation of functional capacity.</em> Clinical Cardiology. 1990;13(8):555-565.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 mb-8">
+      <h2 class="text-base font-bold mb-3">Try our other calculators</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="/calorie-deficit-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Calorie Deficit</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Turn extra burn into a fat-loss plan</p>
+        </a>
+        <a href="/tdee-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">TDEE Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily burn with activity</p>
+        </a>
+        <a href="/weight-loss-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Weight Loss</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Timeline, percent lost, daily calories</p>
+        </a>
+        <a href="/bmi-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">BMI Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Category, chart, and ideal weight</p>
+        </a>
+        <a href="/one-rep-max-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">One Rep Max</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">1RM and training percentages</p>
+        </a>
+        <a href="/water-intake-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Water Intake</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Hydration for walking and training</p>
+        </a>
+        <a href="/macro-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Macro Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Protein, carbs, and fat targets</p>
+        </a>
+        <a href="/methodology" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">All formulas</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Methodology with cited sources</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold mb-4">Frequently asked questions</h2>
+      <div class="space-y-3">
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How are calories burned calculated?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">This calculator uses MET values from the Compendium of Physical Activities. Calories per minute equal MET x 3.5 x body weight in kg / 200. Multiply by minutes to get the session total. Heavier bodies burn more at the same MET.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How many calories does walking burn?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Casual walking is about 3.0 METs, brisk walking about 4.3, and incline walking about 6.0. A 70 kg adult walking briskly for 30 minutes burns roughly 158 kcal. Pace, grade, and body weight move that number.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How do I convert steps to miles?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Miles equal steps times stride length, divided by 63,360 inches. This page estimates stride as 0.414 times height. A 175 cm adult has a stride near 0.72 m, so 10,000 steps is about 4.5 miles or 7.2 km.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How many calories is 10,000 steps?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">At a 100 step-per-minute cadence, 10,000 steps is about 100 minutes of walking. For a 70 kg adult that is roughly 400 kcal at a 3.5 MET walk. Height changes distance. Weight changes calories.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Do fitness trackers match this calculator?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Trackers mix heart rate, motion, and their own MET tables, so totals often differ by 10 to 20 percent. Use this page as a consistent baseline. A tracker still wins for all-day step counts. <a href="https://www.amazon.com/s?k=Fitbit+Charge+6+fitness+tracker&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" class="text-brand-600 dark:text-brand-400 hover:underline">See fitness trackers on Amazon</a>.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Should I eat back calories burned in a workout?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">If your TDEE already includes training, eating every workout calorie back can erase a deficit. Many people eat back half, or none, and let the weekly scale average decide. Pair this page with the calorie deficit calculator.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What is a MET?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A MET is a multiple of resting burn. Sitting is 1 MET. Brisk walking is about 4.3 METs, so it costs about 4.3 times resting energy. MET tables let you compare activities without a lab cart.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How accurate is a steps to calories estimate?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">It is a planning estimate. Stride changes with speed, fatigue, and terrain. Hills and carrying load raise cost. Use the number to compare days, then confirm with weight trend and the TDEE calculator.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="my-8 max-w-2xl mx-auto">
+      <div class="bg-slate-100 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Advertisement</p>
+        <!--
+          GOOGLE ADSENSE: replace data-ad-client and data-ad-slot once approved, then uncomment.
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <div class="h-24 flex items-center justify-center text-slate-400 text-xs">Ad slot 728x90 responsive</div>
+      </div>
+    </section>
+
+  </main>

@@ -396,6 +396,203 @@
     return nhanesPercentile(weightKg, table[ageBand(age)]);
   }
 
+  // ============= WEIGHT LOSS TIMELINE =============
+  // 7700 kcal per kg of body fat (refined from Wishnofsky 1958). 1 lb ≈ 3492.7 kcal.
+  const KCAL_PER_KG = 7700;
+  const KCAL_PER_LB = 7700 / 2.20462;
+
+  function weightLossPercent(currentKg, goalKg) {
+    if (currentKg <= 0 || goalKg <= 0 || goalKg >= currentKg) return null;
+    return ((currentKg - goalKg) / currentKg) * 100;
+  }
+
+  function dailyDeficitFromWeeklyPaceLb(weeklyLb) {
+    if (!weeklyLb || weeklyLb <= 0) return null;
+    return (weeklyLb * KCAL_PER_LB) / 7;
+  }
+
+  function weeksToGoalFromPace(lossKg, weeklyKg) {
+    if (lossKg <= 0 || weeklyKg <= 0) return null;
+    return lossKg / weeklyKg;
+  }
+
+  function addDays(fromDate, days) {
+    const d = new Date(fromDate.getTime());
+    d.setDate(d.getDate() + Math.round(days));
+    return d;
+  }
+
+  // Clinical floors used as a planning warning, not a prescription.
+  function calorieSafetyFloor(gender) {
+    if (gender === 'female') return 1200;
+    if (gender === 'male') return 1500;
+    return 1350;
+  }
+
+  function weightAtWeek(currentKg, weeklyKg, week, goalKg) {
+    const next = currentKg - weeklyKg * week;
+    return Math.max(goalKg, next);
+  }
+
+  // ============= ONE REP MAX =============
+  // Epley 1985, Brzycki 1993, Lombardi 1989. Reps clamped to 1-15.
+  function oneRepMaxEpley(weight, reps) {
+    if (weight <= 0 || reps < 1) return null;
+    if (reps === 1) return weight;
+    return weight * (1 + reps / 30);
+  }
+
+  function oneRepMaxBrzycki(weight, reps) {
+    if (weight <= 0 || reps < 1 || reps >= 37) return null;
+    if (reps === 1) return weight;
+    return weight * (36 / (37 - reps));
+  }
+
+  function oneRepMaxLombardi(weight, reps) {
+    if (weight <= 0 || reps < 1) return null;
+    if (reps === 1) return weight;
+    return weight * Math.pow(reps, 0.10);
+  }
+
+  function oneRepMaxAll(weight, reps) {
+    const epley = oneRepMaxEpley(weight, reps);
+    const brzycki = oneRepMaxBrzycki(weight, reps);
+    const lombardi = oneRepMaxLombardi(weight, reps);
+    if (!epley) return null;
+    return { epley: epley, brzycki: brzycki, lombardi: lombardi, primary: epley };
+  }
+
+  // Inverse Epley: reps ≈ 30 × (1RM / load − 1). Caps at 30 for table display.
+  function repsFromPercentOfMax(percent) {
+    if (percent <= 0) return null;
+    if (percent >= 100) return 1;
+    const reps = 30 * (100 / percent - 1);
+    return Math.max(1, Math.min(30, Math.round(reps)));
+  }
+
+  function trainingZoneFromPercent(percent) {
+    if (percent >= 85) return 'Strength';
+    if (percent >= 65) return 'Hypertrophy';
+    return 'Endurance';
+  }
+
+  function trainingPercentageTable(oneRm) {
+    if (!oneRm || oneRm <= 0) return [];
+    const rows = [];
+    for (let pct = 100; pct >= 50; pct -= 5) {
+      rows.push({
+        percent: pct,
+        weight: oneRm * (pct / 100),
+        reps: repsFromPercentOfMax(pct),
+        zone: trainingZoneFromPercent(pct),
+      });
+    }
+    return rows;
+  }
+
+  // ============= IDEAL BODY WEIGHT =============
+  // Height in inches. Formulas are defined for adults 5 ft and taller.
+  function idealBodyWeightFormulas(heightIn, gender) {
+    if (!heightIn || heightIn < 48) return null;
+    const over = Math.max(0, heightIn - 60);
+    const male = gender === 'male' || gender === 'other';
+    const female = gender === 'female' || gender === 'other';
+    const pack = function (m, f) {
+      if (gender === 'male') return m;
+      if (gender === 'female') return f;
+      return (m + f) / 2;
+    };
+    return {
+      devine: pack(50 + 2.3 * over, 45.5 + 2.3 * over),
+      robinson: pack(52 + 1.9 * over, 49 + 1.7 * over),
+      miller: pack(56.2 + 1.41 * over, 53.1 + 1.36 * over),
+      hamwi: pack(48 + 2.7 * over, 45.5 + 2.2 * over),
+    };
+  }
+
+  function idealBodyWeightRangeKg(heightIn, gender) {
+    const f = idealBodyWeightFormulas(heightIn, gender);
+    if (!f) return null;
+    const vals = [f.devine, f.robinson, f.miller, f.hamwi];
+    return {
+      formulasKg: {
+        devine: f.devine,
+        robinson: f.robinson,
+        miller: f.miller,
+        hamwi: f.hamwi,
+      },
+      minKg: Math.min.apply(null, vals),
+      maxKg: Math.max.apply(null, vals),
+      meanKg: vals.reduce(function (a, b) { return a + b; }, 0) / vals.length,
+    };
+  }
+
+  // Compact adult BMI chart: weight (kg) that lands on each BMI at a given height.
+  function bmiChartRows(heightCm) {
+    if (!heightCm || heightCm <= 0) return [];
+    const m = heightCm / 100;
+    const marks = [18.5, 25, 30, 35, 40];
+    return marks.map(function (bmi) {
+      return { bmi: bmi, weightKg: bmi * m * m };
+    });
+  }
+
+  // ============= CALORIES BURNED (MET) =============
+  // kcal/min = MET × 3.5 × kg / 200. Compendium of Physical Activities.
+  const ACTIVITY_METS = {
+    'walk-casual': { met: 3.0, label: 'Walking, casual (2.5 mph)' },
+    'walk-brisk': { met: 4.3, label: 'Walking, brisk (3.5 mph)' },
+    'walk-incline': { met: 6.0, label: 'Walking, incline' },
+    'run-5': { met: 8.3, label: 'Running, 5 mph' },
+    'run-6': { met: 9.8, label: 'Running, 6 mph' },
+    'run-75': { met: 12.8, label: 'Running, 7.5 mph' },
+    cycling: { met: 7.5, label: 'Cycling, moderate' },
+    swimming: { met: 8.3, label: 'Swimming, moderate' },
+    weights: { met: 6.0, label: 'Weightlifting, vigorous' },
+    hiit: { met: 8.0, label: 'HIIT' },
+    'jump-rope': { met: 11.8, label: 'Jump rope, moderate' },
+  };
+
+  function caloriesFromMet(met, weightKg, minutes) {
+    if (!met || met <= 0 || !weightKg || weightKg <= 0 || !minutes || minutes <= 0) return null;
+    const kcalPerMin = (met * 3.5 * weightKg) / 200;
+    return {
+      kcal: kcalPerMin * minutes,
+      kcalPerMin: kcalPerMin,
+      hours: minutes / 60,
+    };
+  }
+
+  // ACSM walking stride ≈ 0.414 × height. Cadence default 100 steps/min.
+  function stepsToDistance(steps, heightCm, strideFactor) {
+    if (!steps || steps <= 0 || !heightCm || heightCm <= 0) return null;
+    const factor = strideFactor || 0.414;
+    const strideM = (heightCm / 100) * factor;
+    const meters = steps * strideM;
+    return {
+      strideM: strideM,
+      meters: meters,
+      km: meters / 1000,
+      miles: meters / 1609.344,
+    };
+  }
+
+  function caloriesFromSteps(steps, heightCm, weightKg, gender) {
+    const dist = stepsToDistance(steps, heightCm);
+    if (!dist || !weightKg || weightKg <= 0) return null;
+    const cadence = 100;
+    const minutes = steps / cadence;
+    const walkMet = gender === 'female' ? 3.3 : 3.5;
+    const burned = caloriesFromMet(walkMet, weightKg, minutes);
+    return {
+      distance: dist,
+      minutes: minutes,
+      kcal: burned ? burned.kcal : 0,
+      kcalPerMin: burned ? burned.kcalPerMin : 0,
+      met: walkMet,
+    };
+  }
+
   // ============= STATS =============
   // Abramowitz-Stegun approximation, max error ~1.5e-7. Useful for z-score to percentile.
   function erf(x) {
