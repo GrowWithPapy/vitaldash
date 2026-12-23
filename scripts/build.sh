@@ -37,7 +37,7 @@ BUILT_PAGES=("index.html")
 # Add a slug here once src/pages/{slug}-head.html, src/pages/{slug}-main.html,
 # and src/calcs/{slug}.js all exist. Output filename: {slug}-calculator.html
 # ============================================================================
-SLUGS=("body-fat" "calorie-deficit" "protein-intake" "water-intake" "tdee" "macro" "bmr" "maintenance-calorie" "weight-loss" "one-rep-max" "bmi" "calories-burned" "sleep" "running-pace" "ffmi" "vo2-max")
+SLUGS=("body-fat" "calorie-deficit" "protein-intake" "water-intake" "tdee" "macro" "bmr" "maintenance-calorie" "weight-loss" "one-rep-max" "bmi" "calories-burned" "sleep" "running-pace" "ffmi" "vo2-max" "carb" "army-body-fat")
 # Add slugs as their pages and JS files land in src/pages/ and src/calcs/.
 
 for slug in "${SLUGS[@]}"; do
@@ -81,6 +81,10 @@ GUIDE_SLUGS=(
   "how-long-to-lose-20-pounds"
   "how-much-protein-to-build-muscle"
   "how-to-calculate-macros-for-weight-loss"
+  "sleep-cycles-explained"
+  "running-pace-chart"
+  "what-is-a-good-ffmi"
+  "vo2-max-chart-by-age"
 )
 
 hub_head="src/guides/index-head.html"
@@ -147,6 +151,8 @@ ALL_PAGES=(
   running-pace-calculator.html
   ffmi-calculator.html
   vo2-max-calculator.html
+  carb-calculator.html
+  army-body-fat-calculator.html
   privacy.html
   terms.html
   cookies.html
@@ -159,6 +165,10 @@ ALL_PAGES=(
   guides/how-long-to-lose-20-pounds.html
   guides/how-much-protein-to-build-muscle.html
   guides/how-to-calculate-macros-for-weight-loss.html
+  guides/sleep-cycles-explained.html
+  guides/running-pace-chart.html
+  guides/what-is-a-good-ffmi.html
+  guides/vo2-max-chart-by-age.html
 )
 
 for page in "${ALL_PAGES[@]}"; do

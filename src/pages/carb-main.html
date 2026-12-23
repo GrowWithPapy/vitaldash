@@ -1,0 +1,274 @@
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <section class="mb-8 animate-fade-in">
+      <p class="text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Carb Calculator</p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Carb Calculator</h1>
+      <p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+        Turn a calorie target into daily carb grams. Enter calories, or estimate TDEE from your stats. Pick fat loss, maintenance, muscle gain, or endurance, then choose balanced, low-carb, keto, or high-carb athlete.
+      </p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">Last updated: December 23, 2026</p>
+    </section>
+
+    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-6 lg:items-start mb-8">
+      <div class="min-w-0">
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-xs font-medium w-fit">
+            <button id="carb-mode-kcal" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="true">Enter calories</button>
+            <button id="carb-mode-stats" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">Calculate from stats</button>
+          </div>
+
+          <div id="carb-kcal-row">
+            <label for="carb-kcal" class="text-sm font-medium mb-1.5 block">Daily calories <span class="text-slate-500 font-normal">(kcal)</span></label>
+            <input type="number" id="carb-kcal" value="2200" min="1000" max="6000" step="10" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            <p class="text-[11px] text-slate-500 mt-1">Treat this as maintenance. Cut subtracts 500, lean bulk adds 300. Need a number? Start with the <a href="/tdee-calculator" class="text-brand-600 dark:text-brand-400 hover:underline">TDEE calculator</a>.</p>
+          </div>
+
+          <div id="carb-stats-block" class="hidden space-y-4">
+            <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-xs font-medium w-fit">
+              <button id="carb-unit-imperial" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="true">Imperial</button>
+              <button id="carb-unit-metric" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">Metric</button>
+            </div>
+            <div>
+              <label class="text-sm font-medium mb-1.5 block">Sex</label>
+              <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-xs font-medium">
+                <button data-carb-gender="male" class="carb-gender-btn px-2 py-2 rounded-md transition-all">Male</button>
+                <button data-carb-gender="female" class="carb-gender-btn px-2 py-2 rounded-md transition-all">Female</button>
+                <button data-carb-gender="other" class="carb-gender-btn px-2 py-2 rounded-md transition-all">Other</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="carb-age" class="text-sm font-medium mb-1.5 block">Age</label>
+                <input type="number" id="carb-age" value="30" min="15" max="90" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="carb-weight" class="text-sm font-medium mb-1.5 block">Weight <span id="carb-weight-unit" class="text-slate-500 font-normal">lb</span></label>
+                <input type="number" id="carb-weight" value="154" min="70" max="500" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              </div>
+            </div>
+            <div id="carb-height-metric-row" class="hidden">
+              <label for="carb-height-cm" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">cm</span></label>
+              <input type="number" id="carb-height-cm" value="175" min="120" max="230" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div id="carb-height-imperial-row" class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="carb-height-ft" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">ft</span></label>
+                <input type="number" id="carb-height-ft" value="5" min="4" max="7" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="carb-height-in" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">in</span></label>
+                <input type="number" id="carb-height-in" value="9" min="0" max="11" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label for="carb-activity" class="text-sm font-medium mb-1.5 block">Activity level</label>
+              <select id="carb-activity" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                <option value="sedentary">Sedentary: desk job, little exercise</option>
+                <option value="light">Light: exercise 1 to 3 days/week</option>
+                <option value="moderate" selected>Moderate: exercise 3 to 5 days/week</option>
+                <option value="active">Active: exercise 6 to 7 days/week</option>
+                <option value="athlete">Athlete: twice-daily training</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="carb-weight-optional-row">
+            <label for="carb-weight-optional" class="text-sm font-medium mb-1.5 block">Bodyweight <span id="carb-weight-optional-unit" class="text-slate-500 font-normal">lb</span> <span class="text-slate-400 font-normal">(optional, for protein and fat on the plan card)</span></label>
+            <input type="number" id="carb-weight-optional" value="154" min="70" max="500" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="text-sm font-medium mb-1.5 block">Goal</label>
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-xs font-medium">
+              <button data-carb-goal="lose" class="carb-goal-btn px-2 py-2 rounded-md transition-all">Fat Loss</button>
+              <button data-carb-goal="maintain" class="carb-goal-btn px-2 py-2 rounded-md transition-all">Maintenance</button>
+              <button data-carb-goal="build" class="carb-goal-btn px-2 py-2 rounded-md transition-all">Muscle Gain</button>
+              <button data-carb-goal="endurance" class="carb-goal-btn px-2 py-2 rounded-md transition-all">Endurance</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-sm font-medium mb-1.5 block">Diet style</label>
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-xs font-medium">
+              <button data-carb-diet="balanced" class="carb-diet-btn px-2 py-2 rounded-md transition-all">Balanced 45-55%</button>
+              <button data-carb-diet="low-carb" class="carb-diet-btn px-2 py-2 rounded-md transition-all">Low-Carb 20-30%</button>
+              <button data-carb-diet="keto" class="carb-diet-btn px-2 py-2 rounded-md transition-all">Keto &lt;10%</button>
+              <button data-carb-diet="athlete" class="carb-diet-btn px-2 py-2 rounded-md transition-all">High-Carb Athlete 55-65%</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-sm font-medium mb-1.5 block">Meals per day</label>
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-xs font-medium">
+              <button data-carb-meals="3" class="carb-meals-btn px-2 py-2 rounded-md transition-all">3 meals</button>
+              <button data-carb-meals="4" class="carb-meals-btn px-2 py-2 rounded-md transition-all">4 meals</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-brand-500 to-brand-700 dark:from-brand-600 dark:to-brand-800 rounded-xl p-5 text-white relative">
+          <div id="vd-goal-toggle"></div>
+          <p class="text-xs font-medium uppercase tracking-wider opacity-90">Daily carbs</p>
+          <div class="flex items-baseline gap-2 mt-2">
+            <span id="carb-grams" class="text-5xl font-bold tabular-nums">--</span>
+            <span class="text-lg opacity-80">g</span>
+          </div>
+          <p id="carb-kcal-readout" class="text-sm mt-1 opacity-90">-- kcal target</p>
+
+          <div class="grid grid-cols-2 gap-3 mt-4">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Calories from carbs</p>
+              <p id="carb-from-kcal" class="text-lg font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Share of calories</p>
+              <p id="carb-pct" class="text-lg font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Per meal</p>
+              <p id="carb-per-meal" class="text-lg font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Fiber target</p>
+              <p id="carb-fiber" class="text-lg font-bold tabular-nums">--</p>
+            </div>
+          </div>
+          <p id="carb-note" class="text-xs mt-3 opacity-90 leading-relaxed">Carbs are 4 kcal per gram. Fiber uses 14 g per 1,000 kcal.</p>
+
+          <div class="mt-5 flex flex-col gap-2">
+            <a href="/macro-calculator" class="inline-flex w-full items-center justify-center px-4 py-2.5 rounded-lg bg-white text-brand-700 text-sm font-semibold hover:bg-brand-50 transition-colors">See full protein, carb, and fat split →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="vd-plan-root"></div>
+      </div>
+
+    <aside id="vd-affiliate-sidebar" class="mt-8 lg:mt-0 lg:sticky lg:top-20">
+      <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+        <div class="mb-3">
+          <h2 class="text-sm font-bold">Recommended Gear</h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Carb grams only work if rice, oats, and fruit are weighed. <span class="text-slate-400">Affiliate links. We earn a small commission at no cost to you.</span></p>
+        </div>
+        <div id="carb-affiliate-row" class="grid grid-cols-2 lg:grid-cols-1 gap-2"></div>
+      </section>
+    </aside>
+    </div>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <h2 class="text-xl font-bold mb-4">How this calculator works</h2>
+      <div class="text-sm text-slate-600 dark:text-slate-400 space-y-3">
+        <p>Carbohydrate provides 4 kcal per gram. Daily carb grams = (calorie target x carb percent) / 4. Balanced uses about 50 percent of calories, low-carb 25 percent, keto 8 percent, and high-carb athlete 60 percent. Those midpoints sit inside the labeled ranges.</p>
+        <p>If you calculate from stats, maintenance calories come from Mifflin-St Jeor BMR times an activity factor. Cut is maintenance minus 500. Lean bulk is maintenance plus 300. Endurance keeps maintenance calories and nudges carbs up about 5 percentage points, capped at 65 percent, unless keto is selected.</p>
+        <p>Per-meal carbs = daily grams / 3 or 4. Fiber uses 14 g per 1,000 kcal. Protein on the plan card uses 2.0 g/kg on a cut and 1.6 g/kg otherwise when bodyweight is known. Fat fills the remaining calories, with a 0.6 g/kg floor.</p>
+        <p>Need protein and fat as the main result? Use the <a href="/macro-calculator" class="text-brand-600 dark:text-brand-400 hover:underline">macro calculator</a>. For a deeper protein range, use the <a href="/protein-intake-calculator" class="text-brand-600 dark:text-brand-400 hover:underline">protein intake calculator</a>. The longer carb-and-macro walkthrough is in <a href="/guides/how-to-calculate-macros-for-weight-loss" class="text-brand-600 dark:text-brand-400 hover:underline">how to calculate macros for weight loss</a>.</p>
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Sources</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Mifflin MD, St Jeor ST, et al. A new predictive equation for resting energy expenditure in healthy individuals. Am J Clin Nutr. 1990;51(2):241-247.</li>
+          <li>Institute of Medicine. Dietary Reference Intakes for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids. National Academies Press. 2005. Fiber AI: 14 g per 1,000 kcal.</li>
+          <li>Burke LM, Hawley JA, Wong SHS, Jeukendrup AE. Carbohydrates for training and competition. J Sports Sci. 2011;29 Suppl 1:S17-27.</li>
+          <li>Jäger R, Kerksick CM, Campbell BI, et al. ISSN Position Stand: protein and exercise. JISSN. 2017;14:20.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 mb-8">
+      <h2 class="text-base font-bold mb-3">Try our other calculators</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="/macro-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Macro Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Protein, carbs, and fat targets</p>
+        </a>
+        <a href="/tdee-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">TDEE Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Find daily burn and maintenance</p>
+        </a>
+        <a href="/calorie-deficit-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Calorie Deficit</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Set the calorie target first</p>
+        </a>
+        <a href="/protein-intake-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Protein Intake</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily protein with food equivalents</p>
+        </a>
+        <a href="/army-body-fat-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Army Body Fat</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Army tape test and Navy method</p>
+        </a>
+        <a href="/maintenance-calorie-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Maintenance Calories</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Weight-stable daily intake</p>
+        </a>
+        <a href="/methodology" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">All formulas</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Methodology with cited sources</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <div class="flex items-end justify-between gap-3 mb-3">
+        <h2 class="text-base font-bold">Related Guides</h2>
+        <a href="/guides/" class="text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline">All guides</a>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="/guides/how-to-calculate-macros-for-weight-loss" class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 transition-colors">How to calculate macros for weight loss</a>
+        <a href="/guides/how-much-protein-to-build-muscle" class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 transition-colors">How much protein to build muscle</a>
+        <a href="/guides/how-much-calorie-deficit-to-lose-weight" class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 transition-colors">How much calorie deficit to lose weight</a>
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold mb-4">Frequently asked questions</h2>
+      <div class="space-y-3">
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How does this carb calculator work?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Enter daily calories, or estimate TDEE from age, sex, height, weight, and activity with Mifflin-St Jeor. Pick a goal and a diet style. The calculator applies a carb share: about 45 to 55 percent for balanced, 20 to 30 percent for low-carb, under 10 percent for keto, and 55 to 65 percent for high-carb athletes. Carbs are 4 kcal per gram.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How many carbs should I eat per day?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Daily carb grams depend on calories and diet style. A 2,200 kcal balanced day at 50 percent carbs is 275 g. The same calories on keto at 8 percent is 44 g. Use the result on this page as a planning target, then adjust from training and hunger.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How many carbs per meal should I eat?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Divide the daily carb grams by 3 or 4 meals. A 240 g day is 80 g across 3 meals or 60 g across 4 meals. Put more carbs around training if you lift or run hard, and keep the daily total the same.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How much fiber should I eat with my carb target?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">This calculator uses 14 g of fiber per 1,000 kcal, the Institute of Medicine planning rule. A 2,200 kcal day lands near 31 g of fiber. Vegetables, fruit, oats, beans, and potatoes raise fiber while spending carb grams.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Is keto the same as low-carb?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. Low-carb on this page is about 20 to 30 percent of calories. Keto is under 10 percent, often near 20 to 50 g of carbs depending on calorie intake. Both can work if protein and total calories match the goal.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Should endurance athletes eat more carbs?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes, most endurance plans sit toward the high end of the carb range because glycogen fuels longer sessions. The Endurance goal nudges the selected diet style up by about 5 percentage points, capped at 65 percent, unless keto is selected.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Do Cut, Maintain, and Bulk change the carb grams?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. Cut uses maintenance calories minus 500. Maintain uses the calorie number you entered or the TDEE estimate. Lean bulk adds 300. Carb grams move with the calorie target and the diet-style percent.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What tools help me hit a carb target?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A food scale is the fastest way to weigh rice, oats, potatoes, and fruit. Meal prep containers keep per-meal carbs repeatable. <a href="https://www.amazon.com/s?k=Escali+Primo+Digital+Food+Scale&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" data-product="Escali Primo Digital Food Scale" class="text-brand-600 dark:text-brand-400 hover:underline">See Escali Primo food scales on Amazon</a>. Pair this page with the macro calculator if you also want protein and fat grams.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="my-8 max-w-2xl mx-auto">
+      <div class="bg-slate-100 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Advertisement</p>
+        <!--
+          GOOGLE ADSENSE: replace data-ad-client and data-ad-slot once approved, then uncomment.
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <div class="h-24 flex items-center justify-center text-slate-400 text-xs">Ad slot 728x90 responsive</div>
+      </div>
+    </section>
+
+  </main>

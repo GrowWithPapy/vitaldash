@@ -888,6 +888,111 @@
     });
   }
 
+  // ============= CARB TARGETS =============
+  // Diet-style midpoints: balanced 50% (45-55), low-carb 25% (20-30),
+  // keto 8% (<10), high-carb athlete 60% (55-65). Carbs = 4 kcal/g.
+  // Fiber: 14 g per 1,000 kcal (Institute of Medicine / NASEM DRI).
+  function carbDietPercent(diet, goal) {
+    const base = {
+      balanced: 0.50,
+      'low-carb': 0.25,
+      keto: 0.08,
+      athlete: 0.60,
+    };
+    let pct = base[diet] != null ? base[diet] : base.balanced;
+    if (goal === 'endurance' && diet !== 'keto') pct = Math.min(0.65, pct + 0.05);
+    if (goal === 'lose' && diet === 'balanced') pct = 0.45;
+    if (goal === 'build' && diet === 'balanced') pct = 0.50;
+    return pct;
+  }
+
+  function carbGoalFromMode(mode, currentGoal) {
+    if (currentGoal === 'endurance' && mode === 'maintain') return 'endurance';
+    if (mode === 'cut') return 'lose';
+    if (mode === 'bulk') return 'build';
+    return 'maintain';
+  }
+
+  function carbModeFromGoal(goal) {
+    if (goal === 'lose') return 'cut';
+    if (goal === 'build') return 'bulk';
+    return 'maintain';
+  }
+
+  function carbPlan(targetKcal, diet, goal, meals, weightKg) {
+    if (!targetKcal || targetKcal <= 0) return null;
+    const mealCount = meals === 4 ? 4 : 3;
+    const pct = carbDietPercent(diet, goal);
+    let carbG = (targetKcal * pct) / 4;
+    const proteinPerKg = goal === 'lose' ? 2.0 : 1.6;
+    const proteinG = weightKg && weightKg > 0 ? proteinPerKg * weightKg : (targetKcal * 0.30) / 4;
+    let fatG = (targetKcal - proteinG * 4 - carbG * 4) / 9;
+    const fatFloor = weightKg && weightKg > 0 ? 0.6 * weightKg : (targetKcal * 0.20) / 9;
+    if (fatG < fatFloor) {
+      fatG = fatFloor;
+      carbG = Math.max(0, (targetKcal - proteinG * 4 - fatG * 9) / 4);
+    }
+    const grams = Math.round(carbG);
+    return {
+      pct: Math.round((grams * 4 / targetKcal) * 100),
+      grams: grams,
+      kcal: grams * 4,
+      perMeal: Math.round(grams / mealCount),
+      fiber: Math.round((targetKcal / 1000) * 14),
+      meals: mealCount,
+      protein: Math.round(proteinG),
+      fat: Math.round(fatG),
+    };
+  }
+
+  // ============= ARMY / NAVY BODY FAT =============
+  // Army 2023 one-site (AR 600-9 / Army Directive 2023-11), inches and pounds.
+  // Men: %BF = -26.97 - (0.12 x lb) + (1.99 x abdomen in)
+  // Women: %BF = -9.15 - (0.015 x lb) + (1.27 x abdomen in)
+  // Round to the nearest whole percent, matching DA Form 5500/5501 samples.
+  function armyOneSiteBodyFat(weightLb, abdomenIn, gender) {
+    if (!weightLb || weightLb <= 0 || !abdomenIn || abdomenIn <= 0) return null;
+    if (gender === 'female') return -9.15 - (0.015 * weightLb) + (1.27 * abdomenIn);
+    return -26.97 - (0.12 * weightLb) + (1.99 * abdomenIn);
+  }
+
+  // Legacy Army multi-site uses the Hodgdon-Beckett equations. Army women
+  // measure waist at the navel; Navy women measure at the narrowest point.
+  function armyLegacyBodyFatMale(abdomenIn, neckIn, heightIn) {
+    return navyBodyFatMale(abdomenIn, neckIn, heightIn);
+  }
+
+  function armyLegacyBodyFatFemale(waistIn, hipIn, neckIn, heightIn) {
+    return navyBodyFatFemale(waistIn, hipIn, neckIn, heightIn);
+  }
+
+  // AR 600-9 Table B-2 maximum allowable percent body fat.
+  function armyMaxBodyFat(age, gender) {
+    if (!age || age < 17) return null;
+    const female = gender === 'female';
+    if (age <= 20) return female ? 30 : 20;
+    if (age <= 27) return female ? 32 : 22;
+    if (age <= 39) return female ? 34 : 24;
+    return female ? 36 : 26;
+  }
+
+  function armyAgeBand(age) {
+    if (age <= 20) return '17-20';
+    if (age <= 27) return '21-27';
+    if (age <= 39) return '28-39';
+    return '40+';
+  }
+
+  function armyCompliance(bfRounded, age, gender) {
+    const max = armyMaxBodyFat(age, gender);
+    if (bfRounded == null || max == null) return null;
+    return {
+      max: max,
+      band: armyAgeBand(age),
+      pass: bfRounded <= max,
+    };
+  }
+
   // ============= STATS =============
   // Abramowitz-Stegun approximation, max error ~1.5e-7. Useful for z-score to percentile.
   function erf(x) {

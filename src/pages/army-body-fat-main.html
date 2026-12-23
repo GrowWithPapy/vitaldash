@@ -1,0 +1,250 @@
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <section class="mb-8 animate-fade-in">
+      <p class="text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Army Body Fat Calculator</p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Army Body Fat Calculator</h1>
+      <p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+        Estimate body fat with the U.S. Army 2023 one-site waist tape, the legacy Army multi-site tape, or the U.S. Navy circumference method. Check AR 600-9 age and sex standards, fat mass, and lean mass.
+      </p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">Last updated: December 23, 2026</p>
+    </section>
+
+    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-6 lg:items-start mb-8">
+      <div class="min-w-0">
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-xs font-medium w-fit">
+            <button id="abf-unit-imperial" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="true">Imperial (in/lb)</button>
+            <button id="abf-unit-metric" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">Metric (cm/kg)</button>
+          </div>
+
+          <div>
+            <label class="text-sm font-medium mb-1.5 block">Method</label>
+            <div class="grid grid-cols-1 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-xs font-medium">
+              <button data-abf-method="army-2023" class="abf-method-btn px-2 py-2 rounded-md transition-all text-left">Army 2023+ one-site waist tape</button>
+              <button data-abf-method="army-legacy" class="abf-method-btn px-2 py-2 rounded-md transition-all text-left">Army legacy multi-site tape</button>
+              <button data-abf-method="navy" class="abf-method-btn px-2 py-2 rounded-md transition-all text-left">U.S. Navy circumference</button>
+            </div>
+            <p id="abf-method-help" class="text-[11px] text-slate-500 mt-1">2023+ Army method: abdomen at the navel plus body weight.</p>
+          </div>
+
+          <div>
+            <label class="text-sm font-medium mb-1.5 block">Sex</label>
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-xs font-medium">
+              <button data-abf-gender="male" class="abf-gender-btn px-2 py-2 rounded-md transition-all">Male</button>
+              <button data-abf-gender="female" class="abf-gender-btn px-2 py-2 rounded-md transition-all">Female</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="abf-age" class="text-sm font-medium mb-1.5 block">Age</label>
+            <input type="number" id="abf-age" value="25" min="17" max="70" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label for="abf-weight" class="text-sm font-medium mb-1.5 block">Weight <span id="abf-weight-unit" class="text-slate-500 font-normal">(lb)</span></label>
+            <input type="number" id="abf-weight" value="180" min="80" max="400" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+
+          <div id="abf-height-row">
+            <label for="abf-height" class="text-sm font-medium mb-1.5 block">Height <span id="abf-height-unit" class="text-slate-500 font-normal">(in)</span></label>
+            <input type="number" id="abf-height" value="70" min="48" max="90" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+
+          <div id="abf-neck-row">
+            <label for="abf-neck" class="text-sm font-medium mb-1.5 block">Neck <span id="abf-neck-unit" class="text-slate-500 font-normal">(in)</span></label>
+            <input type="number" id="abf-neck" value="15.5" min="10" max="30" step="0.1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            <p class="text-[11px] text-slate-500 mt-1">Just below the larynx, tape level.</p>
+          </div>
+
+          <div>
+            <label for="abf-waist" class="text-sm font-medium mb-1.5 block"><span id="abf-waist-label">Abdomen / waist</span> <span id="abf-waist-unit" class="text-slate-500 font-normal">(in)</span></label>
+            <input type="number" id="abf-waist" value="34" min="20" max="70" step="0.1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            <p id="abf-waist-help" class="text-[11px] text-slate-500 mt-1">Army: at the navel, tape level, relaxed exhale.</p>
+          </div>
+
+          <div id="abf-hip-row" class="hidden">
+            <label for="abf-hip" class="text-sm font-medium mb-1.5 block">Hip <span id="abf-hip-unit" class="text-slate-500 font-normal">(in)</span></label>
+            <input type="number" id="abf-hip" value="38" min="20" max="70" step="0.1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            <p class="text-[11px] text-slate-500 mt-1">Widest point of the hips / buttocks. Needed for women on Navy and legacy Army methods.</p>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-brand-500 to-brand-700 dark:from-brand-600 dark:to-brand-800 rounded-xl p-5 text-white relative">
+          <p class="text-xs font-medium uppercase tracking-wider opacity-90">Estimated body fat</p>
+          <div class="flex items-baseline gap-2 mt-2">
+            <span id="abf-result" class="text-5xl font-bold tabular-nums">--</span>
+            <span class="text-lg opacity-80">%</span>
+          </div>
+          <p id="abf-category" class="text-sm font-medium mt-1 opacity-90">Enter measurements</p>
+          <p id="abf-rounded" class="text-xs mt-1 opacity-80">Army standards use the nearest whole percent.</p>
+
+          <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/20">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Fat mass</p>
+              <p id="abf-fat" class="text-lg font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Lean mass</p>
+              <p id="abf-lean" class="text-lg font-bold tabular-nums">--</p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-4 border-t border-white/20">
+            <p class="text-[10px] uppercase tracking-wider opacity-75">Army standard</p>
+            <p id="abf-standard" class="text-sm font-bold mt-0.5">--</p>
+            <p id="abf-pass" class="text-lg font-bold mt-1">--</p>
+          </div>
+
+          <div class="mt-5 flex flex-col gap-2">
+            <a href="/body-fat-calculator" class="inline-flex w-full items-center justify-center px-4 py-2.5 rounded-lg bg-white text-brand-700 text-sm font-semibold hover:bg-brand-50 transition-colors">Open Navy body fat calculator →</a>
+            <a href="/ffmi-calculator" class="inline-flex w-full items-center justify-center px-4 py-2.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 text-sm font-semibold transition-colors">Check FFMI from this body fat →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <h2 class="text-xl font-bold mb-4">Army maximum body fat by age</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">AR 600-9 Table B-2. Pass means the rounded estimate is at or below the ceiling for that age and sex.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <th class="text-left py-2 font-semibold">Age group</th>
+              <th class="text-left py-2 font-semibold">Men</th>
+              <th class="text-left py-2 font-semibold">Women</th>
+            </tr>
+          </thead>
+          <tbody class="text-slate-600 dark:text-slate-400">
+            <tr class="border-b border-slate-100 dark:border-slate-800/50"><td class="py-2">17-20</td><td class="py-2">20%</td><td class="py-2">30%</td></tr>
+            <tr class="border-b border-slate-100 dark:border-slate-800/50"><td class="py-2">21-27</td><td class="py-2">22%</td><td class="py-2">32%</td></tr>
+            <tr class="border-b border-slate-100 dark:border-slate-800/50"><td class="py-2">28-39</td><td class="py-2">24%</td><td class="py-2">34%</td></tr>
+            <tr><td class="py-2">40+</td><td class="py-2">26%</td><td class="py-2">36%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+      </div>
+
+    <aside id="vd-affiliate-sidebar" class="mt-8 lg:mt-0 lg:sticky lg:top-20">
+      <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+        <div class="mb-3">
+          <h2 class="text-sm font-bold">Recommended Gear</h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Tape tests only work with consistent landmarks and tension. <span class="text-slate-400">Affiliate links. We earn a small commission at no cost to you.</span></p>
+        </div>
+        <div id="abf-affiliate-row" class="grid grid-cols-2 lg:grid-cols-1 gap-2"></div>
+      </section>
+    </aside>
+    </div>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <h2 class="text-xl font-bold mb-4">How this calculator works</h2>
+      <div class="text-sm text-slate-600 dark:text-slate-400 space-y-3">
+        <p><strong>Army 2023+ one-site.</strong> Army Directive 2023-11 and the updated AR 600-9 tape use abdomen circumference at the navel plus body weight. Men: %BF = -26.97 - (0.12 x lb) + (1.99 x abdomen in). Women: %BF = -9.15 - (0.015 x lb) + (1.27 x abdomen in). Round to the nearest whole percent.</p>
+        <p><strong>Army legacy multi-site.</strong> The older Army tape used neck and abdomen for men, and neck, waist at the navel, and hip for women, with height. The equations match Hodgdon-Beckett. This method is labeled legacy because the one-site tape is now the authorized Army circumference test.</p>
+        <p><strong>U.S. Navy.</strong> Men: %BF = 86.010 x log10(waist - neck) - 70.041 x log10(height) + 36.76. Women: %BF = 163.205 x log10(waist + hip - neck) - 97.684 x log10(height) - 78.387. Measurements in inches. Navy women measure waist at the narrowest point, not the navel.</p>
+        <p>Fat mass = weight x body fat %. Lean mass is the rest. Fitness category uses the same ACE-style bands as the <a href="/body-fat-calculator" class="text-brand-600 dark:text-brand-400 hover:underline">body fat calculator</a>. After you have a body fat number, the <a href="/ffmi-calculator" class="text-brand-600 dark:text-brand-400 hover:underline">FFMI calculator</a> turns lean mass into a height-adjusted score. The natural-range notes live in <a href="/guides/what-is-a-good-ffmi" class="text-brand-600 dark:text-brand-400 hover:underline">what is a good FFMI</a>.</p>
+        <p>This page is an educational estimate. Official Army assessments use trained measurers and DA Forms 5500/5501. It is not a substitute for a unit tape test.</p>
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Sources</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Army Directive 2023-11, Army Body Fat Assessment for the Army Body Composition Program.</li>
+          <li>AR 600-9, The Army Body Composition Program, including Table B-2 maximum allowable percent body fat and the 2023 one-site equations.</li>
+          <li>Hodgdon JA, Beckett MB. Prediction of percent body fat for U.S. Navy men and women from body circumferences and height. Naval Health Research Center, 1984.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 mb-8">
+      <h2 class="text-base font-bold mb-3">Try our other calculators</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="/body-fat-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Body Fat Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">US Navy method, no calipers</p>
+        </a>
+        <a href="/ffmi-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">FFMI Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Lean mass index and natural range</p>
+        </a>
+        <a href="/bmi-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">BMI Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Category, chart, and ideal weight</p>
+        </a>
+        <a href="/carb-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Carb Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily carb grams by diet style</p>
+        </a>
+        <a href="/protein-intake-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Protein Intake</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily protein with food equivalents</p>
+        </a>
+        <a href="/methodology" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">All formulas</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Methodology with cited sources</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <div class="flex items-end justify-between gap-3 mb-3">
+        <h2 class="text-base font-bold">Related Guides</h2>
+        <a href="/guides/" class="text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline">All guides</a>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="/guides/what-is-a-good-ffmi" class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 transition-colors">What is a good FFMI</a>
+        <a href="/guides/how-much-protein-to-build-muscle" class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 transition-colors">How much protein to build muscle</a>
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold mb-4">Frequently asked questions</h2>
+      <div class="space-y-3">
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How does the Army 2023 body fat tape test work?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">The 2023 Army one-site method measures abdominal circumference at the navel and uses body weight. Men: percent body fat = -26.97 - (0.12 x pounds) + (1.99 x abdomen inches). Women: -9.15 - (0.015 x pounds) + (1.27 x abdomen inches). The Army rounds the result to the nearest whole percent.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What is the legacy Army multi-site tape test?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">The legacy Army tape used neck and abdomen for men, and neck, waist, and hip for women, with height in the Hodgdon-Beckett equations. After the 2023 phase-in, the one-site waist method became the authorized circumference test. This page still shows the legacy method, clearly labeled, for comparison.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How is the Navy body fat formula different?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">The US Navy method uses height, neck, and waist for men, plus hip for women. Men measure waist at the navel. Navy women measure waist at the narrowest point. Army women measure the abdomen at the navel. The equations match Hodgdon-Beckett 1984, but the waist landmark is not the same for women.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What are the Army body fat standards by age?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">AR 600-9 Table B-2 maximums are 20, 22, 24, and 26 percent for men ages 17-20, 21-27, 28-39, and 40 and older. Women in those bands max out at 30, 32, 34, and 36 percent. This calculator marks pass or fail against those ceilings after rounding.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Where do I measure the Army waist?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Measure the abdomen at the navel, tape level and parallel to the floor, at the end of a relaxed exhale. Take three readings to the nearest half inch. If one reading differs by more than 1 inch, take another and average the three closest values.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Can I use metric units?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. Switch to Metric and enter centimeters and kilograms. The calculator converts to inches and pounds before applying the Army or Navy equations, because those formulas are defined in imperial units.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How accurate is a tape body fat estimate?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Circumference methods are planning estimates, often within about 3 to 4 percentage points of DEXA for many adults. Tape tension, landmark, and breathing change the reading. Official Army assessments use trained measurers. This page is an educational check, not a DA Form 5500.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What tape should I use for the Army or Navy method?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Use a flexible, non-stretch tape about one-quarter to one-half inch wide. A self-retracting body tape with clear markings keeps tension more consistent than a sewing tape. <a href="https://www.amazon.com/s?k=MyoTape+Body+Tape+Measure&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" data-product="MyoTape Body Tape Measure" class="text-brand-600 dark:text-brand-400 hover:underline">See MyoTape on Amazon</a>. Pair the result with the body fat calculator or FFMI calculator if you want a civilian tracking view.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="my-8 max-w-2xl mx-auto">
+      <div class="bg-slate-100 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Advertisement</p>
+        <!--
+          GOOGLE ADSENSE: replace data-ad-client and data-ad-slot once approved, then uncomment.
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <div class="h-24 flex items-center justify-center text-slate-400 text-xs">Ad slot 728x90 responsive</div>
+      </div>
+    </section>
+
+  </main>
