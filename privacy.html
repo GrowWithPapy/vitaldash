@@ -6,14 +6,18 @@
   <meta name="theme-color" content="#0ea5e9" />
 
   <title>Privacy Policy - VitalDash</title>
-  <meta name="description" content="VitalDash privacy policy. We don't collect your data on any server. Everything stays on your device." />
+  <meta name="description" content="VitalDash privacy policy. Health inputs stay in your browser. We use Google Analytics for basic traffic stats." />
   <meta name="author" content="Gaston" />
   <meta name="article:author" content="Gaston" />
   <meta name="article:published_time" content="2026-04-30T00:00:00+01:00" />
-  <meta name="article:modified_time" content="2026-04-30T00:00:00+01:00" />
-  <link rel="canonical" href="https://vitaldash.io/privacy.html" />
+  <meta name="article:modified_time" content="2026-12-23T00:00:00+01:00" />
+  <link rel="canonical" href="https://vitaldash.io/privacy" />
   <meta name="robots" content="index,follow" />
-  <meta property="og:image" content="https://vitaldash.io/og.svg" />
+  <meta property="og:image" content="https://vitaldash.io/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://vitaldash.io/og.png" />
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230ea5e9'/%3E%3Cpath d='M30 55 L42 67 L72 37' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
@@ -28,18 +32,15 @@
     })();
   </script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css" />
+
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: { brand: { 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e' } },
-          fontFamily: { sans: ['Inter','system-ui','-apple-system','Segoe UI','sans-serif'] }
-        }
-      }
-    };
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YCD8KK0HJ1');
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YCD8KK0HJ1"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -81,7 +82,7 @@
           <svg viewBox="0 0 24 24" class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
         </div>
         <div>
-          <h1 class="font-bold text-lg leading-none group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">VitalDash</h1>
+          <span class="font-bold text-lg leading-none group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">VitalDash</span>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-none mt-0.5">Beyond the numbers</p>
         </div>
       </a>
@@ -154,14 +155,14 @@
   <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10">
     <article class="legal">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: April 30, 2026</p>
+      <p class="updated">Last updated: December 23, 2026</p>
 
       <h2>Who we are</h2>
-      <p>VitalDash is run by Gaston, a private individual based in Belgium. We are not a registered company. You can reach us via the contact form at <a href="/contact.html">/contact.html</a>.</p>
+      <p>VitalDash is run by Gaston, a private individual based in Belgium. We are not a registered company. You can reach us via the contact form at <a href="/contact">/contact</a>.</p>
 
       <h2>What data we collect</h2>
-      <p>None. Seriously. VitalDash runs entirely in your browser. We do not have a server that stores your information. We do not track you. We do not have an account system.</p>
-      <p>The only data that exists is what your browser saves locally on your own device through localStorage:</p>
+      <p>VitalDash calculations run entirely in your browser. We do not have an account system, and we do not send your health inputs (weight, height, age, body fat, and similar) to a VitalDash server.</p>
+      <p>Your browser saves these items locally through localStorage:</p>
       <ul>
         <li>Theme preference (light or dark)</li>
         <li>Unit preference (metric or imperial)</li>
@@ -169,15 +170,16 @@
         <li>Saved profiles you create</li>
         <li>Weight log entries you make</li>
       </ul>
-      <p>This data never leaves your device. We cannot see it. Clearing your browser storage deletes it permanently.</p>
+      <p>That local data stays on your device. Clearing your browser storage deletes it permanently.</p>
+      <p>We use Google Analytics 4 to measure basic traffic: pages viewed, general device and browser type, and events such as calculator use and affiliate link clicks. Google receives standard request data such as IP address and browser information. We do not send calculator inputs to Google Analytics.</p>
 
       <h2>Cookies and similar technologies</h2>
-      <p>See our <a href="/cookies.html">Cookie Policy</a> for details. In short: we use only essential localStorage entries for the features above. No tracking cookies, no analytics until you consent.</p>
+      <p>See our <a href="/cookies">Cookie Policy</a> for details. In short: localStorage holds the preferences and logs above. Google Analytics may set cookies to distinguish visits. Calculator inputs are not included in those analytics events.</p>
 
       <h2>Third-party services</h2>
-      <p>The site loads some resources from external CDNs to function:</p>
+      <p>The site loads some resources from external services:</p>
       <ul>
-        <li><strong>Tailwind CSS</strong> (cdn.tailwindcss.com), styling library</li>
+        <li><strong>Google Analytics</strong> (googletagmanager.com), basic traffic measurement</li>
         <li><strong>Chart.js</strong> (cdnjs.cloudflare.com), chart rendering</li>
         <li><strong>Google Fonts</strong> (fonts.googleapis.com), the Inter typeface</li>
         <li><strong>Unsplash images</strong> (images.unsplash.com), product photos in the recommendations section</li>
@@ -207,7 +209,7 @@
       <p>If we materially change how we handle data, the date at the top updates and the cookie banner re-prompts where appropriate.</p>
 
       <h2>Contact</h2>
-      <p>Questions about privacy: use the form at <a href="/contact.html">/contact.html</a>.</p>
+      <p>Questions about privacy: use the form at <a href="/contact">/contact</a>.</p>
     </article>
   </main>
 
@@ -224,17 +226,17 @@
         <span aria-hidden="true">·</span>
         <a href="/water-intake-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Water Intake</a>
         <span aria-hidden="true">·</span>
-        <a href="/about.html" class="hover:text-brand-600 dark:hover:text-brand-400">About</a>
+        <a href="/about" class="hover:text-brand-600 dark:hover:text-brand-400">About</a>
         <span aria-hidden="true">·</span>
-        <a href="/methodology.html" class="hover:text-brand-600 dark:hover:text-brand-400">Methodology</a>
+        <a href="/methodology" class="hover:text-brand-600 dark:hover:text-brand-400">Methodology</a>
         <span aria-hidden="true">·</span>
-        <a href="/contact.html" class="hover:text-brand-600 dark:hover:text-brand-400">Contact</a>
+        <a href="/contact" class="hover:text-brand-600 dark:hover:text-brand-400">Contact</a>
         <span aria-hidden="true">·</span>
-        <a href="/privacy.html" class="hover:text-brand-600 dark:hover:text-brand-400">Privacy</a>
+        <a href="/privacy" class="hover:text-brand-600 dark:hover:text-brand-400">Privacy</a>
         <span aria-hidden="true">·</span>
-        <a href="/terms.html" class="hover:text-brand-600 dark:hover:text-brand-400">Terms</a>
+        <a href="/terms" class="hover:text-brand-600 dark:hover:text-brand-400">Terms</a>
         <span aria-hidden="true">·</span>
-        <a href="/cookies.html" class="hover:text-brand-600 dark:hover:text-brand-400">Cookies</a>
+        <a href="/cookies" class="hover:text-brand-600 dark:hover:text-brand-400">Cookies</a>
       </nav>
       <p class="text-center text-xs text-slate-500 dark:text-slate-400">VitalDash © <span id="year"></span> · Educational tool, not medical advice</p>
       <p class="text-center text-xs text-slate-400 dark:text-slate-500 mt-1">Sources: WHO · CDC NHANES · Mifflin-St Jeor (1990) · Deurenberg (1991) · ISSN (2017)</p>
@@ -242,10 +244,67 @@
     </div>
   </footer>
 
+  <script>
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function () { window.dataLayer.push(arguments); };
+    }
+
+    function calculatorName() {
+      var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
+      if (path === '/' || /index(\.html)?$/.test(path)) return 'homepage';
+      var match = path.match(/\/(body-fat|calorie-deficit|protein-intake|water-intake)-calculator(?:\.html)?$/);
+      return match ? match[1] : null;
+    }
+
+    function track(eventName, params) {
+      window.gtag('event', eventName, params || {});
+    }
+
+    document.addEventListener('click', function (e) {
+      var node = e.target;
+      var link = node && node.closest ? node.closest('a') : null;
+      if (!link) return;
+      var href = link.href || '';
+      var rel = (link.getAttribute('rel') || '').toLowerCase();
+      var sponsored = rel.split(/\s+/).indexOf('sponsored') !== -1;
+      var amazonTagged = /amazon\.com/i.test(href) && /[?&]tag=/.test(href);
+      if (!sponsored && !amazonTagged) return;
+      var product = (link.getAttribute('data-product') || link.getAttribute('aria-label') || (link.textContent || ''))
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 120);
+      track('affiliate_click', {
+        calculator: calculatorName() || 'site',
+        product: product || 'affiliate',
+        destination: href
+      });
+    }, true);
+
+    var calcTracked = false;
+    function maybeTrackCalculatorUse(e) {
+      if (calcTracked) return;
+      var name = calculatorName();
+      if (!name) return;
+      var target = e.target;
+      if (!target) return;
+      var tag = (target.tagName || '').toLowerCase();
+      var isField = tag === 'input' || tag === 'select' || tag === 'textarea';
+      var isCalcButton = target.closest && target.closest('button[data-gender], button[data-goal], .gender-btn, .goal-btn, .bf-gender-btn, .pi-status-btn, .pi-meal-btn, [id$="-unit-metric"], [id$="-unit-imperial"], #unit-metric, #unit-imperial');
+      if (!isField && !isCalcButton) return;
+      calcTracked = true;
+      track('calculator_use', { calculator: name });
+    }
+    document.addEventListener('input', maybeTrackCalculatorUse, true);
+    document.addEventListener('change', maybeTrackCalculatorUse, true);
+    document.addEventListener('click', maybeTrackCalculatorUse, true);
+  })();
+  </script>
   <div id="cookie-banner" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-md z-50 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-lg">
     <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-      We use only essential cookies to remember your theme and unit preferences. No tracking until you accept.
-      <a href="/cookies.html" class="text-brand-600 dark:text-brand-400 hover:underline">Learn more</a>
+      We use local storage for theme and units, plus Google Analytics for basic traffic stats. Calculator inputs stay in your browser.
+      <a href="/cookies" class="text-brand-600 dark:text-brand-400 hover:underline">Learn more</a>
     </p>
     <div class="flex flex-wrap items-center gap-2 mt-3">
       <button id="consent-essential" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">Essential only</button>

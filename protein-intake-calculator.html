@@ -17,8 +17,11 @@
   <meta property="og:title" content="Protein Intake Calculator: How Much Protein Do You Need?" />
   <meta property="og:description" content="Daily protein target based on weight, training, and goal. Plus what your number looks like in real food." />
   <meta property="og:url" content="https://vitaldash.io/protein-intake-calculator" />
-  <meta property="og:image" content="https://vitaldash.io/og.svg" />
+  <meta property="og:image" content="https://vitaldash.io/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://vitaldash.io/og.png" />
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much protein do I need per day?","acceptedAnswer":{"@type":"Answer","text":"For sedentary adults the requirement is 0.8 to 1.0 grams per kilogram of bodyweight. Active adults benefit from 1.2 to 1.6 g/kg. Strength athletes building muscle need 1.6 to 2.2 g/kg, and that rises to 2.0 to 2.6 g/kg during a calorie deficit. The exact number depends on your weight, training, and goal."}},{"@type":"Question","name":"Is 1g of protein per pound of bodyweight necessary?","acceptedAnswer":{"@type":"Answer","text":"No. The popular '1 gram per pound' rule (about 2.2 g/kg) sits at the upper end of the evidence-based range and is unnecessary for most lifters. Studies show diminishing returns above 1.6 g/kg in trained adults, and above 2.2 g/kg there is no proven additional benefit. The rule is a safe overshoot, not a requirement."}},{"@type":"Question","name":"How much protein should I eat to lose fat without losing muscle?","acceptedAnswer":{"@type":"Answer","text":"During a calorie deficit, aim for 2.0 to 2.6 grams per kilogram of bodyweight. The lower end works for sedentary cuts; the higher end protects muscle when lifting weights. This range is significantly higher than maintenance protein needs and is supported by ISSN 2017 and meta-analyses by Helms et al."}},{"@type":"Question","name":"Can you eat too much protein?","acceptedAnswer":{"@type":"Answer","text":"Above roughly 3.5 g/kg of bodyweight, additional protein provides no further benefit and slightly increases kidney workload (in healthy people). Most people overestimate how much protein they actually eat. Tracking with a food scale and a label-reading app closes the gap."}},{"@type":"Question","name":"What's the best source of protein?","acceptedAnswer":{"@type":"Answer","text":"There is no single best source. Animal proteins (chicken, beef, fish, eggs, dairy) have a complete amino acid profile and high digestibility. Plant proteins (legumes, tofu, tempeh, seitan) work fine when combined for complete amino acids and eaten in slightly larger amounts. Variety beats any one food."}},{"@type":"Question","name":"Should I eat protein before or after a workout?","acceptedAnswer":{"@type":"Answer","text":"Total daily protein matters far more than precise timing. The 'anabolic window' is wider than once thought, roughly 4 to 6 hours around a workout. As long as you hit your daily target spread across 3 to 5 meals, exact pre or post timing has only a small additional effect."}},{"@type":"Question","name":"Do older adults need more protein?","acceptedAnswer":{"@type":"Answer","text":"Yes. Adults over 50 experience anabolic resistance, meaning the same protein dose triggers less muscle protein synthesis than in younger adults. Recommended intake rises by about 0.2 g/kg of bodyweight, and per-meal doses of 0.4 g/kg become important to overcome the resistance."}},{"@type":"Question","name":"How is protein need different for vegans and vegetarians?","acceptedAnswer":{"@type":"Answer","text":"Plant proteins are typically lower in leucine and have slightly reduced digestibility. Vegans and vegetarians should aim for the higher end of their range and combine sources across the day (legumes plus grains, soy, seitan). Adding 10 to 20% to the calculated target is a reasonable adjustment."}}]}
@@ -29,7 +32,7 @@
   </script>
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","name":"Protein Intake Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Calculate evidence-based daily protein intake by weight, training status, and goal, with food equivalents.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Gaston","url":"https://vitaldash.io/about.html"}}
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Protein Intake Calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Calculate evidence-based daily protein intake by weight, training status, and goal, with food equivalents.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Gaston","url":"https://vitaldash.io/about"}}
   </script>
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230ea5e9'/%3E%3Cpath d='M30 55 L42 67 L72 37' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
@@ -45,29 +48,15 @@
     })();
   </script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css" />
+
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      safelist: [
-        'bg-blue-100','text-blue-700','dark:bg-blue-900/40','dark:text-blue-300',
-        'bg-emerald-100','text-emerald-700','dark:bg-emerald-900/40','dark:text-emerald-300',
-        'bg-amber-100','text-amber-700','dark:bg-amber-900/40','dark:text-amber-300',
-        'bg-red-100','text-red-700','dark:bg-red-900/40','dark:text-red-300',
-      ],
-      theme: {
-        extend: {
-          colors: { brand: { 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e' } },
-          fontFamily: { sans: ['Inter','system-ui','-apple-system','Segoe UI','sans-serif'] },
-          animation: { 'fade-in':'fadeIn 0.4s ease-out', 'slide-up':'slideUp 0.5s cubic-bezier(0.16,1,0.3,1)' },
-          keyframes: {
-            fadeIn:{'0%':{opacity:'0'},'100%':{opacity:'1'}},
-            slideUp:{'0%':{opacity:'0',transform:'translateY(12px)'},'100%':{opacity:'1',transform:'translateY(0)'}}
-          }
-        }
-      }
-    };
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YCD8KK0HJ1');
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YCD8KK0HJ1"></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -107,7 +96,7 @@
           <svg viewBox="0 0 24 24" class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
         </div>
         <div>
-          <h1 class="font-bold text-lg leading-none group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">VitalDash</h1>
+          <span class="font-bold text-lg leading-none group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">VitalDash</span>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-none mt-0.5">Beyond the numbers</p>
         </div>
       </a>
@@ -332,7 +321,7 @@
           <p class="text-sm font-semibold">Water Intake</p>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Personalized hydration target</p>
         </a>
-        <a href="/methodology.html" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+        <a href="/methodology" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
           <p class="text-sm font-semibold">All formulas</p>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Methodology with cited sources</p>
         </a>
@@ -403,17 +392,17 @@
         <span aria-hidden="true">·</span>
         <a href="/water-intake-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Water Intake</a>
         <span aria-hidden="true">·</span>
-        <a href="/about.html" class="hover:text-brand-600 dark:hover:text-brand-400">About</a>
+        <a href="/about" class="hover:text-brand-600 dark:hover:text-brand-400">About</a>
         <span aria-hidden="true">·</span>
-        <a href="/methodology.html" class="hover:text-brand-600 dark:hover:text-brand-400">Methodology</a>
+        <a href="/methodology" class="hover:text-brand-600 dark:hover:text-brand-400">Methodology</a>
         <span aria-hidden="true">·</span>
-        <a href="/contact.html" class="hover:text-brand-600 dark:hover:text-brand-400">Contact</a>
+        <a href="/contact" class="hover:text-brand-600 dark:hover:text-brand-400">Contact</a>
         <span aria-hidden="true">·</span>
-        <a href="/privacy.html" class="hover:text-brand-600 dark:hover:text-brand-400">Privacy</a>
+        <a href="/privacy" class="hover:text-brand-600 dark:hover:text-brand-400">Privacy</a>
         <span aria-hidden="true">·</span>
-        <a href="/terms.html" class="hover:text-brand-600 dark:hover:text-brand-400">Terms</a>
+        <a href="/terms" class="hover:text-brand-600 dark:hover:text-brand-400">Terms</a>
         <span aria-hidden="true">·</span>
-        <a href="/cookies.html" class="hover:text-brand-600 dark:hover:text-brand-400">Cookies</a>
+        <a href="/cookies" class="hover:text-brand-600 dark:hover:text-brand-400">Cookies</a>
       </nav>
       <p class="text-center text-xs text-slate-500 dark:text-slate-400">VitalDash © <span id="year"></span> · Educational tool, not medical advice</p>
       <p class="text-center text-xs text-slate-400 dark:text-slate-500 mt-1">Sources: WHO · CDC NHANES · Mifflin-St Jeor (1990) · Deurenberg (1991) · ISSN (2017)</p>
@@ -423,7 +412,7 @@
   <script>
   // Shared formulas for all VitalDash calculators.
   // Pure functions: no DOM access, no side effects, no state.
-  // Source citations live in /methodology.html.
+  // Source citations live in /methodology.
 
   // ============= UNIT CONVERSIONS =============
   const cmToFtIn = (cm) => { const t = cm/2.54; return { ft: Math.floor(t/12), in: Math.round(t%12) }; };
@@ -934,10 +923,67 @@
     init();
   })();
   </script>
+  <script>
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function () { window.dataLayer.push(arguments); };
+    }
+
+    function calculatorName() {
+      var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
+      if (path === '/' || /index(\.html)?$/.test(path)) return 'homepage';
+      var match = path.match(/\/(body-fat|calorie-deficit|protein-intake|water-intake)-calculator(?:\.html)?$/);
+      return match ? match[1] : null;
+    }
+
+    function track(eventName, params) {
+      window.gtag('event', eventName, params || {});
+    }
+
+    document.addEventListener('click', function (e) {
+      var node = e.target;
+      var link = node && node.closest ? node.closest('a') : null;
+      if (!link) return;
+      var href = link.href || '';
+      var rel = (link.getAttribute('rel') || '').toLowerCase();
+      var sponsored = rel.split(/\s+/).indexOf('sponsored') !== -1;
+      var amazonTagged = /amazon\.com/i.test(href) && /[?&]tag=/.test(href);
+      if (!sponsored && !amazonTagged) return;
+      var product = (link.getAttribute('data-product') || link.getAttribute('aria-label') || (link.textContent || ''))
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 120);
+      track('affiliate_click', {
+        calculator: calculatorName() || 'site',
+        product: product || 'affiliate',
+        destination: href
+      });
+    }, true);
+
+    var calcTracked = false;
+    function maybeTrackCalculatorUse(e) {
+      if (calcTracked) return;
+      var name = calculatorName();
+      if (!name) return;
+      var target = e.target;
+      if (!target) return;
+      var tag = (target.tagName || '').toLowerCase();
+      var isField = tag === 'input' || tag === 'select' || tag === 'textarea';
+      var isCalcButton = target.closest && target.closest('button[data-gender], button[data-goal], .gender-btn, .goal-btn, .bf-gender-btn, .pi-status-btn, .pi-meal-btn, [id$="-unit-metric"], [id$="-unit-imperial"], #unit-metric, #unit-imperial');
+      if (!isField && !isCalcButton) return;
+      calcTracked = true;
+      track('calculator_use', { calculator: name });
+    }
+    document.addEventListener('input', maybeTrackCalculatorUse, true);
+    document.addEventListener('change', maybeTrackCalculatorUse, true);
+    document.addEventListener('click', maybeTrackCalculatorUse, true);
+  })();
+  </script>
   <div id="cookie-banner" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-md z-50 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-lg">
     <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-      We use only essential cookies to remember your theme and unit preferences. No tracking until you accept.
-      <a href="/cookies.html" class="text-brand-600 dark:text-brand-400 hover:underline">Learn more</a>
+      We use local storage for theme and units, plus Google Analytics for basic traffic stats. Calculator inputs stay in your browser.
+      <a href="/cookies" class="text-brand-600 dark:text-brand-400 hover:underline">Learn more</a>
     </p>
     <div class="flex flex-wrap items-center gap-2 mt-3">
       <button id="consent-essential" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">Essential only</button>

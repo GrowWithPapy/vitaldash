@@ -1,0 +1,12 @@
+{
+  "name": "vitaldash",
+  "private": true,
+  "description": "VitalDash static health calculator site",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./styles.css --minify",
+    "build": "bash scripts/build.sh"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

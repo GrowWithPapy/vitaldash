@@ -22,7 +22,7 @@
 - Secondary pages (privacy, terms, cookies, about, methodology, contact) are still written as standalone HTML files in the project root. They inline the same head, header, footer, and cookie-banner markup. When a shared snippet in src/shared/ changes, propagate it across the secondary pages by hand.
 - All calculations stay client-side. No backend calls without explicit approval.
 - Comments in code only when logic is non-obvious.
-- To rebuild everything, run: bash scripts/build.sh
+- To rebuild everything, run: bash scripts/build.sh (also compiles minified Tailwind to styles.css)
 - To add a new calculator: see scripts/calculator-template.html for the structure, then add the slug to SLUGS in scripts/build.sh.
 
 ## Calculator slugs and conventions

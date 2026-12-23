@@ -1,11 +1,20 @@
 #!/usr/bin/env bash
 # Build script for VitalDash.
 # Rebuilds the homepage and any standalone calculator pages listed in SLUGS.
+# Also compiles minified Tailwind CSS to styles.css.
 # Run from project root: bash scripts/build.sh
 
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+
+# ============================================================================
+# Compiled Tailwind CSS (committed so static deploys need no runtime build)
+# ============================================================================
+if [[ ! -x node_modules/.bin/tailwindcss ]]; then
+  npm install
+fi
+npx tailwindcss -i ./src/input.css -o ./styles.css --minify
 
 # ============================================================================
 # Homepage build
@@ -16,6 +25,7 @@ cat src/01-head.html \
     src/04-script-calc.js \
     src/05-script-render.js \
     src/shared/page-footer.html \
+    src/shared/analytics-events.html \
     src/shared/cookie-banner.html \
   > index.html
 
@@ -49,10 +59,11 @@ for slug in "${SLUGS[@]}"; do
       src/shared/calc-page-footer.html \
       src/shared/formulas.js \
       "$calc_file" \
+      src/shared/analytics-events.html \
       src/shared/cookie-banner.html \
     > "$out_file"
 
   BUILT_PAGES+=("$out_file")
 done
 
-echo "Done. Rebuilt: ${BUILT_PAGES[*]}"
+echo "Done. Rebuilt: ${BUILT_PAGES[*]} styles.css"
