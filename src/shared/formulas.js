@@ -616,6 +616,278 @@
     };
   }
 
+  // ============= SLEEP CYCLES =============
+  // Planning model: ~90 min cycles plus a fall-asleep buffer. Not a lab sleep study.
+  const SLEEP_CYCLE_MINUTES = 90;
+  const SLEEP_CYCLE_OPTIONS = [6, 5, 4, 3];
+
+  function parseClockToMinutes(hhmm) {
+    if (!hhmm || typeof hhmm !== 'string') return null;
+    const parts = hhmm.split(':');
+    if (parts.length < 2) return null;
+    const h = parseInt(parts[0], 10);
+    const m = parseInt(parts[1], 10);
+    if (isNaN(h) || isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) return null;
+    return h * 60 + m;
+  }
+
+  function minutesToClock(totalMinutes) {
+    const day = 24 * 60;
+    let m = Math.round(totalMinutes) % day;
+    if (m < 0) m += day;
+    const h = Math.floor(m / 60);
+    const min = m % 60;
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    const h12 = h % 12 === 0 ? 12 : h % 12;
+    return {
+      hours24: h,
+      minutes: min,
+      label: h12 + ':' + String(min).padStart(2, '0') + ' ' + ampm,
+      hhmm: String(h).padStart(2, '0') + ':' + String(min).padStart(2, '0'),
+    };
+  }
+
+  function sleepDurationMinutes(cycles) {
+    return cycles * SLEEP_CYCLE_MINUTES;
+  }
+
+  // mode: 'wake' (want to wake at clock), 'bed' (plan to go to bed at clock), 'now' (sleep now)
+  function sleepCyclePlan(mode, clockMinutes, fallAsleepMin, nowMinutes) {
+    const latency = Math.max(0, fallAsleepMin == null ? 15 : fallAsleepMin);
+    const options = [];
+    SLEEP_CYCLE_OPTIONS.forEach(function (cycles) {
+      const sleepMin = sleepDurationMinutes(cycles);
+      let bedtime;
+      let wake;
+      if (mode === 'wake') {
+        if (clockMinutes == null) return;
+        wake = clockMinutes;
+        bedtime = clockMinutes - sleepMin - latency;
+      } else if (mode === 'bed') {
+        if (clockMinutes == null) return;
+        bedtime = clockMinutes;
+        wake = clockMinutes + latency + sleepMin;
+      } else {
+        const start = nowMinutes == null ? 0 : nowMinutes;
+        bedtime = start;
+        wake = start + latency + sleepMin;
+      }
+      options.push({
+        cycles: cycles,
+        hours: sleepMin / 60,
+        recommended: cycles === 5,
+        bedtime: minutesToClock(bedtime),
+        wake: minutesToClock(wake),
+        sleepMinutes: sleepMin,
+        fallAsleepMin: latency,
+      });
+    });
+    return options;
+  }
+
+  // ============= RUNNING PACE =============
+  const KM_PER_MILE = 1.609344;
+  const RACE_DISTANCES_KM = {
+    '5k': 5,
+    '10k': 10,
+    half: 21.0975,
+    marathon: 42.195,
+    mile: KM_PER_MILE,
+  };
+
+  function paceSecondsPerKm(distanceKm, timeSeconds) {
+    if (!distanceKm || distanceKm <= 0 || !timeSeconds || timeSeconds <= 0) return null;
+    return timeSeconds / distanceKm;
+  }
+
+  function finishTimeSeconds(distanceKm, paceSecPerKm) {
+    if (!distanceKm || distanceKm <= 0 || !paceSecPerKm || paceSecPerKm <= 0) return null;
+    return distanceKm * paceSecPerKm;
+  }
+
+  function distanceKmFromPace(timeSeconds, paceSecPerKm) {
+    if (!timeSeconds || timeSeconds <= 0 || !paceSecPerKm || paceSecPerKm <= 0) return null;
+    return timeSeconds / paceSecPerKm;
+  }
+
+  function formatPace(secondsPerUnit) {
+    if (!secondsPerUnit || secondsPerUnit <= 0 || !isFinite(secondsPerUnit)) return '--';
+    const total = Math.round(secondsPerUnit);
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return m + ':' + String(s).padStart(2, '0');
+  }
+
+  function formatDuration(totalSeconds) {
+    if (totalSeconds == null || totalSeconds < 0 || !isFinite(totalSeconds)) return '--';
+    const t = Math.round(totalSeconds);
+    const h = Math.floor(t / 3600);
+    const m = Math.floor((t % 3600) / 60);
+    const s = t % 60;
+    if (h > 0) return h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    return m + ':' + String(s).padStart(2, '0');
+  }
+
+  function speedFromPace(secondsPerKm) {
+    if (!secondsPerKm || secondsPerKm <= 0) return null;
+    const kmh = 3600 / secondsPerKm;
+    return { kmh: kmh, mph: kmh / KM_PER_MILE };
+  }
+
+  function raceSplitTable(distanceKm, paceSecPerKm, unit) {
+    if (!distanceKm || distanceKm <= 0 || !paceSecPerKm || paceSecPerKm <= 0) return [];
+    const splitKm = unit === 'mi' ? KM_PER_MILE : 1;
+    const rows = [];
+    let covered = 0;
+    let n = 1;
+    while (covered + splitKm < distanceKm - 0.0001) {
+      covered += splitKm;
+      rows.push({
+        label: unit === 'mi' ? n + ' mi' : n + ' km',
+        splitSeconds: splitKm * paceSecPerKm,
+        elapsedSeconds: covered * paceSecPerKm,
+        distanceKm: covered,
+      });
+      n += 1;
+    }
+    rows.push({
+      label: 'Finish',
+      splitSeconds: (distanceKm - covered) * paceSecPerKm,
+      elapsedSeconds: distanceKm * paceSecPerKm,
+      distanceKm: distanceKm,
+    });
+    return rows;
+  }
+
+  // ============= FFMI (VanItallie 1990, Kouri 1995) =============
+  // Normalized FFMI uses 6.1 x (1.80 - height m), the regression coefficient in Kouri 1995.
+  function leanAndFatMass(weightKg, bodyFatPct) {
+    if (!weightKg || weightKg <= 0 || bodyFatPct == null || bodyFatPct < 0 || bodyFatPct >= 70) return null;
+    const fatKg = weightKg * (bodyFatPct / 100);
+    const leanKg = weightKg - fatKg;
+    return { leanKg: leanKg, fatKg: fatKg };
+  }
+
+  function calcFFMI(leanKg, heightCm) {
+    if (!leanKg || leanKg <= 0 || !heightCm || heightCm <= 0) return null;
+    const m = heightCm / 100;
+    return leanKg / (m * m);
+  }
+
+  function normalizedFFMI(ffmi, heightCm) {
+    if (ffmi == null || !heightCm || heightCm <= 0) return null;
+    return ffmi + 6.1 * (1.8 - heightCm / 100);
+  }
+
+  function ffmiCategory(normFfmi, gender) {
+    if (normFfmi == null) return null;
+    if (gender === 'female') {
+      if (normFfmi < 14) return { label: 'Below average', note: 'Typical for untrained women. Strength training and protein can raise lean mass.' };
+      if (normFfmi < 16) return { label: 'Average', note: 'Around the middle of recreational female lifters.' };
+      if (normFfmi < 18) return { label: 'Above average', note: 'Noticeable muscle for height. Common after consistent training.' };
+      if (normFfmi < 20) return { label: 'Excellent', note: 'High lean mass for a drug-free female athlete.' };
+      if (normFfmi < 22) return { label: 'Superior', note: 'Near the top of published natural female ranges.' };
+      return { label: 'Above typical natural range', note: 'Very high for women. Body-fat error can inflate FFMI. Treat 22 as a rough ceiling, not a diagnosis.' };
+    }
+    if (normFfmi < 18) return { label: 'Below average', note: 'Common in untrained men. Progressive lifting is the usual next step.' };
+    if (normFfmi < 20) return { label: 'Average', note: 'Typical recreational range for adult men.' };
+    if (normFfmi < 22) return { label: 'Above average', note: 'Visible muscular development for height.' };
+    if (normFfmi < 23) return { label: 'Excellent', note: 'Well-trained, still inside ordinary natural ranges.' };
+    if (normFfmi < 25) return { label: 'Superior', note: 'Approaching the Kouri 1995 natural-athlete cluster near 25.' };
+    if (normFfmi < 26) return { label: 'Natural limit ~25', note: 'Kouri 1995 found drug-free male athletes topped out near normalized FFMI 25. The authors called that preliminary.' };
+    return { label: 'Above natural limit ~25', note: 'Kouri 1995 used FFMI above 25 as a screening flag, not proof of steroid use. Measurement error in body fat can push the number up.' };
+  }
+
+  // ============= VO2 MAX =============
+  // Cooper 1968: VO2 = (meters in 12 min - 504.9) / 44.73
+  function vo2Cooper12Min(distanceMeters) {
+    if (!distanceMeters || distanceMeters <= 504.9) return null;
+    return (distanceMeters - 504.9) / 44.73;
+  }
+
+  // Rockport / Kline 1987 relative equation. sex: 1 male, 0 female.
+  function vo2RockportWalk(weightLb, age, gender, timeMin, heartRate) {
+    if (!weightLb || weightLb <= 0 || !age || age <= 0 || !timeMin || timeMin <= 0 || !heartRate || heartRate <= 0) return null;
+    const sex = gender === 'male' ? 1 : gender === 'female' ? 0 : 0.5;
+    return 132.853 - 0.0769 * weightLb - 0.3877 * age + 6.315 * sex - 3.2649 * timeMin - 0.1565 * heartRate;
+  }
+
+  // Uth-Sorensen-Overgaard-Pedersen 2004. Women follow-up used ~14.5.
+  function estimatedMaxHrTanaka(age) {
+    if (!age || age <= 0) return null;
+    return 208 - 0.7 * age;
+  }
+
+  function vo2UthRatio(hrMax, hrRest, gender) {
+    if (!hrMax || hrMax <= 0 || !hrRest || hrRest <= 0 || hrMax <= hrRest) return null;
+    const k = gender === 'female' ? 14.5 : gender === 'male' ? 15.3 : 14.9;
+    return k * (hrMax / hrRest);
+  }
+
+  // ACSM Guidelines 12th ed. / FRIEND 2022 treadmill bands, ml/kg/min.
+  // Cut points: Poor <40th, Fair 40-59, Average 60-79, Good 80-89, Excellent 90-94, Superior 95+.
+  const VO2_BANDS = {
+    male: {
+      '20-29': [43.6, 49.0, 54.5, 58.6, 63.5],
+      '30-39': [37.0, 43.4, 50.0, 55.5, 58.8],
+      '40-49': [32.4, 37.9, 45.2, 50.8, 54.6],
+      '50-59': [26.9, 31.8, 38.3, 43.4, 47.6],
+      '60-69': [22.8, 26.5, 32.0, 37.1, 40.6],
+      '70+': [19.1, 22.2, 25.9, 29.4, 34.0],
+    },
+    female: {
+      '20-29': [34.0, 39.0, 44.8, 49.0, 52.1],
+      '30-39': [26.4, 31.0, 37.0, 42.1, 45.9],
+      '40-49': [23.9, 27.7, 33.0, 37.8, 41.1],
+      '50-59': [21.5, 24.6, 28.4, 32.4, 36.0],
+      '60-69': [18.3, 20.9, 24.3, 27.3, 30.0],
+      '70+': [16.2, 18.3, 20.8, 22.8, 24.3],
+    },
+  };
+
+  function vo2AgeBand(age) {
+    if (age < 30) return '20-29';
+    if (age < 40) return '30-39';
+    if (age < 50) return '40-49';
+    if (age < 60) return '50-59';
+    if (age < 70) return '60-69';
+    return '70+';
+  }
+
+  function vo2FitnessRating(vo2, age, gender) {
+    if (vo2 == null || !age || age < 18) return null;
+    const sex = gender === 'female' ? 'female' : 'male';
+    const cuts = VO2_BANDS[sex][vo2AgeBand(age)];
+    const labels = ['Poor', 'Fair', 'Average', 'Good', 'Excellent', 'Superior'];
+    let idx = 0;
+    while (idx < cuts.length && vo2 >= cuts[idx]) idx += 1;
+    return { label: labels[idx], band: vo2AgeBand(age), cuts: cuts };
+  }
+
+  function heartRateZones(hrMax, hrRest) {
+    if (!hrMax || hrMax <= 0) return [];
+    const zones = [
+      { name: 'Zone 1 Recovery', low: 0.50, high: 0.60 },
+      { name: 'Zone 2 Aerobic', low: 0.60, high: 0.70 },
+      { name: 'Zone 3 Tempo', low: 0.70, high: 0.80 },
+      { name: 'Zone 4 Threshold', low: 0.80, high: 0.90 },
+      { name: 'Zone 5 VO2', low: 0.90, high: 1.00 },
+    ];
+    return zones.map(function (z) {
+      let low;
+      let high;
+      if (hrRest && hrRest > 0 && hrMax > hrRest) {
+        const reserve = hrMax - hrRest;
+        low = Math.round(hrRest + reserve * z.low);
+        high = Math.round(hrRest + reserve * z.high);
+      } else {
+        low = Math.round(hrMax * z.low);
+        high = Math.round(hrMax * z.high);
+      }
+      return { name: z.name, low: low, high: high };
+    });
+  }
+
   // ============= STATS =============
   // Abramowitz-Stegun approximation, max error ~1.5e-7. Useful for z-score to percentile.
   function erf(x) {

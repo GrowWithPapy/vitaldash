@@ -45,7 +45,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="/styles.css?v=1abe4ffb" />
+  <link rel="stylesheet" href="/styles.css?v=3941f75e" />
 
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -397,6 +397,26 @@
       <div class="formula">kcal/min = MET × 3.5 × weight(kg) / 200<br>Distance (m) = steps × height(m) × 0.414</div>
       <p class="citation"><strong>Sources:</strong> Ainsworth BE, et al. Compendium of Physical Activities. Medicine and Science in Sports and Exercise. 2011. ACSM walking stride planning factor.</p>
 
+      <h2>Sleep Cycles</h2>
+      <p>The <a href="/sleep-calculator">sleep calculator</a> stacks 3, 4, 5, or 6 cycles of 90 minutes and adds a fall-asleep buffer (default 15 minutes). Wake-time mode subtracts that total from the target wake clock. Bedtime and Sleep now modes add it to bedtime. Five cycles (7.5 hours) is the recommended default for most adults.</p>
+      <div class="formula">Sleep minutes = cycles × 90<br>Bedtime = wake time − sleep minutes − fall-asleep minutes</div>
+      <p class="citation"><strong>Sources:</strong> Carskadon MA, Dement WC. Normal human sleep: an overview. Hirshkowitz M, et al. National Sleep Foundation sleep duration recommendations. Sleep Health. 2015.</p>
+
+      <h2>Running Pace</h2>
+      <p>The <a href="/running-pace-calculator">running pace calculator</a> uses pace = time / distance, finish time = distance × pace, and distance = time / pace. Speed in km/h = 3600 / seconds per km. Miles use 1.609344 km. Race presets use World Athletics distances: 5 km, 10 km, 21.0975 km, 42.195 km, and 1 mile.</p>
+      <div class="formula">Pace (s/km) = time (s) / distance (km)<br>min/mi = min/km × 1.609344</div>
+      <p class="citation"><strong>Sources:</strong> World Athletics race distances. International yard and pound agreement, 1 mile = 1.609344 km.</p>
+
+      <h2>FFMI</h2>
+      <p>The <a href="/ffmi-calculator">FFMI calculator</a> computes lean mass = weight × (1 − body fat % / 100), FFMI = lean mass (kg) / height (m)², and normalized FFMI = FFMI + 6.1 × (1.80 − height m). Kouri 1995 reported drug-free male athletes clustering near normalized FFMI 25 and called that finding preliminary.</p>
+      <div class="formula">FFMI = lean kg / height(m)²<br>Normalized FFMI = FFMI + 6.1 × (1.80 − height m)</div>
+      <p class="citation"><strong>Sources:</strong> VanItallie TB, et al. American Journal of Clinical Nutrition. 1990. Kouri EM, Pope HG Jr, Katz DL, Oliva P. Clinical Journal of Sport Medicine. 1995;5(4):223-228.</p>
+
+      <h2>VO2 Max</h2>
+      <p>The <a href="/vo2-max-calculator">VO2 max calculator</a> estimates mL/kg/min with Cooper 1968, Rockport/Kline 1987, or Uth 2004. Ratings use ACSM 12th edition / FRIEND 2022 age and sex bands. Training zones use Karvonen heart-rate reserve when resting heart rate is known. Max heart rate defaults to Tanaka 2001.</p>
+      <div class="formula">Cooper: VO2 = (meters in 12 min − 504.9) / 44.73<br>Uth: VO2 ≈ 15.3 × HRmax / HRrest (men)<br>Tanaka HRmax = 208 − 0.7 × age</div>
+      <p class="citation"><strong>Sources:</strong> Cooper KH. JAMA. 1968. Kline GM, et al. MSSE. 1987. Uth N, et al. Eur J Appl Physiol. 2004. Tanaka H, et al. JACC. 2001. Kaminsky LA, et al. Mayo Clinic Proceedings. 2022.</p>
+
       <h2>Percentile Rankings</h2>
       <p class="citation"><strong>Source:</strong> CDC Vital and Health Statistics Series 3, Number 46 (2021): "Anthropometric Reference Data for Children and Adults: United States, 2015-2018."</p>
       <p>We use the published percentile tables for BMI and weight by sex and three age bands (20 to 39, 40 to 59, 60+), then interpolate linearly between table points to get any specific value. Available at: <a href="https://www.cdc.gov/nchs/data/series/sr_03/sr03-046-508.pdf" target="_blank" rel="noopener">cdc.gov/nchs/data/series/sr_03/sr03-046-508.pdf</a></p>
@@ -472,6 +492,14 @@
         <a href="/one-rep-max-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">1RM</a>
         <span aria-hidden="true">·</span>
         <a href="/calories-burned-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Calories Burned</a>
+        <span aria-hidden="true">·</span>
+        <a href="/sleep-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Sleep</a>
+        <span aria-hidden="true">·</span>
+        <a href="/running-pace-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Pace</a>
+        <span aria-hidden="true">·</span>
+        <a href="/ffmi-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">FFMI</a>
+        <span aria-hidden="true">·</span>
+        <a href="/vo2-max-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">VO2 Max</a>
         <span aria-hidden="true">·</span>
         <a href="/about" class="hover:text-brand-600 dark:hover:text-brand-400">About</a>
         <span aria-hidden="true">·</span>

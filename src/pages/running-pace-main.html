@@ -1,0 +1,234 @@
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <section class="mb-8 animate-fade-in">
+      <p class="text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Running Pace Calculator</p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Running Pace Calculator</h1>
+      <p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+        Calculate pace, finish time, or distance. Race presets cover 5K, 10K, half marathon, marathon, and 1 mile. Results show min/km, min/mi, speed, and a live split table.
+      </p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">Last updated: December 23, 2026</p>
+    </section>
+
+    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-6 lg:items-start mb-8">
+      <div class="min-w-0">
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <div class="flex flex-wrap items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-xs font-medium w-fit mb-5 gap-0.5">
+        <button id="rp-mode-pace" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="true">Calculate Pace</button>
+        <button id="rp-mode-time" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">Calculate Finish Time</button>
+        <button id="rp-mode-dist" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">Calculate Distance</button>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-5">
+        <button data-rp-race="5k" class="rp-race-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">5K</button>
+        <button data-rp-race="10k" class="rp-race-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">10K</button>
+        <button data-rp-race="half" class="rp-race-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">Half Marathon</button>
+        <button data-rp-race="marathon" class="rp-race-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">Marathon</button>
+        <button data-rp-race="mile" class="rp-race-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">1 Mile</button>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-xs font-medium w-fit">
+            <button id="rp-unit-km" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="true">Kilometers</button>
+            <button id="rp-unit-mi" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">Miles</button>
+          </div>
+
+          <div id="rp-distance-row">
+            <label for="rp-distance" class="text-sm font-medium mb-1.5 block">Distance <span id="rp-distance-unit" class="text-slate-500 font-normal">km</span></label>
+            <input type="number" id="rp-distance" value="5" min="0.1" max="200" step="0.01" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+
+          <div id="rp-time-row" class="grid grid-cols-3 gap-2">
+            <div>
+              <label for="rp-hours" class="text-sm font-medium mb-1.5 block">Hours</label>
+              <input type="number" id="rp-hours" value="0" min="0" max="24" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="rp-minutes" class="text-sm font-medium mb-1.5 block">Minutes</label>
+              <input type="number" id="rp-minutes" value="25" min="0" max="59" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="rp-seconds" class="text-sm font-medium mb-1.5 block">Seconds</label>
+              <input type="number" id="rp-seconds" value="0" min="0" max="59" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div id="rp-pace-row" class="hidden grid grid-cols-2 gap-2">
+            <div>
+              <label for="rp-pace-min" class="text-sm font-medium mb-1.5 block">Pace min <span id="rp-pace-unit" class="text-slate-500 font-normal">/km</span></label>
+              <input type="number" id="rp-pace-min" value="5" min="0" max="30" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="rp-pace-sec" class="text-sm font-medium mb-1.5 block">Pace sec</label>
+              <input type="number" id="rp-pace-sec" value="0" min="0" max="59" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-brand-500 to-brand-700 dark:from-brand-600 dark:to-brand-800 rounded-xl p-5 text-white relative">
+          <p id="rp-primary-label" class="text-xs font-medium uppercase tracking-wider opacity-90">Pace</p>
+          <div class="flex items-baseline gap-2 mt-2">
+            <span id="rp-primary" class="text-4xl sm:text-5xl font-bold tabular-nums">--</span>
+            <span id="rp-primary-unit" class="text-lg opacity-80">/km</span>
+          </div>
+          <p id="rp-note" class="text-xs mt-2 opacity-90">Time divided by distance.</p>
+
+          <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/20">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Pace /km</p>
+              <p id="rp-pace-km" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Pace /mi</p>
+              <p id="rp-pace-mi" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Speed km/h</p>
+              <p id="rp-kmh" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Speed mph</p>
+              <p id="rp-mph" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 overflow-x-auto">
+        <h2 class="text-sm font-semibold mb-2">Race time and splits</h2>
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-slate-800">
+              <th class="text-left py-2 font-semibold">Split</th>
+              <th class="text-left py-2 font-semibold">Split time</th>
+              <th class="text-left py-2 font-semibold">Elapsed</th>
+            </tr>
+          </thead>
+          <tbody id="rp-splits" class="text-slate-600 dark:text-slate-400"></tbody>
+        </table>
+      </div>
+    </section>
+      </div>
+
+    <aside id="vd-affiliate-sidebar" class="mt-8 lg:mt-0 lg:sticky lg:top-20">
+      <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+        <div class="mb-3">
+          <h2 class="text-sm font-bold">Recommended Gear</h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Tools that make race pace easier to hold. Splits only help if you can see pace and stay fueled. <span class="text-slate-400">Affiliate links. We earn a small commission at no cost to you.</span></p>
+        </div>
+        <div id="rp-affiliate-row" class="grid grid-cols-2 lg:grid-cols-1 gap-2"></div>
+      </section>
+    </aside>
+    </div>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <h2 class="text-xl font-bold mb-4">How this calculator works</h2>
+      <div class="text-sm text-slate-600 dark:text-slate-400 space-y-3">
+        <p>Pace is time divided by distance. Finish time is distance times pace. Distance is time divided by pace. Speed in km/h is 3600 divided by seconds per km. Miles use 1.609344 km per mile.</p>
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Race distances</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>5K = 5 km</li>
+          <li>10K = 10 km</li>
+          <li>Half marathon = 21.0975 km</li>
+          <li>Marathon = 42.195 km</li>
+          <li>1 mile = 1.609344 km</li>
+        </ul>
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Splits</p>
+        <p>The table assumes even pacing. Each full kilometer or mile uses the same split time. The last row is the leftover distance to the finish, which matters on a half marathon or marathon when the race is not a whole number of miles.</p>
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Sources</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>World Athletics race distances for 5K, 10K, half marathon, and marathon.</li>
+          <li>International yard and pound agreement: 1 mile = 1.609344 km.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 mb-8">
+      <h2 class="text-base font-bold mb-3">Try our other calculators</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="/vo2-max-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">VO2 Max</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Cardio fitness and heart-rate zones</p>
+        </a>
+        <a href="/calories-burned-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Calories Burned</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">MET calories for running and walking</p>
+        </a>
+        <a href="/water-intake-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Water Intake</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Hydration for long runs</p>
+        </a>
+        <a href="/tdee-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">TDEE Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily burn with training</p>
+        </a>
+        <a href="/sleep-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Sleep Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Bedtime from 90-minute cycles</p>
+        </a>
+        <a href="/ffmi-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">FFMI Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Lean mass index for runners who lift</p>
+        </a>
+        <a href="/bmi-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">BMI Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Category, chart, and ideal weight</p>
+        </a>
+        <a href="/methodology" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">All formulas</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Methodology with cited sources</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold mb-4">Frequently asked questions</h2>
+      <div class="space-y-3">
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How do I calculate running pace?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Pace is time divided by distance. A 25:00 5K is 5:00 per km, or about 8:03 per mile. This calculator also converts that pace into km/h and mph so you can match a treadmill or a watch display.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What is a good 5K pace?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A common recreational 5K sits around 25 to 35 minutes, which is 5:00 to 7:00 per km. Newer runners often land slower. Race fitness, heat, and hills move the number. Use your own recent 5K as the baseline, not a generic chart.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How do I convert min/km to min/mile?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Multiply minutes per km by 1.609344. A 5:00/km pace is 8:03 per mile. Going the other way, divide min/mile by 1.609344. The calculator shows both units at once so you do not have to convert by hand.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How do race presets work?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">5K, 10K, half marathon, marathon, and 1 mile fill the official race distance. Half marathon is 21.0975 km. Marathon is 42.195 km. You can still type a custom distance after picking a preset.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What is a split table?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A split table lists elapsed time at each kilometer or mile, plus the finish. Even splits assume you hold the same pace the whole way. Real races drift, so use the table as a pacing target, not a prediction of how you will feel at mile 20.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Do I need a GPS watch for pace?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A marked track or a known race course is enough for a one-off calculation. For training, a GPS running watch keeps pace honest when the route is not measured. <a href="https://www.amazon.com/s?k=GPS+running+watch&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" class="text-brand-600 dark:text-brand-400 hover:underline">See GPS running watches on Amazon</a>.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How is finish time calculated from pace?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Finish time equals distance times pace. A 5:00/km pace over 10 km is 50:00. Switch the calculator to Calculate Finish Time, enter distance and pace, and the split table fills from the same math.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Should pace stay the same in km and miles?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">The effort is the same. Only the unit changes. A watch set to miles will show a larger minute number than a watch set to kilometers for the same speed. Speed in km/h or mph is the unit-free check.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="my-8 max-w-2xl mx-auto">
+      <div class="bg-slate-100 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Advertisement</p>
+        <!--
+          GOOGLE ADSENSE: replace data-ad-client and data-ad-slot once approved, then uncomment.
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <div class="h-24 flex items-center justify-center text-slate-400 text-xs">Ad slot 728x90 responsive</div>
+      </div>
+    </section>
+
+  </main>

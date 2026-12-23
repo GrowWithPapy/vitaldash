@@ -1,0 +1,173 @@
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <section class="mb-8 animate-fade-in">
+      <p class="text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Sleep Calculator</p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Sleep Calculator</h1>
+      <p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+        Plan a bedtime or a wake time from 90-minute sleep cycles. Add the minutes you usually need to fall asleep, then pick from 6, 5, 4, or 3 cycles. Five cycles (7.5 hours) is the recommended default for most adults.
+      </p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">Last updated: December 23, 2026</p>
+    </section>
+
+    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-6 lg:items-start mb-8">
+      <div class="min-w-0">
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <div class="flex flex-wrap items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-xs font-medium w-fit mb-5 gap-0.5">
+        <button id="sl-mode-wake" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="true">I want to wake up at...</button>
+        <button id="sl-mode-bed" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">I plan to go to bed at...</button>
+        <button id="sl-mode-now" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">Sleep now</button>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <div id="sl-time-row">
+            <label for="sl-time" class="text-sm font-medium mb-1.5 block" id="sl-time-label">Wake-up time</label>
+            <input type="time" id="sl-time" value="07:00" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+          <div id="sl-now-note" class="hidden text-sm text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 rounded-lg p-3">
+            Bedtime is the current clock time: <span id="sl-now-clock" class="font-semibold text-slate-900 dark:text-slate-100">--</span>
+          </div>
+          <div>
+            <label for="sl-latency" class="text-sm font-medium mb-1.5 block">Minutes to fall asleep</label>
+            <input type="number" id="sl-latency" value="15" min="0" max="90" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            <p class="text-[11px] text-slate-500 mt-1">Default 15 minutes. Use 0 if you fall asleep almost immediately.</p>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-brand-500 to-brand-700 dark:from-brand-600 dark:to-brand-800 rounded-xl p-5 text-white relative">
+          <p class="text-xs font-medium uppercase tracking-wider opacity-90">Recommended night</p>
+          <div class="flex items-baseline gap-2 mt-2">
+            <span id="sl-primary" class="text-4xl sm:text-5xl font-bold tabular-nums">--</span>
+          </div>
+          <p id="sl-primary-note" class="text-sm font-medium mt-1 opacity-90">5 cycles, 7.5 hours of sleep</p>
+          <p id="sl-secondary" class="text-xs mt-3 opacity-90">Enter a time to see bedtime or wake options.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid sm:grid-cols-2 gap-3" id="sl-options"></div>
+    </section>
+      </div>
+
+    <aside id="vd-affiliate-sidebar" class="mt-8 lg:mt-0 lg:sticky lg:top-20">
+      <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+        <div class="mb-3">
+          <h2 class="text-sm font-bold">Recommended Gear</h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Tools that make the planned bedtime easier to hit. Cycle math only works if you actually fall asleep near lights-out. <span class="text-slate-400">Affiliate links. We earn a small commission at no cost to you.</span></p>
+        </div>
+        <div id="sl-affiliate-row" class="grid grid-cols-2 lg:grid-cols-1 gap-2"></div>
+      </section>
+    </aside>
+    </div>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <h2 class="text-xl font-bold mb-4">How this calculator works</h2>
+      <div class="text-sm text-slate-600 dark:text-slate-400 space-y-3">
+        <p>Adult sleep is often modeled as repeating cycles of about 90 minutes. Each cycle moves through lighter sleep, deeper slow-wave sleep, and REM. This page stacks 3, 4, 5, or 6 of those cycles and adds the minutes you need to fall asleep.</p>
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">The three modes</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>I want to wake up at...</strong> subtracts sleep time and fall-asleep time from the wake clock to get bedtimes.</li>
+          <li><strong>I plan to go to bed at...</strong> adds fall-asleep time and sleep time to get wake times.</li>
+          <li><strong>Sleep now</strong> uses the current clock as bedtime and lists the next wake windows.</li>
+        </ul>
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Worked example</p>
+        <p>Wake at 7:00 AM, 15 minutes to fall asleep, 5 cycles: 7.5 hours of sleep plus 15 minutes latency. Bedtime is 11:15 PM. Six cycles push bedtime to 9:45 PM. Four cycles push it to 12:45 AM.</p>
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Limits</p>
+        <p>Cycle length is not a fixed 90 minutes for every person. Age, alcohol, and sleep debt change the mix of deep sleep and REM. The National Sleep Foundation recommends 7 to 9 hours for adults 18 to 64. Use 5 or 6 cycles as the regular target.</p>
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Sources</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Carskadon MA, Dement WC. Normal human sleep: an overview. In Principles and Practice of Sleep Medicine.</li>
+          <li>Hirshkowitz M, et al. National Sleep Foundation sleep time duration recommendations. Sleep Health. 2015.</li>
+          <li>American Academy of Sleep Medicine and Sleep Research Society consensus on adult sleep duration, 2015.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 mb-8">
+      <h2 class="text-base font-bold mb-3">Try our other calculators</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="/vo2-max-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">VO2 Max</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Cardio fitness from field tests</p>
+        </a>
+        <a href="/running-pace-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Running Pace</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pace, finish time, and splits</p>
+        </a>
+        <a href="/calories-burned-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Calories Burned</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Walking, workouts, steps to miles</p>
+        </a>
+        <a href="/water-intake-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Water Intake</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Hydration for training days</p>
+        </a>
+        <a href="/tdee-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">TDEE Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily burn with activity</p>
+        </a>
+        <a href="/ffmi-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">FFMI Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Lean mass index and natural range</p>
+        </a>
+        <a href="/bmi-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">BMI Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Category, chart, and ideal weight</p>
+        </a>
+        <a href="/methodology" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">All formulas</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Methodology with cited sources</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold mb-4">Frequently asked questions</h2>
+      <div class="space-y-3">
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How does a sleep calculator use 90-minute cycles?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Adult sleep tends to move through roughly 90-minute cycles of light sleep, deep sleep, and REM. This calculator stacks 3, 4, 5, or 6 of those cycles, then adds your fall-asleep time. Waking near the end of a cycle is a planning heuristic, not a lab measurement.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What time should I go to bed to wake up at 7?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">With a 15-minute fall-asleep buffer, a 5-cycle night is 7.5 hours of sleep, so bedtime is 11:15 PM for a 7:00 AM wake time. Six cycles put bedtime at 9:45 PM. Four cycles put bedtime at 12:45 AM. The 5-cycle option is the default recommendation for most adults.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Why add 15 minutes to fall asleep?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Sleep latency is the time from lights-out to actually falling asleep. Many adults take about 10 to 20 minutes. The default 15 minutes keeps the cycle math from assuming you drop off the second your head hits the pillow. Change it if you usually fall asleep faster or slower.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Is 6 hours of sleep enough?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Four cycles is 6 hours of sleep. That can work as a short night, but most adults function better with 7 to 9 hours. The National Sleep Foundation lists 7 to 9 hours for adults 18 to 64. Use 6 hours as a fallback, not the target.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What does Sleep now do?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Sleep now treats the current clock time as bedtime. It adds your fall-asleep minutes, then lists wake times after 3, 4, 5, and 6 cycles. It is useful when you are already in bed and want the next clean wake window.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Do sleep masks and white noise help the cycle plan?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A dark, quiet room makes it easier to fall asleep near the planned time, which is what the cycle math assumes. A contoured blackout mask and a white noise machine are common tools for that. <a href="https://www.amazon.com/s?k=contoured+blackout+sleep+mask&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" class="text-brand-600 dark:text-brand-400 hover:underline">See sleep masks on Amazon</a>.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Are 90-minute cycles exact for everyone?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. Cycle length varies by person and by night, often from about 70 to 120 minutes. Age, alcohol, and sleep debt also change the mix of deep sleep and REM. Treat the times as a schedule aid, then adjust from how you actually feel on waking.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How much sleep do adults need?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Most adults need 7 or more hours. Five cycles is 7.5 hours of sleep, which sits inside that range. Six cycles is 9 hours. Three cycles is 4.5 hours and is only listed for short nights, not as a regular target.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="my-8 max-w-2xl mx-auto">
+      <div class="bg-slate-100 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Advertisement</p>
+        <!--
+          GOOGLE ADSENSE: replace data-ad-client and data-ad-slot once approved, then uncomment.
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <div class="h-24 flex items-center justify-center text-slate-400 text-xs">Ad slot 728x90 responsive</div>
+      </div>
+    </section>
+
+  </main>
