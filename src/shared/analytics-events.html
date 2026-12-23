@@ -1,0 +1,57 @@
+  <script>
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function () { window.dataLayer.push(arguments); };
+    }
+
+    function calculatorName() {
+      var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
+      if (path === '/' || /index(\.html)?$/.test(path)) return 'homepage';
+      var match = path.match(/\/(body-fat|calorie-deficit|protein-intake|water-intake)-calculator(?:\.html)?$/);
+      return match ? match[1] : null;
+    }
+
+    function track(eventName, params) {
+      window.gtag('event', eventName, params || {});
+    }
+
+    document.addEventListener('click', function (e) {
+      var node = e.target;
+      var link = node && node.closest ? node.closest('a') : null;
+      if (!link) return;
+      var href = link.href || '';
+      var rel = (link.getAttribute('rel') || '').toLowerCase();
+      var sponsored = rel.split(/\s+/).indexOf('sponsored') !== -1;
+      var amazonTagged = /amazon\.com/i.test(href) && /[?&]tag=/.test(href);
+      if (!sponsored && !amazonTagged) return;
+      var product = (link.getAttribute('data-product') || link.getAttribute('aria-label') || (link.textContent || ''))
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 120);
+      track('affiliate_click', {
+        calculator: calculatorName() || 'site',
+        product: product || 'affiliate',
+        destination: href
+      });
+    }, true);
+
+    var calcTracked = false;
+    function maybeTrackCalculatorUse(e) {
+      if (calcTracked) return;
+      var name = calculatorName();
+      if (!name) return;
+      var target = e.target;
+      if (!target) return;
+      var tag = (target.tagName || '').toLowerCase();
+      var isField = tag === 'input' || tag === 'select' || tag === 'textarea';
+      var isCalcButton = target.closest && target.closest('button[data-gender], button[data-goal], .gender-btn, .goal-btn, .bf-gender-btn, .pi-status-btn, .pi-meal-btn, [id$="-unit-metric"], [id$="-unit-imperial"], #unit-metric, #unit-imperial');
+      if (!isField && !isCalcButton) return;
+      calcTracked = true;
+      track('calculator_use', { calculator: name });
+    }
+    document.addEventListener('input', maybeTrackCalculatorUse, true);
+    document.addEventListener('change', maybeTrackCalculatorUse, true);
+    document.addEventListener('click', maybeTrackCalculatorUse, true);
+  })();
+  </script>

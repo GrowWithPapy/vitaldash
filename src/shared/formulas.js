@@ -1,7 +1,7 @@
   <script>
   // Shared formulas for all VitalDash calculators.
   // Pure functions: no DOM access, no side effects, no state.
-  // Source citations live in /methodology.html.
+  // Source citations live in /methodology.
 
   // ============= UNIT CONVERSIONS =============
   const cmToFtIn = (cm) => { const t = cm/2.54; return { ft: Math.floor(t/12), in: Math.round(t%12) }; };
