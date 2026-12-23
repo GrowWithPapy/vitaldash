@@ -37,7 +37,7 @@ BUILT_PAGES=("index.html")
 # Add a slug here once src/pages/{slug}-head.html, src/pages/{slug}-main.html,
 # and src/calcs/{slug}.js all exist. Output filename: {slug}-calculator.html
 # ============================================================================
-SLUGS=("body-fat" "calorie-deficit" "protein-intake" "water-intake" "tdee" "macro" "bmr" "maintenance-calorie")
+SLUGS=("body-fat" "calorie-deficit" "protein-intake" "water-intake" "tdee" "macro" "bmr" "maintenance-calorie" "weight-loss" "one-rep-max" "bmi" "calories-burned")
 # Add slugs as their pages and JS files land in src/pages/ and src/calcs/.
 
 for slug in "${SLUGS[@]}"; do
@@ -78,6 +78,10 @@ ALL_PAGES=(
   macro-calculator.html
   bmr-calculator.html
   maintenance-calorie-calculator.html
+  weight-loss-calculator.html
+  one-rep-max-calculator.html
+  bmi-calculator.html
+  calories-burned-calculator.html
   privacy.html
   terms.html
   cookies.html
