@@ -4,6 +4,7 @@ module.exports = {
   content: [
     './src/**/*.{html,js}',
     './*.html',
+    './guides/**/*.html',
   ],
   safelist: [
     // BMI badge classes are built as `bg-${cat.color}-100` in src/05-script-render.js

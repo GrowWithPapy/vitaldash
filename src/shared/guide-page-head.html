@@ -1,0 +1,60 @@
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('vd_prefs')) || {};
+        if (p.theme === 'dark') document.documentElement.classList.add('dark');
+        else if (p.theme === 'light') document.documentElement.classList.remove('dark');
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YCD8KK0HJ1');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YCD8KK0HJ1"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { font-family:'Inter',system-ui,sans-serif; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; overflow-x: clip; }
+    .guide-prose h2 { font-size: 1.35rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.65rem; letter-spacing: -0.01em; }
+    .guide-prose h3 { font-size: 1.05rem; font-weight: 600; margin-top: 1.35rem; margin-bottom: 0.4rem; }
+    .guide-prose p { margin-bottom: 0.85rem; line-height: 1.7; color: #334155; }
+    .dark .guide-prose p { color: #cbd5e1; }
+    .guide-prose ul, .guide-prose ol { margin: 0 0 0.9rem 1.25rem; }
+    .guide-prose li { margin-bottom: 0.35rem; line-height: 1.6; color: #334155; }
+    .dark .guide-prose li { color: #cbd5e1; }
+    .guide-prose ul { list-style: disc; }
+    .guide-prose ol { list-style: decimal; }
+    .guide-prose a { color: #0284c7; }
+    .dark .guide-prose a { color: #38bdf8; }
+    .guide-prose a:hover { text-decoration: underline; }
+    .guide-prose strong { font-weight: 600; color: #0f172a; }
+    .dark .guide-prose strong { color: #f1f5f9; }
+    .guide-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .guide-table th, .guide-table td { border: 1px solid #e2e8f0; padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+    .dark .guide-table th, .dark .guide-table td { border-color: #334155; }
+    .guide-table th { background: #f1f5f9; font-weight: 600; }
+    .dark .guide-table th { background: #1e293b; }
+    .aff-card { transition: transform 0.2s, border-color 0.2s; }
+    .aff-card:hover { transform: translateY(-2px); border-color: #0ea5e9; }
+  </style>
+
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-full transition-colors">

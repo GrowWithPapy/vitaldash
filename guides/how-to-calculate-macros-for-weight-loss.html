@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0ea5e9" />
+
+  <title>How to Calculate Macros for Weight Loss | VitalDash</title>
+  <meta name="description" content="How to calculate macros for weight loss: find TDEE, set a deficit, then split protein, fat, and carbs. Includes a worked example." />
+  <meta name="keywords" content="how to calculate macros for weight loss, how to calculate TDEE, macro calculator, protein carbs fat" />
+  <meta name="author" content="VitalDash Editorial Team" />
+  <meta name="article:author" content="VitalDash Editorial Team" />
+  <meta name="article:published_time" content="2026-12-23T00:00:00+01:00" />
+  <meta name="article:modified_time" content="2026-12-23T00:00:00+01:00" />
+  <link rel="canonical" href="https://vitaldash.io/guides/how-to-calculate-macros-for-weight-loss" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Calculate Macros for Weight Loss" />
+  <meta property="og:description" content="Step-by-step TDEE, deficit, protein, fat, and carb math with a worked example." />
+  <meta property="og:url" content="https://vitaldash.io/guides/how-to-calculate-macros-for-weight-loss" />
+  <meta property="og:image" content="https://vitaldash.io/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Calculate Macros for Weight Loss" />
+  <meta name="twitter:description" content="Step-by-step TDEE, deficit, protein, fat, and carb math with a worked example." />
+  <meta name="twitter:image" content="https://vitaldash.io/og.png" />
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"How to Calculate Macros for Weight Loss","description":"Step-by-step method to calculate TDEE, set a deficit, and split protein, fat, and carbs for fat loss.","author":{"@type":"Organization","name":"VitalDash Editorial Team","url":"https://vitaldash.io/about"},"publisher":{"@type":"Organization","name":"VitalDash","logo":{"@type":"ImageObject","url":"https://vitaldash.io/icon-512.png"}},"datePublished":"2026-12-23","dateModified":"2026-12-23","mainEntityOfPage":"https://vitaldash.io/guides/how-to-calculate-macros-for-weight-loss","image":"https://vitaldash.io/og.png"}
+  </script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vitaldash.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://vitaldash.io/guides/"},{"@type":"ListItem","position":3,"name":"How to Calculate Macros for Weight Loss","item":"https://vitaldash.io/guides/how-to-calculate-macros-for-weight-loss"}]}
+  </script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate macros for weight loss?","acceptedAnswer":{"@type":"Answer","text":"Estimate TDEE, subtract a daily deficit to get the calorie target, set protein in grams per kg, set fat as a share of calories or grams per kg, then fill the rest with carbs. Protein and carbs are 4 kcal per gram. Fat is 9 kcal per gram."}},{"@type":"Question","name":"How do I calculate TDEE?","acceptedAnswer":{"@type":"Answer","text":"Start with BMR from Mifflin-St Jeor, then multiply by an activity factor from 1.2 (sedentary) to 1.9 (very active). For men, BMR = 10 x kg + 6.25 x cm - 5 x age + 5. For women, subtract 161 instead of adding 5. TDEE is an estimate. Adjust after two weeks of scale data."}},{"@type":"Question","name":"What macro split is best for weight loss?","acceptedAnswer":{"@type":"Answer","text":"No split beats a calorie deficit. A balanced cut around higher protein, moderate carbs, and enough fat to cover hormones and food satisfaction works for most people. Hit protein first. Carbs and fat can trade places if weekly calories stay on target."}},{"@type":"Question","name":"Do I need to hit macros exactly every day?","acceptedAnswer":{"@type":"Answer","text":"No. Protein is the macro worth hitting closely. A 5 to 10 gram miss on carbs or fat does not erase progress. Weekly calories and a consistent protein floor matter more than perfect daily percentages."}}]}
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('vd_prefs')) || {};
+        if (p.theme === 'dark') document.documentElement.classList.add('dark');
+        else if (p.theme === 'light') document.documentElement.classList.remove('dark');
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/styles.css?v=d5fdacd9" />
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YCD8KK0HJ1');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YCD8KK0HJ1"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { font-family:'Inter',system-ui,sans-serif; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; overflow-x: clip; }
+    .guide-prose h2 { font-size: 1.35rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.65rem; letter-spacing: -0.01em; }
+    .guide-prose h3 { font-size: 1.05rem; font-weight: 600; margin-top: 1.35rem; margin-bottom: 0.4rem; }
+    .guide-prose p { margin-bottom: 0.85rem; line-height: 1.7; color: #334155; }
+    .dark .guide-prose p { color: #cbd5e1; }
+    .guide-prose ul, .guide-prose ol { margin: 0 0 0.9rem 1.25rem; }
+    .guide-prose li { margin-bottom: 0.35rem; line-height: 1.6; color: #334155; }
+    .dark .guide-prose li { color: #cbd5e1; }
+    .guide-prose ul { list-style: disc; }
+    .guide-prose ol { list-style: decimal; }
+    .guide-prose a { color: #0284c7; }
+    .dark .guide-prose a { color: #38bdf8; }
+    .guide-prose a:hover { text-decoration: underline; }
+    .guide-prose strong { font-weight: 600; color: #0f172a; }
+    .dark .guide-prose strong { color: #f1f5f9; }
+    .guide-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .guide-table th, .guide-table td { border: 1px solid #e2e8f0; padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+    .dark .guide-table th, .dark .guide-table td { border-color: #334155; }
+    .guide-table th { background: #f1f5f9; font-weight: 600; }
+    .dark .guide-table th { background: #1e293b; }
+    .aff-card { transition: transform 0.2s, border-color 0.2s; }
+    .aff-card:hover { transform: translateY(-2px); border-color: #0ea5e9; }
+  </style>
+
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-full transition-colors">
+  <header class="sticky top-0 z-40 backdrop-blur-lg bg-white/70 dark:bg-slate-950/70 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center shadow-sm">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div>
+          <span class="font-bold text-lg leading-none group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">VitalDash</span>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-none mt-0.5">Beyond the numbers</p>
+        </div>
+      </a>
+      <div class="flex items-center gap-2">
+        <div class="relative" id="more-tools-wrapper">
+          <button id="more-tools-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors rounded-lg">
+            More tools
+            <svg class="w-3 h-3 transition-transform" id="more-tools-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="more-tools-menu" class="hidden absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1rem)] max-h-[70vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-lg p-2 z-50">
+            <a href="/" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-brand-100 dark:bg-brand-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-brand-600 dark:text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">Full dashboard</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">BMI, BMR, TDEE, projection, percentiles</p>
+              </div>
+            </a>
+            <a href="/body-fat-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-purple-100 dark:bg-purple-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-purple-600 dark:text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">Body Fat Calculator</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">US Navy method, no calipers</p>
+              </div>
+            </a>
+            <a href="/calorie-deficit-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-rose-100 dark:bg-rose-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-rose-600 dark:text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">Calorie Deficit</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Find your deficit and timeline</p>
+              </div>
+            </a>
+            <a href="/tdee-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-orange-100 dark:bg-orange-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-orange-600 dark:text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">TDEE Calculator</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Daily burn, cut, maintain, bulk</p>
+              </div>
+            </a>
+            <a href="/bmr-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-teal-100 dark:bg-teal-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-teal-600 dark:text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.5 3-4 5.5-4 9a4 4 0 0 0 8 0c0-3.5-2.5-6-4-9z"/><path d="M8 21h8"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">BMR Calculator</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Resting calorie burn</p>
+              </div>
+            </a>
+            <a href="/macro-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-lime-100 dark:bg-lime-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-lime-600 dark:text-lime-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="10" width="3" height="6"/><rect x="12" y="7" width="3" height="9"/><rect x="17" y="12" width="3" height="4"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">Macro Calculator</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Protein, carbs, and fat targets</p>
+              </div>
+            </a>
+            <a href="/maintenance-calorie-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">Maintenance Calories</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Weight-stable daily intake</p>
+              </div>
+            </a>
+            <a href="/protein-intake-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-amber-600 dark:text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">Protein Intake</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Daily target with food equivalents</p>
+              </div>
+            </a>
+            <a href="/water-intake-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-sky-100 dark:bg-sky-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-sky-600 dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">Water Intake</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Personalized hydration target</p>
+              </div>
+            </a>
+            <a href="/weight-loss-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-emerald-100 dark:bg-emerald-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">Weight Loss</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Timeline, percent lost, daily calories</p>
+              </div>
+            </a>
+            <a href="/bmi-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-cyan-100 dark:bg-cyan-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-cyan-600 dark:text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">BMI Calculator</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Category, chart, and ideal weight</p>
+              </div>
+            </a>
+            <a href="/one-rep-max-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-fuchsia-100 dark:bg-fuchsia-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-fuchsia-600 dark:text-fuchsia-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M18 7v10M6 12h12M3 9v6M21 9v6"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">One Rep Max</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">1RM and training percentages</p>
+              </div>
+            </a>
+            <a href="/calories-burned-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-red-100 dark:bg-red-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-red-600 dark:text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 10-14h-7l1-6z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">Calories Burned</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Walking, workouts, steps to miles</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <a href="/guides/" class="inline-flex items-center px-3 py-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors rounded-lg">Guides</a>
+        <a href="/" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Back to calculator
+        </a>
+        <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <nav class="text-xs text-slate-500 dark:text-slate-400 mb-4" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-brand-600 dark:hover:text-brand-400">Home</a>
+      <span aria-hidden="true"> / </span>
+      <a href="/guides/" class="hover:text-brand-600 dark:hover:text-brand-400">Guides</a>
+      <span aria-hidden="true"> / </span>
+      <span>Macros for weight loss</span>
+    </nav>
+
+    <article>
+      <header class="mb-6 animate-fade-in">
+        <p class="text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Macros guide</p>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">How to Calculate Macros for Weight Loss</h1>
+        <p class="text-slate-600 dark:text-slate-400">Macros are protein, carbohydrate, and fat grams. For weight loss they sit downstream of calories. Find TDEE, set a deficit, then split the remaining budget so protein stays high enough to protect muscle.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">By VitalDash Editorial Team · Last updated: December 23, 2026 · 8 min read</p>
+      </header>
+
+      <aside class="bg-brand-50 dark:bg-brand-900/20 border border-brand-200 dark:border-brand-800 rounded-xl p-5 mb-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300 mb-2">Key takeaways</p>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-200">
+          <li>Calculate TDEE first. Macros without a calorie target are just percentages with no ceiling.</li>
+          <li>Set the deficit next, often 250 to 500 kcal below TDEE for a sustainable cut.</li>
+          <li>Assign protein in g/kg, fat as a share of calories or g/kg, then fill the rest with carbs.</li>
+          <li>Protein and carbs are 4 kcal per gram. Fat is 9 kcal per gram.</li>
+        </ul>
+      </aside>
+
+      <aside class="bg-gradient-to-br from-brand-500 to-brand-700 dark:from-brand-600 dark:to-brand-800 rounded-2xl p-5 sm:p-6 text-white mb-8">
+        <p class="text-xs font-medium uppercase tracking-wider opacity-90">Try the calculator</p>
+        <p class="text-xl font-bold mt-1">Skip the long division</p>
+        <p class="text-sm opacity-90 mt-2 leading-relaxed">The macro calculator turns a calorie target into protein, carb, and fat grams. Use TDEE and calorie deficit first if you do not have the calorie number yet.</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <a href="/macro-calculator" class="inline-flex px-3 py-2 text-sm font-semibold rounded-lg bg-white text-brand-700 hover:bg-brand-50 transition-colors">Open macro calculator</a>
+          <a href="/tdee-calculator" class="inline-flex px-3 py-2 text-sm font-semibold rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 transition-colors">TDEE calculator</a>
+          <a href="/calorie-deficit-calculator" class="inline-flex px-3 py-2 text-sm font-semibold rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 transition-colors">Deficit calculator</a>
+        </div>
+      </aside>
+
+      <div class="guide-prose">
+        <h2>Step 1: How to calculate TDEE</h2>
+        <p>TDEE is total daily energy expenditure. VitalDash starts with the Mifflin-St Jeor BMR equation, published in 1990:</p>
+        <ul>
+          <li>Men: BMR = 10 x weight(kg) + 6.25 x height(cm) - 5 x age + 5</li>
+          <li>Women: BMR = 10 x weight(kg) + 6.25 x height(cm) - 5 x age - 161</li>
+        </ul>
+        <p>Multiply BMR by an activity factor: 1.2 sedentary, 1.375 light, 1.55 moderate, 1.725 active, 1.9 very active. The product is TDEE. If you know body fat, Katch-McArdle is a useful second opinion. Both are estimates. The <a href="/tdee-calculator">TDEE calculator</a> runs the arithmetic and shows cut, maintain, and bulk lines.</p>
+        <p>Most people pick an activity factor that is too high. If you sit most of the day and train three times a week, light or moderate is usually closer than "active."</p>
+
+        <h2>Step 2: Set the deficit</h2>
+        <p>Weight-loss calories equal TDEE minus the daily deficit. A 500 kcal gap is about 1 lb per week. A 250 kcal gap is about 0.5 lb per week. Keep the deficit near 10 to 20 percent of TDEE, and keep intake above about 1,500 kcal for men and 1,200 kcal for women unless a clinician says otherwise. The <a href="/calorie-deficit-calculator">calorie deficit calculator</a> checks that safety band. The longer explanation lives in <a href="/guides/how-much-calorie-deficit-to-lose-weight">how much calorie deficit to lose weight</a>.</p>
+
+        <h2>Step 3: Set protein</h2>
+        <p>Protein is the macro to lock first. On a cut, many lifters use about 1.8 to 2.4 g/kg. ISSN 2017 lists 1.4 to 2.0 g/kg for most exercising adults at maintenance, and notes higher intakes during energy restriction. Multiply body weight in kg by the chosen factor. That number is daily protein grams. Each gram is 4 kcal, so protein calories = grams x 4.</p>
+        <p>The <a href="/protein-intake-calculator">protein intake calculator</a> and the <a href="/guides/how-much-protein-to-build-muscle">protein guide</a> cover goal-specific ranges in more detail.</p>
+
+        <h2>Step 4: Set fat</h2>
+        <p>Fat supports hormones and makes food satisfying. A common cut keeps fat around 20 to 30 percent of calories, or about 0.6 to 1.0 g/kg. Going very low, under about 0.5 g/kg for long stretches, is a poor default for most people. Fat grams = fat calories / 9.</p>
+
+        <h2>Step 5: Fill the rest with carbs</h2>
+        <p>Carb calories = target calories - protein calories - fat calories. Carb grams = carb calories / 4. Carbs fuel training. If sessions feel flat, move some fat grams into carbs while keeping calories and protein the same. If hunger is the problem, the reverse trade can help. The deficit still does the fat-loss work.</p>
+
+        <h2>Worked example</h2>
+        <p>Take a 30-year-old woman, 165 cm, 70 kg, lightly active. Goal: lose fat at about 0.5 kg per week without dropping protein.</p>
+        <ol>
+          <li><strong>BMR (Mifflin-St Jeor):</strong> 10 x 70 + 6.25 x 165 - 5 x 30 - 161 = 700 + 1,031.25 - 150 - 161 = 1,420 kcal.</li>
+          <li><strong>TDEE:</strong> 1,420 x 1.375 = 1,953 kcal per day.</li>
+          <li><strong>Deficit:</strong> 500 kcal. Calorie target = 1,953 - 500 = 1,453 kcal. That is about 26 percent of TDEE, a bit steep. A milder 350 kcal deficit would land at 1,603 kcal. We will stay with 1,453 here so the arithmetic is easy to follow, and note that this person may prefer the milder cut in real life.</li>
+          <li><strong>Protein:</strong> 1.8 g/kg x 70 kg = 126 g. Calories: 126 x 4 = 504 kcal.</li>
+          <li><strong>Fat:</strong> 25 percent of 1,453 = 363 kcal. Grams: 363 / 9 = 40 g. That is about 0.57 g/kg, acceptable but not generous. Raising fat to 50 g would take 450 kcal and leave fewer carbs.</li>
+          <li><strong>Carbs:</strong> 1,453 - 504 - 363 = 586 kcal. Grams: 586 / 4 = 146.5 g, rounded to 147 g.</li>
+        </ol>
+        <div class="overflow-x-auto mb-4">
+          <table class="guide-table">
+            <thead>
+              <tr><th>Macro</th><th>Grams</th><th>kcal</th><th>Share of 1,453 kcal</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Protein</td><td>126 g</td><td>504</td><td>35%</td></tr>
+              <tr><td>Fat</td><td>40 g</td><td>363</td><td>25%</td></tr>
+              <tr><td>Carbs</td><td>147 g</td><td>586</td><td>40%</td></tr>
+              <tr><td>Total</td><td></td><td>1,453</td><td>100%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Round to the nearest 5 g if you like. 125 g protein, 40 g fat, 145 g carbs is close enough. Recalculate after 4 to 5 kg of loss because TDEE will have fallen.</p>
+
+        <aside class="not-prose bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 my-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1">Inline calculator</p>
+          <p class="text-base font-bold mb-2">Run the same five steps on your stats</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">TDEE first, deficit second, macros third. Each calculator hands off to the next.</p>
+          <div class="flex flex-wrap gap-2">
+            <a href="/tdee-calculator" class="inline-flex px-3 py-2 text-sm font-semibold rounded-lg bg-brand-500 text-white hover:bg-brand-600 transition-colors">TDEE calculator</a>
+            <a href="/calorie-deficit-calculator" class="inline-flex px-3 py-2 text-sm font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Calorie deficit calculator</a>
+            <a href="/macro-calculator" class="inline-flex px-3 py-2 text-sm font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Macro calculator</a>
+          </div>
+        </aside>
+
+        <h2>Percent splits vs gram targets</h2>
+        <p>A 40/30/30 carb/protein/fat split is easy to remember and easy to get wrong. Protein as a percent of a low-calorie day can undershoot the g/kg floor. Set protein in grams first. Let carbs and fat fill what remains. Percents are a summary, not the starting point.</p>
+        <p>Diet style still matters for adherence. High-protein and lower-carb days help some people eat less without feeling as hungry. Higher-carb athletic days support hard training. If weekly calories and protein match, both can lose fat. Pick the plate you can repeat.</p>
+
+        <h2>Tracking without obsessing</h2>
+        <p>Hit protein within about 10 g most days. Keep weekly calories near the target. A single high-fat restaurant meal is a weekly math problem, not a failed diet. Weigh calorie-dense foods: oils, nut butters, cheese, granola. Those are where macros drift.</p>
+        <p>If weight is flat for three weeks and logs are honest, lower calories by 100 to 150 or add steps. Do not slash carbs to zero as the first move. Recheck TDEE. Then rebuild macros from the new calorie target.</p>
+
+        <h2>A sample day at the worked-example targets</h2>
+        <p>The 1,453 kcal example lands near 126 g protein, 40 g fat, and 147 g carbs. A day that hits those grams might look like this: Greek yogurt and berries at breakfast, chicken, rice, and vegetables at lunch, a protein shake or cottage cheese in the afternoon, and fish or tofu with potatoes and salad at dinner. Olive oil and nuts fill the fat grams quickly, so weigh them. Fruit and rice fill carbs. Meat, dairy, soy, and shakes fill protein.</p>
+        <p>Alcohol is 7 kcal per gram and is not part of the split. A few drinks can erase a 500 kcal deficit without adding useful protein or training fuel. If you drink, count it inside the calorie target and keep protein on plan.</p>
+        <p>Fiber is not a fourth macro in this method, but it helps fullness. Vegetables, fruit, oats, and beans raise fiber while spending carb grams. That is another reason not to treat every carb gram as optional sugar.</p>
+        <p>After 14 days, compare the weekly scale average with the planned pace. If you aimed for 1 lb per week and lost 0.3 lb, the TDEE estimate or the food log is off. Fix the input before you rewrite the macro split. Macros organize the deficit. They do not replace it.</p>
+      </div>
+
+      <section class="mt-8 mb-8">
+        <h2 class="text-lg font-bold mb-1">Tools that make macro tracking less sloppy</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">A food scale and meal-prep containers turn gram targets into portions you can repeat. As an Amazon Associate we earn from qualifying purchases.</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <a href="https://www.amazon.com/s?k=Escali+Primo+Digital+Food+Scale&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" data-product="Escali Primo Digital Food Scale" class="aff-card group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm">
+            <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <img src="/assets/aff/food-scale.svg" alt="Digital food scale" width="400" height="300" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-3">
+              <p class="text-sm font-semibold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">Digital food scale</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Macro grams start with portion grams. Eyeballing is how targets drift.</p>
+              <p class="text-[10px] text-slate-400 mt-1.5">View on Amazon</p>
+            </div>
+          </a>
+          <a href="https://www.amazon.com/s?k=glass+meal+prep+containers&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" data-product="Glass meal prep containers" class="aff-card group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm">
+            <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <img src="/assets/aff/meal-prep.svg" alt="Meal prep containers" width="400" height="300" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-3">
+              <p class="text-sm font-semibold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">Meal prep containers</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Pre-portioned meals make weekday macros a packing task, not a guess.</p>
+              <p class="text-[10px] text-slate-400 mt-1.5">View on Amazon</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <aside class="bg-gradient-to-br from-brand-500 to-brand-700 dark:from-brand-600 dark:to-brand-800 rounded-2xl p-5 sm:p-6 text-white mb-8">
+        <p class="text-xs font-medium uppercase tracking-wider opacity-90">Try the calculator</p>
+        <p class="text-xl font-bold mt-1">Get protein, carb, and fat grams for your cut</p>
+        <p class="text-sm opacity-90 mt-2 leading-relaxed">Use TDEE and deficit if you still need calories. Then open the macro calculator for the split.</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <a href="/macro-calculator" class="inline-flex px-3 py-2 text-sm font-semibold rounded-lg bg-white text-brand-700 hover:bg-brand-50 transition-colors">Macro calculator</a>
+          <a href="/tdee-calculator" class="inline-flex px-3 py-2 text-sm font-semibold rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 transition-colors">TDEE calculator</a>
+          <a href="/calorie-deficit-calculator" class="inline-flex px-3 py-2 text-sm font-semibold rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 transition-colors">Calorie deficit calculator</a>
+        </div>
+      </aside>
+
+      <section class="mb-8">
+        <h2 class="text-2xl font-bold mb-4">Frequently asked questions</h2>
+        <div class="space-y-3">
+          <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+            <summary class="font-semibold text-sm cursor-pointer">How do I calculate macros for weight loss?</summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Estimate TDEE, subtract a daily deficit to get the calorie target, set protein in grams per kg, set fat as a share of calories or grams per kg, then fill the rest with carbs. Protein and carbs are 4 kcal per gram. Fat is 9 kcal per gram.</p>
+          </details>
+          <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+            <summary class="font-semibold text-sm cursor-pointer">How do I calculate TDEE?</summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Start with BMR from Mifflin-St Jeor, then multiply by an activity factor from 1.2 (sedentary) to 1.9 (very active). For men, BMR = 10 x kg + 6.25 x cm - 5 x age + 5. For women, subtract 161 instead of adding 5. TDEE is an estimate. Adjust after two weeks of scale data.</p>
+          </details>
+          <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+            <summary class="font-semibold text-sm cursor-pointer">What macro split is best for weight loss?</summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No split beats a calorie deficit. A balanced cut around higher protein, moderate carbs, and enough fat to cover hormones and food satisfaction works for most people. Hit protein first. Carbs and fat can trade places if weekly calories stay on target.</p>
+          </details>
+          <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+            <summary class="font-semibold text-sm cursor-pointer">Do I need to hit macros exactly every day?</summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. Protein is the macro worth hitting closely. A 5 to 10 gram miss on carbs or fat does not erase progress. Weekly calories and a consistent protein floor matter more than perfect daily percentages.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="mb-4">
+        <div class="flex items-end justify-between gap-3 mb-3">
+          <h2 class="text-base font-bold">Related Guides</h2>
+          <a href="/guides/" class="text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline">All guides</a>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="/guides/how-much-calorie-deficit-to-lose-weight" class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 transition-colors">How much calorie deficit to lose weight</a>
+          <a href="/guides/how-long-to-lose-20-pounds" class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 transition-colors">How long to lose 20 pounds</a>
+          <a href="/guides/how-much-protein-to-build-muscle" class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 transition-colors">How much protein to build muscle</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <nav class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mb-4">
+        <a href="/#calculators" class="hover:text-brand-600 dark:hover:text-brand-400">All calculators</a>
+        <span aria-hidden="true">·</span>
+        <a href="/guides/" class="hover:text-brand-600 dark:hover:text-brand-400">Guides</a>
+        <span aria-hidden="true">·</span>
+        <a href="/body-fat-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Body Fat</a>
+        <span aria-hidden="true">·</span>
+        <a href="/calorie-deficit-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Calorie Deficit</a>
+        <span aria-hidden="true">·</span>
+        <a href="/tdee-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">TDEE</a>
+        <span aria-hidden="true">·</span>
+        <a href="/bmr-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">BMR</a>
+        <span aria-hidden="true">·</span>
+        <a href="/macro-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Macros</a>
+        <span aria-hidden="true">·</span>
+        <a href="/maintenance-calorie-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Maintenance</a>
+        <span aria-hidden="true">·</span>
+        <a href="/protein-intake-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Protein Intake</a>
+        <span aria-hidden="true">·</span>
+        <a href="/water-intake-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Water Intake</a>
+        <span aria-hidden="true">·</span>
+        <a href="/weight-loss-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Weight Loss</a>
+        <span aria-hidden="true">·</span>
+        <a href="/bmi-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">BMI</a>
+        <span aria-hidden="true">·</span>
+        <a href="/one-rep-max-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">1RM</a>
+        <span aria-hidden="true">·</span>
+        <a href="/calories-burned-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Calories Burned</a>
+        <span aria-hidden="true">·</span>
+        <a href="/about" class="hover:text-brand-600 dark:hover:text-brand-400">About</a>
+        <span aria-hidden="true">·</span>
+        <a href="/methodology" class="hover:text-brand-600 dark:hover:text-brand-400">Methodology</a>
+        <span aria-hidden="true">·</span>
+        <a href="/contact" class="hover:text-brand-600 dark:hover:text-brand-400">Contact</a>
+        <span aria-hidden="true">·</span>
+        <a href="/privacy" class="hover:text-brand-600 dark:hover:text-brand-400">Privacy</a>
+        <span aria-hidden="true">·</span>
+        <a href="/terms" class="hover:text-brand-600 dark:hover:text-brand-400">Terms</a>
+        <span aria-hidden="true">·</span>
+        <a href="/cookies" class="hover:text-brand-600 dark:hover:text-brand-400">Cookies</a>
+      </nav>
+      <p class="text-center text-xs text-slate-500 dark:text-slate-400">VitalDash © <span id="year"></span> · Educational tool, not medical advice</p>
+      <p class="text-center text-xs text-slate-400 dark:text-slate-500 mt-1">Sources: WHO · CDC NHANES · Mifflin-St Jeor (1990) · Deurenberg (1991) · ISSN (2017)</p>
+      <p class="text-center text-[10px] text-slate-400 dark:text-slate-500 mt-2 mb-8">As an Amazon Associate we earn from qualifying purchases.</p>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    function init() {
+      try {
+        var themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) themeBtn.addEventListener('click', function () {
+          document.documentElement.classList.toggle('dark');
+          try {
+            var p = JSON.parse(localStorage.getItem('vd_prefs')) || {};
+            p.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+            localStorage.setItem('vd_prefs', JSON.stringify(p));
+          } catch (e) {}
+        });
+        var yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+      } catch (err) {
+        console.error('[guide] init failed:', err);
+      }
+    }
+    init();
+  })();
+  </script>
+  <script>
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function () { window.dataLayer.push(arguments); };
+    }
+
+    function calculatorName() {
+      var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
+      if (path === '/' || /index(\.html)?$/.test(path)) return 'homepage';
+      var match = path.match(/\/(body-fat|calorie-deficit|protein-intake|water-intake|tdee|macro|bmr|maintenance-calorie|weight-loss|one-rep-max|bmi|calories-burned)-calculator(?:\.html)?$/);
+      return match ? match[1] : null;
+    }
+
+    function track(eventName, params) {
+      window.gtag('event', eventName, params || {});
+    }
+
+    document.addEventListener('click', function (e) {
+      var node = e.target;
+      var link = node && node.closest ? node.closest('a') : null;
+      if (!link) return;
+      var href = link.href || '';
+      var rel = (link.getAttribute('rel') || '').toLowerCase();
+      var sponsored = rel.split(/\s+/).indexOf('sponsored') !== -1;
+      var amazonTagged = /amazon\.com/i.test(href) && /[?&]tag=/.test(href);
+      if (!sponsored && !amazonTagged) return;
+      var product = (link.getAttribute('data-product') || link.getAttribute('aria-label') || (link.textContent || ''))
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 120);
+      track('affiliate_click', {
+        calculator: calculatorName() || 'site',
+        product: product || 'affiliate',
+        destination: href
+      });
+    }, true);
+
+    var calcTracked = false;
+    function maybeTrackCalculatorUse(e) {
+      if (calcTracked) return;
+      var name = calculatorName();
+      if (!name) return;
+      var target = e.target;
+      if (!target) return;
+      var tag = (target.tagName || '').toLowerCase();
+      var isField = tag === 'input' || tag === 'select' || tag === 'textarea';
+      var isCalcButton = target.closest && target.closest('button[data-gender], button[data-goal], .gender-btn, .goal-btn, .bf-gender-btn, .pi-status-btn, .pi-meal-btn, .tdee-gender-btn, .tdee-activity-btn, .bmr-gender-btn, .mc-gender-btn, .mc-activity-btn, .macro-goal-btn, .macro-diet-btn, .wl-gender-btn, .bmi-gender-btn, .cb-gender-btn, [id$="-unit-metric"], [id$="-unit-imperial"], #unit-metric, #unit-imperial, #cb-mode-activity, #cb-mode-steps');
+      if (!isField && !isCalcButton) return;
+      calcTracked = true;
+      track('calculator_use', { calculator: name });
+    }
+    document.addEventListener('input', maybeTrackCalculatorUse, true);
+    document.addEventListener('change', maybeTrackCalculatorUse, true);
+    document.addEventListener('click', maybeTrackCalculatorUse, true);
+  })();
+  </script>
+  <div id="cookie-banner" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-md z-50 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-lg">
+    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+      We use local storage for theme and units, plus Google Analytics for basic traffic stats. Calculator inputs stay in your browser.
+      <a href="/cookies" class="text-brand-600 dark:text-brand-400 hover:underline">Learn more</a>
+    </p>
+    <div class="flex flex-wrap items-center gap-2 mt-3">
+      <button id="consent-essential" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">Essential only</button>
+      <button id="consent-all" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-brand-500 text-white hover:bg-brand-600 transition-colors">Accept all</button>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    function initMoreToolsMenu() {
+      var btn = document.getElementById('more-tools-btn');
+      var menu = document.getElementById('more-tools-menu');
+      var chevron = document.getElementById('more-tools-chevron');
+      if (!btn || !menu) return;
+
+      function open() {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (chevron) chevron.style.transform = 'rotate(180deg)';
+      }
+      function close() {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+      }
+      function toggle() {
+        if (menu.classList.contains('hidden')) open(); else close();
+      }
+
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggle();
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!menu.contains(e.target) && e.target !== btn && !btn.contains(e.target)) close();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') close();
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initMoreToolsMenu);
+    } else {
+      initMoreToolsMenu();
+    }
+  })();
+  </script>
+
+  <script>
+  (function () {
+    function init() {
+      if (localStorage.getItem('vd_consent')) return;
+      var banner = document.getElementById('cookie-banner');
+      if (!banner) return;
+      banner.classList.remove('hidden');
+      var essential = document.getElementById('consent-essential');
+      var all = document.getElementById('consent-all');
+      if (essential) essential.addEventListener('click', function () {
+        localStorage.setItem('vd_consent', 'essential');
+        banner.classList.add('hidden');
+      });
+      if (all) all.addEventListener('click', function () {
+        localStorage.setItem('vd_consent', 'all');
+        banner.classList.add('hidden');
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+  </script>
+</body>
+</html>

@@ -24,6 +24,7 @@
 - Comments in code only when logic is non-obvious.
 - To rebuild everything, run: bash scripts/build.sh (also compiles minified Tailwind to styles.css)
 - To add a new calculator: see scripts/calculator-template.html for the structure, then add the slug to SLUGS in scripts/build.sh.
+- Guides use src/guides/{slug}-head.html and src/guides/{slug}-main.html. The hub builds to guides/index.html (URL /guides/). Articles build to guides/{slug}.html (URL /guides/{slug}). Do not add a root guides.html: Nginx try_files would match the guides/ directory first.
 
 ## Calculator slugs and conventions
 - Slug = kebab-case keyword (e.g., "body-fat", not "bodyfat")

@@ -69,6 +69,64 @@ for slug in "${SLUGS[@]}"; do
   BUILT_PAGES+=("$out_file")
 done
 
+# ============================================================================
+# Guides hub and articles
+# Hub output: guides/index.html (served at /guides/)
+# Article output: guides/{slug}.html (served at /guides/{slug})
+# ============================================================================
+mkdir -p guides
+GUIDE_SLUGS=(
+  "how-much-calorie-deficit-to-lose-weight"
+  "how-long-to-lose-20-pounds"
+  "how-much-protein-to-build-muscle"
+  "how-to-calculate-macros-for-weight-loss"
+)
+
+hub_head="src/guides/index-head.html"
+hub_main="src/guides/index-main.html"
+for f in "$hub_head" "$hub_main"; do
+  if [[ ! -f "$f" ]]; then
+    echo "ERROR: missing $f for guides hub" >&2
+    exit 1
+  fi
+done
+
+cat "$hub_head" \
+    src/shared/guide-page-head.html \
+    src/shared/page-header.html \
+    "$hub_main" \
+    src/shared/calc-page-footer.html \
+    src/shared/guide-page-script.html \
+    src/shared/analytics-events.html \
+    src/shared/cookie-banner.html \
+  > guides/index.html
+BUILT_PAGES+=("guides/index.html")
+
+for slug in "${GUIDE_SLUGS[@]}"; do
+  head_file="src/guides/${slug}-head.html"
+  main_file="src/guides/${slug}-main.html"
+  out_file="guides/${slug}.html"
+
+  for f in "$head_file" "$main_file"; do
+    if [[ ! -f "$f" ]]; then
+      echo "ERROR: missing $f for guide '$slug'" >&2
+      exit 1
+    fi
+  done
+
+  cat "$head_file" \
+      src/shared/guide-page-head.html \
+      src/shared/page-header.html \
+      "$main_file" \
+      src/shared/calc-page-footer.html \
+      src/shared/guide-page-script.html \
+      src/shared/analytics-events.html \
+      src/shared/cookie-banner.html \
+    > "$out_file"
+
+  BUILT_PAGES+=("$out_file")
+done
+
 # Cache-bust compiled CSS on every public HTML page. Nginx caches .css for 1 year.
 ALL_PAGES=(
   index.html
@@ -90,6 +148,11 @@ ALL_PAGES=(
   about.html
   methodology.html
   contact.html
+  guides/index.html
+  guides/how-much-calorie-deficit-to-lose-weight.html
+  guides/how-long-to-lose-20-pounds.html
+  guides/how-much-protein-to-build-muscle.html
+  guides/how-to-calculate-macros-for-weight-loss.html
 )
 
 for page in "${ALL_PAGES[@]}"; do
