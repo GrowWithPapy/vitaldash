@@ -1,0 +1,234 @@
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <section class="mb-8 animate-fade-in">
+      <p class="text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">TDEE Calculator</p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">TDEE Calculator</h1>
+      <p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+        TDEE is the calories you burn in a full day. Enter your stats, pick an activity level, and get BMR, TDEE, and daily targets for cutting, maintenance, and a lean bulk. Add body fat if you know it for a Katch-McArdle comparison.
+      </p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">Last updated: December 23, 2026</p>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 text-xs font-medium w-fit">
+            <button id="tdee-unit-imperial" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="true">Imperial</button>
+            <button id="tdee-unit-metric" class="px-3 py-1.5 rounded-md transition-all" aria-pressed="false">Metric</button>
+          </div>
+
+          <div>
+            <label class="text-sm font-medium mb-1.5 block">Sex</label>
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-xs font-medium">
+              <button data-tdee-gender="male" class="tdee-gender-btn px-2 py-2 rounded-md transition-all">Male</button>
+              <button data-tdee-gender="female" class="tdee-gender-btn px-2 py-2 rounded-md transition-all">Female</button>
+              <button data-tdee-gender="other" class="tdee-gender-btn px-2 py-2 rounded-md transition-all">Other</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="tdee-age" class="text-sm font-medium mb-1.5 block">Age</label>
+              <input type="number" id="tdee-age" value="30" min="15" max="90" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="tdee-weight" class="text-sm font-medium mb-1.5 block">Weight <span id="tdee-weight-unit" class="text-slate-500 font-normal">lb</span></label>
+              <input type="number" id="tdee-weight" value="154" min="70" max="500" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div id="tdee-height-metric-row" class="hidden">
+            <label for="tdee-height-cm" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">cm</span></label>
+            <input type="number" id="tdee-height-cm" value="175" min="120" max="230" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+          <div id="tdee-height-imperial-row" class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="tdee-height-ft" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">ft</span></label>
+              <input type="number" id="tdee-height-ft" value="5" min="4" max="7" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="tdee-height-in" class="text-sm font-medium mb-1.5 block">Height <span class="text-slate-500 font-normal">in</span></label>
+              <input type="number" id="tdee-height-in" value="9" min="0" max="11" step="1" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="tdee-activity" class="text-sm font-medium mb-1.5 block">Activity level</label>
+            <select id="tdee-activity" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+              <option value="sedentary">Sedentary: desk job, little exercise</option>
+              <option value="light">Light: exercise 1 to 3 days/week</option>
+              <option value="moderate" selected>Moderate: exercise 3 to 5 days/week</option>
+              <option value="active">Active: exercise 6 to 7 days/week</option>
+              <option value="athlete">Athlete: twice-daily training</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="tdee-bf" class="text-sm font-medium mb-1.5 block">Body fat % <span class="text-slate-500 font-normal">(optional)</span></label>
+            <input type="number" id="tdee-bf" min="3" max="60" step="0.5" placeholder="Leave blank if unknown" class="w-full px-3 py-2 text-sm rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            <p class="text-[11px] text-slate-500 mt-1">Know it from the <a href="/body-fat-calculator" class="text-brand-600 dark:text-brand-400 hover:underline">body fat calculator</a>? Enter it for Katch-McArdle.</p>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-brand-500 to-brand-700 dark:from-brand-600 dark:to-brand-800 rounded-xl p-5 text-white relative">
+          <p class="text-xs font-medium uppercase tracking-wider opacity-90">Your TDEE</p>
+          <div class="flex items-baseline gap-2 mt-2">
+            <span id="tdee-value" class="text-5xl font-bold tabular-nums">--</span>
+            <span class="text-lg opacity-80">kcal/day</span>
+          </div>
+          <p id="tdee-formula-note" class="text-xs mt-2 opacity-90">Mifflin-St Jeor BMR times activity.</p>
+
+          <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/20">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">BMR</p>
+              <p id="tdee-bmr" class="text-sm font-bold tabular-nums">-- kcal</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Activity</p>
+              <p id="tdee-mult" class="text-sm font-bold tabular-nums">x 1.55</p>
+            </div>
+          </div>
+
+          <div id="tdee-katch-row" class="hidden mt-3 pt-3 border-t border-white/20">
+            <p class="text-[10px] uppercase tracking-wider opacity-75">Katch-McArdle comparison</p>
+            <p id="tdee-katch" class="text-sm font-bold tabular-nums mt-0.5">--</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-white/20">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Cut</p>
+              <p id="tdee-cut" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Maintain</p>
+              <p id="tdee-maintain" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider opacity-75">Bulk</p>
+              <p id="tdee-bulk" class="text-sm font-bold tabular-nums">--</p>
+            </div>
+          </div>
+
+          <a id="tdee-deficit-cta" href="/calorie-deficit-calculator" class="mt-5 inline-flex w-full items-center justify-center px-4 py-2.5 rounded-lg bg-white text-brand-700 text-sm font-semibold hover:bg-brand-50 transition-colors">Plan your deficit with this TDEE →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 mb-8">
+      <div class="mb-4">
+        <h2 class="text-base font-bold">Tools that make a TDEE estimate honest</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">The formula is only as good as the intake you actually eat. <span class="text-slate-400">Affiliate links, we earn a small commission at no cost to you.</span></p>
+      </div>
+      <div id="tdee-affiliate-row" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-8">
+      <h2 class="text-xl font-bold mb-4">How this calculator works</h2>
+      <div class="text-sm text-slate-600 dark:text-slate-400 space-y-3">
+        <p class="font-semibold text-slate-900 dark:text-slate-200">Mifflin-St Jeor BMR, then activity</p>
+        <p>BMR is resting burn. Men: 10 x kg + 6.25 x cm - 5 x age + 5. Women: the same base minus 161. TDEE multiplies that BMR by 1.2, 1.375, 1.55, 1.725, or 1.9 depending on activity. Those multipliers match the homepage dashboard.</p>
+
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Optional Katch-McArdle</p>
+        <p>If you enter body fat, lean mass is weight x (1 - body fat). Katch-McArdle BMR is 370 + 21.6 x lean kg. We still show Mifflin as the primary TDEE so this page stays consistent with the rest of VitalDash, and we show the Katch-McArdle TDEE beside it when body fat is present.</p>
+
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Cut, maintain, bulk</p>
+        <p>Cutting uses TDEE minus 500 kcal (about 0.45 kg per week). Maintenance equals TDEE. A lean bulk uses TDEE plus 300 kcal. Send the TDEE into the <a href="/calorie-deficit-calculator" class="text-brand-600 dark:text-brand-400 hover:underline">calorie deficit calculator</a> if you want a custom timeline instead of a fixed 500 kcal gap.</p>
+
+        <p class="font-semibold text-slate-900 dark:text-slate-200 mt-4">Sources</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Mifflin MD, St Jeor ST, et al. <em>A new predictive equation for resting energy expenditure in healthy individuals.</em> American Journal of Clinical Nutrition. 1990;51(2):241-247.</li>
+          <li>Frankenfield D, Roth-Yousey L, Compher C. <em>Comparison of predictive equations for resting metabolic rate.</em> Journal of the American Dietetic Association. 2005;105(5):775-789.</li>
+          <li>McArdle WD, Katch FI, Katch VL. <em>Exercise Physiology.</em> 4th ed. Williams and Wilkins, 1996. Katch-McArdle resting equation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-slate-100 dark:bg-slate-900/50 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 mb-8">
+      <h2 class="text-base font-bold mb-3">Try our other calculators</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="/calorie-deficit-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Calorie Deficit</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Turn this TDEE into a fat-loss plan</p>
+        </a>
+        <a href="/bmr-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">BMR Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Resting burn before activity</p>
+        </a>
+        <a href="/maintenance-calorie-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Maintenance Calories</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Weight-stable intake and buffer</p>
+        </a>
+        <a href="/macro-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Macro Calculator</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Split the calorie target into grams</p>
+        </a>
+        <a href="/protein-intake-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Protein Intake</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Daily protein with food equivalents</p>
+        </a>
+        <a href="/body-fat-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Body Fat</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">US Navy method, no calipers</p>
+        </a>
+        <a href="/water-intake-calculator" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">Water Intake</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Personalized hydration target</p>
+        </a>
+        <a href="/methodology" class="block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm transition-all">
+          <p class="text-sm font-semibold">All formulas</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Methodology with cited sources</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold mb-4">Frequently asked questions</h2>
+      <div class="space-y-3">
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What is TDEE?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">TDEE is Total Daily Energy Expenditure: the calories you burn in a full day, including rest, movement, exercise, and digestion. It equals BMR multiplied by an activity factor. Eating at TDEE holds weight steady. Eating below it creates a deficit.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How is TDEE calculated?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">This calculator estimates BMR with Mifflin-St Jeor from weight, height, age, and sex, then multiplies by an activity factor from 1.2 (sedentary) to 1.9 (athlete). If you enter body fat percentage, it also shows a Katch-McArdle BMR and TDEE based on lean mass.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">What activity multiplier should I use?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Use sedentary (1.2) for a desk job with little walking. Light (1.375) fits 1 to 3 training days. Moderate (1.55) fits 3 to 5 days. Active (1.725) fits daily training. Athlete (1.9) is for twice-daily sessions. Most people overestimate and should start one level lower.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Should I use Mifflin-St Jeor or Katch-McArdle?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Mifflin-St Jeor is the default because it needs only weight, height, age, and sex. Katch-McArdle is often closer when you know body fat, especially if you are very lean or very muscular. Treat both as estimates and adjust after two weeks of scale and waist data.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How many calories should I eat to lose fat?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A common starting cut is 500 kcal below TDEE, about 0.45 kg or 1 lb per week. Milder cuts of 250 kcal work for the last few kilos. Deficits above 25% of TDEE raise the risk of muscle loss and rebound. Plan the deficit from this TDEE on the calorie deficit calculator.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Why did my TDEE change after I lost weight?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A smaller body costs less energy to move and maintain, so TDEE falls as weight drops. Recalculate every 4 to 5 kg lost, or sooner if fat loss stalls. Adaptive thermogenesis can also lower burn beyond the formula during a long deficit.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">Is TDEE the same as maintenance calories?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes for planning. Maintenance calories are the intake that matches TDEE, so weight stays stable. Day-to-day scale weight still swings with water and glycogen, which is why a +/- 100 kcal buffer around TDEE is more useful than a single exact number.</p>
+        </details>
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900">
+          <summary class="font-semibold text-sm cursor-pointer">How can I track whether my TDEE estimate is right?</summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Eat near the estimated TDEE for 14 days and weigh daily. If the weekly average is flat, the estimate is close. If weight drifts, adjust intake by 100 to 200 kcal. A food scale is the highest-ROI tool for this check because most people underestimate intake by 20 to 30%. <a href="https://www.amazon.com/s?k=digital+kitchen+food+scale&amp;tag=growwithpas0e-20" target="_blank" rel="sponsored noopener" class="text-brand-600 dark:text-brand-400 hover:underline">See food scales on Amazon</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="my-8 max-w-2xl mx-auto">
+      <div class="bg-slate-100 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Advertisement</p>
+        <!--
+          GOOGLE ADSENSE: replace data-ad-client and data-ad-slot once approved, then uncomment.
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <div class="h-24 flex items-center justify-center text-slate-400 text-xs">Ad slot 728x90 responsive</div>
+      </div>
+    </section>
+
+  </main>

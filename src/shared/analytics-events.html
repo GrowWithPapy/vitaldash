@@ -8,7 +8,7 @@
     function calculatorName() {
       var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
       if (path === '/' || /index(\.html)?$/.test(path)) return 'homepage';
-      var match = path.match(/\/(body-fat|calorie-deficit|protein-intake|water-intake)-calculator(?:\.html)?$/);
+      var match = path.match(/\/(body-fat|calorie-deficit|protein-intake|water-intake|tdee|macro|bmr|maintenance-calorie)-calculator(?:\.html)?$/);
       return match ? match[1] : null;
     }
 
@@ -45,7 +45,7 @@
       if (!target) return;
       var tag = (target.tagName || '').toLowerCase();
       var isField = tag === 'input' || tag === 'select' || tag === 'textarea';
-      var isCalcButton = target.closest && target.closest('button[data-gender], button[data-goal], .gender-btn, .goal-btn, .bf-gender-btn, .pi-status-btn, .pi-meal-btn, [id$="-unit-metric"], [id$="-unit-imperial"], #unit-metric, #unit-imperial');
+      var isCalcButton = target.closest && target.closest('button[data-gender], button[data-goal], .gender-btn, .goal-btn, .bf-gender-btn, .pi-status-btn, .pi-meal-btn, .tdee-gender-btn, .tdee-activity-btn, .bmr-gender-btn, .mc-gender-btn, .mc-activity-btn, .macro-goal-btn, .macro-diet-btn, [id$="-unit-metric"], [id$="-unit-imperial"], #unit-metric, #unit-imperial');
       if (!isField && !isCalcButton) return;
       calcTracked = true;
       track('calculator_use', { calculator: name });

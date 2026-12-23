@@ -159,6 +159,111 @@
   }
   function calcTDEE(bmr, activity) { return bmr * activity; }
 
+  // Katch-McArdle (1996): uses lean body mass. Prefer when body fat % is known.
+  // Source: McArdle WD, Katch FI, Katch VL. Exercise Physiology, 4th ed. 1996.
+  function calcBMRKatchMcArdle(weightKg, bodyFatPct) {
+    if (weightKg <= 0 || bodyFatPct <= 0 || bodyFatPct >= 70) return null;
+    const leanKg = weightKg * (1 - bodyFatPct / 100);
+    return 370 + 21.6 * leanKg;
+  }
+
+  const ACTIVITY_MULTIPLIERS = {
+    sedentary: 1.2,
+    light: 1.375,
+    moderate: 1.55,
+    active: 1.725,
+    athlete: 1.9,
+  };
+
+  function activityMultiplier(level) {
+    return ACTIVITY_MULTIPLIERS[level] || ACTIVITY_MULTIPLIERS.moderate;
+  }
+
+  // Cutting / maintenance / lean bulk targets used across TDEE and maintenance pages.
+  function calorieGoalTargets(tdee) {
+    if (!tdee || tdee <= 0) return null;
+    return {
+      cut: Math.round(tdee - 500),
+      maintain: Math.round(tdee),
+      bulk: Math.round(tdee + 300),
+    };
+  }
+
+  // Safe weekly-scale buffer around maintenance: +/- 100 kcal/day.
+  function maintenanceCalorieRange(tdee) {
+    if (!tdee || tdee <= 0) return null;
+    const target = Math.round(tdee);
+    return { low: target - 100, target: target, high: target + 100 };
+  }
+
+  // Diet-style splits. Goal keys: lose | maintain | build.
+  function macroDietSplit(goal, diet) {
+    const tables = {
+      balanced: {
+        lose: { p: 0.35, c: 0.40, f: 0.25 },
+        maintain: { p: 0.30, c: 0.40, f: 0.30 },
+        build: { p: 0.30, c: 0.45, f: 0.25 },
+      },
+      'high-protein': {
+        lose: { p: 0.40, c: 0.30, f: 0.30 },
+        maintain: { p: 0.35, c: 0.40, f: 0.25 },
+        build: { p: 0.35, c: 0.40, f: 0.25 },
+      },
+      'low-carb': {
+        lose: { p: 0.40, c: 0.20, f: 0.40 },
+        maintain: { p: 0.35, c: 0.25, f: 0.40 },
+        build: { p: 0.30, c: 0.30, f: 0.40 },
+      },
+      athletic: {
+        lose: { p: 0.30, c: 0.50, f: 0.20 },
+        maintain: { p: 0.25, c: 0.55, f: 0.20 },
+        build: { p: 0.25, c: 0.55, f: 0.20 },
+      },
+    };
+    const byDiet = tables[diet] || tables.balanced;
+    return byDiet[goal] || byDiet.maintain;
+  }
+
+  function proteinFloorGrams(weightKg, goal, diet) {
+    let gPerKg = goal === 'lose' ? 2.0 : 1.6;
+    if (diet === 'high-protein') gPerKg += 0.2;
+    if (diet === 'athletic') gPerKg = Math.max(gPerKg, goal === 'lose' ? 2.0 : 1.8);
+    return gPerKg * weightKg;
+  }
+
+  // Returns grams, kcal, and percent for protein, carbs, and fat.
+  function macroPlan(targetKcal, weightKg, goal, diet) {
+    if (!targetKcal || targetKcal <= 0 || !weightKg || weightKg <= 0) return null;
+    const split = macroDietSplit(goal, diet);
+    let pPct = split.p, cPct = split.c, fPct = split.f;
+    let pGrams = (targetKcal * pPct) / 4;
+    const floor = proteinFloorGrams(weightKg, goal, diet);
+    if (pGrams < floor) {
+      pGrams = floor;
+      const newPctP = (pGrams * 4) / targetKcal;
+      if (newPctP >= 0.7) {
+        pPct = 0.7;
+        pGrams = (targetKcal * pPct) / 4;
+        cPct = 0.15;
+        fPct = 0.15;
+      } else {
+        const remaining = 1 - newPctP;
+        const cfTotal = cPct + fPct;
+        cPct = (cPct / cfTotal) * remaining;
+        fPct = (fPct / cfTotal) * remaining;
+        pPct = newPctP;
+      }
+    }
+    const proteinG = Math.round(pGrams);
+    const carbsG = Math.round((targetKcal * cPct) / 4);
+    const fatG = Math.round((targetKcal * fPct) / 9);
+    return {
+      protein: { g: proteinG, kcal: proteinG * 4, pct: Math.round(pPct * 100) },
+      carbs: { g: carbsG, kcal: carbsG * 4, pct: Math.round(cPct * 100) },
+      fat: { g: fatG, kcal: fatG * 9, pct: Math.round(fPct * 100) },
+    };
+  }
+
   // ============= BODY FAT (Deurenberg 1991) =============
   function estimateBodyFat(bmi, age, gender) {
     if (gender === 'other') {
