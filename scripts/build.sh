@@ -59,6 +59,7 @@ for slug in "${SLUGS[@]}"; do
       "$main_file" \
       src/shared/calc-page-footer.html \
       src/shared/formulas.js \
+      src/shared/affiliate-cards.js \
       src/shared/plan-card.html \
       src/shared/plan-card.js \
       "$calc_file" \
@@ -148,6 +149,7 @@ ALL_PAGES=(
   about.html
   methodology.html
   contact.html
+  disclaimer.html
   guides/index.html
   guides/how-much-calorie-deficit-to-lose-weight.html
   guides/how-long-to-lose-20-pounds.html

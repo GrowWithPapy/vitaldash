@@ -182,23 +182,7 @@
     }
 
     function renderAffiliates() {
-      const row = $('pi-affiliate-row');
-      if (!row) return;
-      row.innerHTML = PROTEIN_AFFILIATES.map(function (item) {
-        const url = buildAmazonUrlPI(item.query);
-        return '<a href="' + url + '" target="_blank" rel="sponsored noopener" data-product="' + item.title + '" class="group block bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-sm hover:border-brand-400 transition-colors">' +
-          '<div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">' +
-            '<img src="' + item.image + '" alt="' + item.title + '" width="400" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />' +
-          '</div>' +
-          '<div class="p-3">' +
-            '<p class="text-sm font-semibold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">' + item.title + '</p>' +
-            '<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">' + item.desc + '</p>' +
-            '<p class="text-[10px] text-slate-400 mt-1.5 inline-flex items-center gap-1">View on Amazon' +
-              '<svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>' +
-            '</p>' +
-          '</div>' +
-        '</a>';
-      }).join('');
+      renderCompactAffiliates('pi-affiliate-row', PROTEIN_AFFILIATES, buildAmazonUrlPI);
     }
 
     function init() {

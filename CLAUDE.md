@@ -19,7 +19,7 @@
 - Calculator pages use the modular structure: src/pages/{slug}-head.html, src/pages/{slug}-main.html, src/calcs/{slug}.js
 - Shared code lives in src/shared/. Never duplicate formulas, footer, or cookie banner.
 - All calculations are pure functions in src/shared/formulas.js. New formulas go there.
-- Secondary pages (privacy, terms, cookies, about, methodology, contact) are still written as standalone HTML files in the project root. They inline the same head, header, footer, and cookie-banner markup. When a shared snippet in src/shared/ changes, propagate it across the secondary pages by hand.
+- Secondary pages (privacy, terms, cookies, about, methodology, contact, disclaimer) are still written as standalone HTML files in the project root. They inline the same head, header, footer, and cookie-banner markup. When a shared snippet in src/shared/ changes, propagate it across the secondary pages by hand.
 - All calculations stay client-side. No backend calls without explicit approval.
 - Comments in code only when logic is non-obvious.
 - To rebuild everything, run: bash scripts/build.sh (also compiles minified Tailwind to styles.css)
@@ -44,6 +44,7 @@
 - about.html
 - methodology.html
 - contact.html (form delivery via Web3Forms; access key configured)
+- disclaimer.html
 
 ## Data sources
 - Percentile tables (BMI and weight, by sex and age band) come from CDC NHANES 2015-2018, published as Vital Health Stat 3(46), 2021. URL: https://www.cdc.gov/nchs/data/series/sr_03/sr03-046-508.pdf
@@ -85,14 +86,13 @@ Validated on calorie-deficit-calculator and body-fat-calculator. Apply to every 
 
 ### What every calculator gets
 
-1. Affiliate row of 3 to 4 product cards, placed between the primary results and the deeper content sections (methodology, FAQ). Section heading frames the affiliates as helpful tools for that calculator's specific use case. Cards render via a renderAffiliates() function in the calculator's JS, called once inside init's try/catch after recompute(). Use buildAmazonUrl(query) helper that appends the growwithpas0e-20 Amazon tag.
+1. One Recommended Gear affiliate block of 3 to 4 product cards. On desktop (`lg:` and up) it sits in a sticky sidebar next to the calculator and results. On smaller screens it sits directly below the results and My Plan card, before the methodology and FAQ. Cards render via `renderAffiliates()`, which calls the shared `renderCompactAffiliates()` helper, once inside init's try/catch after recompute(). Use buildAmazonUrl(query) helper that appends the growwithpas0e-20 Amazon tag.
 2. One contextual inline affiliate link inside a single FAQ answer, where the product genuinely helps with the question being asked. Use target="_blank" rel="sponsored noopener".
 3. One reserved AdSense slot below the FAQ, above the closing main tag. Same dashed-border placeholder until AdSense is approved. Markup: my-8 max-w-2xl mx-auto wrapper, slate-100 background, h-24 inner box, real `<ins class="adsbygoogle">` left commented out.
 
 ### What every calculator avoids
 
-- No affiliate placement above the fold or above the calculator results
-- No more than one affiliate row per page
+- No more than one affiliate block per page
 - No more than one inline FAQ affiliate link per page
 - No multiple ad slots on a calculator page (the homepage sidebar ad is the exception)
 - No interrupting the calculator card itself with promotions

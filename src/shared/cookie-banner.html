@@ -1,11 +1,13 @@
-  <div id="cookie-banner" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-md z-50 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-lg">
-    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-      We use local storage for theme and units, plus Google Analytics for basic traffic stats. Calculator inputs stay in your browser.
-      <a href="/cookies" class="text-brand-600 dark:text-brand-400 hover:underline">Learn more</a>
-    </p>
-    <div class="flex flex-wrap items-center gap-2 mt-3">
-      <button id="consent-essential" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">Essential only</button>
-      <button id="consent-all" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-brand-500 text-white hover:bg-brand-600 transition-colors">Accept all</button>
+  <div id="cookie-banner" class="hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_16px_rgba(15,23,42,0.08)]">
+    <div class="max-w-6xl mx-auto px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2 sm:gap-3">
+      <p class="flex-1 min-w-0 text-[11px] sm:text-sm text-slate-600 dark:text-slate-300 leading-snug truncate sm:whitespace-normal sm:overflow-visible">
+        Analytics for traffic stats. Inputs stay local.
+        <a href="/cookies" class="text-brand-600 dark:text-brand-400 hover:underline">Details</a>
+      </p>
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <button id="consent-essential" type="button" class="px-2.5 py-1.5 text-[11px] sm:text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">Essential</button>
+        <button id="consent-all" type="button" class="px-2.5 py-1.5 text-[11px] sm:text-xs font-medium rounded-lg bg-brand-500 text-white hover:bg-brand-600 transition-colors">Accept</button>
+      </div>
     </div>
   </div>
 
@@ -55,20 +57,36 @@
 
   <script>
   (function () {
+    function updateConsent(granted) {
+      if (typeof window.gtag !== 'function') return;
+      var state = granted ? 'granted' : 'denied';
+      window.gtag('consent', 'update', {
+        ad_storage: state,
+        ad_user_data: state,
+        ad_personalization: state,
+        analytics_storage: state
+      });
+    }
+
     function init() {
       if (localStorage.getItem('vd_consent')) return;
       var banner = document.getElementById('cookie-banner');
       if (!banner) return;
       banner.classList.remove('hidden');
+      document.body.style.paddingBottom = banner.offsetHeight + 'px';
       var essential = document.getElementById('consent-essential');
       var all = document.getElementById('consent-all');
       if (essential) essential.addEventListener('click', function () {
         localStorage.setItem('vd_consent', 'essential');
+        updateConsent(false);
         banner.classList.add('hidden');
+        document.body.style.paddingBottom = '';
       });
       if (all) all.addEventListener('click', function () {
         localStorage.setItem('vd_consent', 'all');
+        updateConsent(true);
         banner.classList.add('hidden');
+        document.body.style.paddingBottom = '';
       });
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
