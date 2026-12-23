@@ -55,7 +55,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="/styles.css?v=1abe4ffb" />
+  <link rel="stylesheet" href="/styles.css?v=3941f75e" />
 
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -249,6 +249,42 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Walking, workouts, steps to miles</p>
               </div>
             </a>
+            <a href="/sleep-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-violet-600 dark:text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">Sleep Calculator</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Bedtime from 90-minute cycles</p>
+              </div>
+            </a>
+            <a href="/running-pace-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">Running Pace</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Pace, finish time, and splits</p>
+              </div>
+            </a>
+            <a href="/ffmi-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-stone-100 dark:bg-stone-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-stone-600 dark:text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="9" width="3" height="7"/><rect x="12" y="6" width="3" height="10"/><rect x="17" y="11" width="3" height="5"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">FFMI Calculator</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Lean mass index and natural range</p>
+              </div>
+            </a>
+            <a href="/vo2-max-calculator" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <div class="w-8 h-8 rounded-md bg-pink-100 dark:bg-pink-900/40 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-pink-600 dark:text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-tight">VO2 Max</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">Cooper, Rockport, resting HR</p>
+              </div>
+            </a>
           </div>
         </div>
         <a href="/guides/" class="inline-flex items-center px-3 py-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors rounded-lg">Guides</a>
@@ -326,7 +362,9 @@
             <li><a href="/weight-loss-calculator" class="text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400">Weight Loss Calculator</a></li>
             <li><a href="/tdee-calculator" class="text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400">TDEE Calculator</a></li>
             <li><a href="/protein-intake-calculator" class="text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400">Protein Intake Calculator</a></li>
+            <li><a href="/ffmi-calculator" class="text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400">FFMI Calculator</a></li>
             <li><a href="/macro-calculator" class="text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400">Macro Calculator</a></li>
+            <li><a href="/vo2-max-calculator" class="text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400">VO2 Max Calculator</a></li>
             <li><a href="/" class="text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400">Full dashboard</a></li>
           </ul>
         </div>
@@ -387,6 +425,14 @@
         <a href="/one-rep-max-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">1RM</a>
         <span aria-hidden="true">·</span>
         <a href="/calories-burned-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Calories Burned</a>
+        <span aria-hidden="true">·</span>
+        <a href="/sleep-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Sleep</a>
+        <span aria-hidden="true">·</span>
+        <a href="/running-pace-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">Pace</a>
+        <span aria-hidden="true">·</span>
+        <a href="/ffmi-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">FFMI</a>
+        <span aria-hidden="true">·</span>
+        <a href="/vo2-max-calculator" class="hover:text-brand-600 dark:hover:text-brand-400">VO2 Max</a>
         <span aria-hidden="true">·</span>
         <a href="/about" class="hover:text-brand-600 dark:hover:text-brand-400">About</a>
         <span aria-hidden="true">·</span>
